@@ -69,7 +69,7 @@ def build():
             # the accent part's box in the asset's own coordinates: where a held object can be swapped in
             ab = [round(min(xs), 1), round(min(ys), 1), round(max(xs) - min(xs), 1), round(max(ys) - min(ys), 1)]
         lib[a["id"]] = {"label": a["label"], "cat": a["category"], "vb": [vx, vy, vw, vh],
-                        "accent": a.get("accent_layers") or [], "at": at, "ab": ab, "tags": a.get("tags") or [], "svg": body}
+                        "accent": a.get("accent_layers") or [], "at": at, "ab": ab, "svg": body}
     return lib
 
 

@@ -51,6 +51,11 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
     The prompt is about 41–42.5k characters.
   - **Benchmark:** `tests/isometric-benchmark.md` holds 8 fixed cases (coffee 16:9, books 4:5, pets 16:9, trains A4, orange juice 4:5, aviation 16:9, apples A4, roots 4:5), each with a question, source text and what to look for, plus a 7-criterion checklist (0–2 each, 112 maximum) and a score sheet. Run it in the test Artifact after each change and compare totals.
   - **Unverified:** real generations. The test Artifact needs a benchmark run before merging into the main version.
+- **Reverted (owner, 2026-11-28):** after test-Artifact version 4's results (trains, aviation, pets, coffee and birds), the owner preferred the main version 20 and asked to drop the experiment.
+  - `index.html` and `tools/build_iso_library.py` on `feature/isometric-v2` are restored to `4ad5ece` (main version 20). The topic-relevant asset subset, the tags in the build and `ISO_EXTRA_TAGS` are gone.
+  - The test Artifact was republished as **version 5 (`1795891425-e607`)**, identical to main version 20 apart from its title.
+  - `tests/isometric-benchmark.md` is kept.
+  - The main Artifact (version 20) and `feature/four-elements` were never changed by the experiment.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
