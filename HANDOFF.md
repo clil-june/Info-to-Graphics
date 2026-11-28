@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-28 (Claude Code: Isometric v2 experiment branch set up).
+Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elements; main Artifact version 20).
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
@@ -34,7 +34,13 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 experiment branch set up).
   - The rules no longer recommend `data-hold` or the holding pose: the object stands beside the person, or a library hand that holds it is used instead. The markup line drops `data-hold`, and rule 10 flags the holding pose and objects pasted into hands. The code still supports `data-hold`.
   - The 16:9 example draws a straw and ice cubes over the library glass ("drank it iced"), showing how to add your own details to an asset.
   - **Verified** in the local pane: the example renders, and the prompt has the no-hold rule and no `data-hold` in the markup line.
-- **Next step:** the owner compares the test Artifact with the main one on the same topics. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
+- **Owner's test of test-Artifact version 3 (trains A4, coffee 16:9, aviation 16:9):** clearly better: telling objects, coloured key numbers, even columns, no drifting labels. The owner approved moving it to the main version.
+  - **Remaining issues:**
+    - Library gaps that Claude drew itself and that look cruder (steam locomotive, electric train, bullet train or maglev, espresso machine, dirigible).
+    - An empty band under the headline in the A4 trains result.
+    - Too many leading colours: every item and number had its own hue, so the record did not stand out.
+- **Merged (2026-11-28):** `feature/isometric-v2` was fast-forwarded into `feature/four-elements` at `d600d4c`. The main Artifact is now **version 20 (`1795890405-a38b`)**, published from that commit with capabilities carried forward. The restore point remains tag `isometric-v19-stable` (main Artifact version 19). The test Artifact stays for future experiments.
+- **Next step:** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
 
@@ -230,7 +236,7 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 experiment branch set up).
   - **Code and prompt:** `ISO_GREYS` also tints the two extra greys the new assets use (`#848484`, `#4A4A4A`). The library-rule examples no longer cite the cup and saucer or the takeaway cup as missing.
   - **Verified** in the built-in Chromium pane on the local static server, with `.claude/stub-coffee31.js`: cup-and-saucer and takeaway-cup tinted terracotta, wine-glass tinted muted blue, beside the tinted shop; the prompt lists all three; no new console errors.
   - **Unverified:** real generations.
-- **Library gaps to request from the owner's designer:** male and female variants of key poses (reading, holding, working, drinking); a book stack and a shelf. (Aircraft arrived in v3.)
+- **Library gaps to request from the owner's designer:** male and female variants of key poses (reading, holding, working, drinking); a book stack and a shelf; a steam locomotive, an electric train or tram, a bullet train or maglev, an espresso machine, a dirigible; poses with hands on a separate layer over the held object (so `data-hold` can look natural). (Aircraft arrived in v3; cup and saucer, takeaway cup and wine glass in v3.1.)
 - **Next step:** in the Artifact, rerun the orange juice process, the pens timeline, one animal or plant comparison and one process, then one Poster ↔ Isometric switch.
 
 ## White welcome and inline project list (Codex, 2026-11-24)
