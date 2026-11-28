@@ -40,7 +40,18 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
     - An empty band under the headline in the A4 trains result.
     - Too many leading colours: every item and number had its own hue, so the record did not stand out.
 - **Merged (2026-11-28):** `feature/isometric-v2` was fast-forwarded into `feature/four-elements` at `d600d4c`. The main Artifact is now **version 20 (`1795890405-a38b`)**, published from that commit with capabilities carried forward. The restore point remains tag `isometric-v19-stable` (main Artifact version 19). The test Artifact stays for future experiments.
-- **Next step:** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
+- **Topic-relevant asset list and benchmark (Claude Code, 2026-11-28), on `feature/isometric-v2`, test Artifact version 4 (`1795890841-9567`):** the owner observed that the big library still does not make Isometric reliable, and chose two steps.
+  - **Asset subset:** the build script now carries each asset's manifest `tags` into `ISO_LIBRARY`. `setIsoTopic()` (called by `posterPrompt` and `refinePrompt`) stores the brief and sources. `isoRelevantIds()` keeps an asset when its id, label, a tag or an `ISO_EXTRA_TAGS` synonym appears in the topic as a word, and sends a whole category when two or more of its assets fit. People and hands are always sent. The list heading says it shows only the categories that fit.
+  - **Verified with a stand-in:**
+    - Coffee → people, hands, objects (25), buildings (10), including the shop, cup and saucer and takeaway cup;
+    - Trains → people, hands, transport (16);
+    - Pets → people, hands, animals (11) plus single stray matches;
+    - Books → people, hands, the book.
+
+    The prompt is about 41–42.5k characters.
+  - **Benchmark:** `tests/isometric-benchmark.md` holds 8 fixed cases (coffee 16:9, books 4:5, pets 16:9, trains A4, orange juice 4:5, aviation 16:9, apples A4, roots 4:5), each with a question, source text and what to look for, plus a 7-criterion checklist (0–2 each, 112 maximum) and a score sheet. Run it in the test Artifact after each change and compare totals.
+  - **Unverified:** real generations. The test Artifact needs a benchmark run before merging into the main version.
+- **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
 
