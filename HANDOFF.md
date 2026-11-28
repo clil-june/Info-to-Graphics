@@ -56,6 +56,18 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
   - The test Artifact was republished as **version 5 (`1795891425-e607`)**, identical to main version 20 apart from its title.
   - `tests/isometric-benchmark.md` is kept.
   - The main Artifact (version 20) and `feature/four-elements` were never changed by the experiment.
+- **Softer Poster colours (owner's test, 2026-11-28), on `feature/isometric-v2`, test Artifact version 6 (`1795891770-7090`):** the owner finds the Poster palette too harsh and wants softer colours.
+  - **Rendering:** `POSTER_SOFTEN = 0.35` and `softHex()` lower the saturation of every Poster colour by 35%, keeping hue and lightness; greys, white and black are unchanged.
+    - In `renderIG`, the theme colours are softened before `applyTheme`.
+    - At the end, `softenPoster()` softens every hex fill, stroke and stop-color and the inline style colours.
+    - It runs only when `styleOf(proj)` is the poster, so Isometric and its versions are unchanged. Set the constant to 0 to undo it.
+  - **Rules:** house-style rule 8 now asks for "ONE soft, muted colour field". In `READABILITY_AND_PALETTE_V3` the primary becomes the "soft colour field", field tones move down (joyful 200–400, confident 400–600, serious 700–800, airy 100–200), vivid A-tones are avoided for the field, and the prompt says the app desaturates.
+  - **Verified** in the built-in Chromium pane on the local static server, with `.claude/stub-poster.js` rendering the Poster coffee example at 16:9:
+    - the field went from `#C23F28` (committed version) to `#A75243`, and the cups and beans became visibly calmer;
+    - the prompt has the soft-field and soft-tone wording;
+    - the Isometric coffee example still uses `#B9784D` for its number and cup;
+    - no console errors.
+  - **Unverified:** contrast of cream text on softened fields across subjects (desaturation changes luminance a little); real generations.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
