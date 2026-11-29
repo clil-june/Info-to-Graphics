@@ -2,6 +2,14 @@
 
 Last updated 2026-11-29 (Claude Code: welcome screen removed, merged; main Artifact version 23).
 
+## Which Artifact is which (read this first)
+
+- **Main, in use:** https://claude.ai/artifact/Q7iCc5Rf2E7vbMiekyiPZp ("Info to Graphics", in the owner's current claude.ai account), version 23 as of 2026-11-29. Publish releases here only.
+- **Test, for experiments:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF ("Info to Graphics (test)"). Publish from `feature/isometric-v2` first and move to Main only after the owner approves.
+- **Old, retired:** https://claude.ai/artifact/QssQb37NrpXPg5Z3MWvYKZ (in another account; its last version was 52, from `d83647a`). It is no longer updated: do not publish to it.
+- **Access:** Main and Test are private to the owner. A collaborator needs the owner to share them from the page's Share menu, with edit access to publish. Publishing to someone else's Artifact without that access fails. Read the live version first and record each publish here, because two people may publish to the same Artifact.
+- **Branches:** `feature/four-elements` ([PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2)) holds what Main runs. `feature/isometric-v2` holds experiments (now also the third style, "Vivid", test version 12, not approved for Main). `main` has not been updated since 2026-11-12.
+
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
 - **Current task:** improve Flat Isometric results without risking the working version. The owner asked to be able to roll back.
