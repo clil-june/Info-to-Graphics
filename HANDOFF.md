@@ -1,12 +1,13 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 house hover shadow).
+Last updated 2026-11-29 (Claude Code: IG 2 house hover shadow; Info to Graphics 2 version 10).
 
 ## IG 2: house hover shadow (Claude Code, 2026-11-29)
 
 - **Owner asked:** a bit of a shadow when hovering on the house.
 - **What changed (`index.html`):** `.home-btn:hover svg` and `:focus-visible svg` get `drop-shadow(0 3 4 design px, 25% black)`, fading in over 0.2 s.
 - **What was verified** (built-in Chromium pane, local static server): a real pointer hover over the button matched `:hover` and computed the drop-shadow; the background stays transparent. `node --check` passes.
+- **Published:** Info to Graphics 2 **version 10, `1795973854-4c46`**, from `0ff8388`, with capabilities and contract `0.2.96` carried forward.
 - **Unverified:** inside claude.ai.
 
 ## IG 2: house and drawer arrows (Claude Code, 2026-11-29, fifth follow-up)
