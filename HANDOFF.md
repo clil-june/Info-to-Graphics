@@ -94,6 +94,14 @@ Last updated 2026-11-29 (Claude Code: soft-field Poster merged; main Artifact ve
   - The guide gained "Soft field, vivid subject" in section 9.
   - The main Artifact is now **version 21 (`1795940237-901f`)**, with capabilities carried forward.
   - Restore points: main version 20 = `4ad5ece`; tag `isometric-v19-stable` = version 19.
+- **16:9 only (owner, 2026-11-29), on `feature/isometric-v2`, test Artifact version 10 (`1795940722-03d1`):**
+  - `ONLY_FORMAT = 'presentation'`; `DEFAULT_FORMAT` follows it; `syncFormat()` always selects 16:9.
+  - The format picker is `hidden`, and `.work-actions` gives Generate the full width when the picker is hidden.
+  - Older 4:5 and A4 versions still render and export in their own size. Pressing Generate on one recomposes it for 16:9, because the draft format is now 16:9.
+  - `ONLY_FORMAT = null` brings the choice back.
+  - README step 3 describes 16:9 only; the Poster line was updated to the soft field.
+  - **Verified** in the built-in Chromium pane on the local static server, with a stand-in `sample`: the picker is not visible, Generate fills the 217 px row, the prompt says "Fixed output canvas: 1920 × 1080 px.", the new version is `presentation`, and there are no console errors.
+  - **Unverified:** real generations; old 4:5 projects in the owner's browser.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)

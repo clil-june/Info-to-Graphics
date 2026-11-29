@@ -92,6 +92,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 }
 .area{width:100%;min-height:126px;border:1px solid var(--rule);background:var(--field);border-radius:12px;padding:11px 13px;resize:vertical}
 .work-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.work-actions:has(> .format-picker[hidden]){grid-template-columns:minmax(0,1fr)}
 .style-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid var(--control-border);border-radius:999px;background:var(--sheet)}
 .style-switch button{min-height:32px;min-width:0;border:0;border-radius:999px;padding:0 8px;background:none;color:inherit;opacity:.72;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .style-switch button:not(:disabled):hover{background:var(--hover);opacity:1}
@@ -424,7 +425,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
             <button type="button" data-style="isometric" aria-pressed="false" title="Flat isometric: greys with one meaningful accent colour">Isometric</button>
           </div>
           <div class="work-actions">
-            <div class="format-picker" id="formatPicker">
+            <div class="format-picker" id="formatPicker" hidden>
               <button class="format-button" id="formatButton" type="button" data-format="instagram" aria-label="Output format: Instagram, 4:5" aria-controls="formatMenu" aria-expanded="false">
                 <span class="format-icon" aria-hidden="true"></span><span id="formatRatio" aria-hidden="true">4:5</span>
               </button>
@@ -1855,7 +1856,10 @@ ${houseStyle}
    - a silhouette that looks squeezed or stretched to fit, a chart distorted by resizing, floating objects, or light coming from two directions. If the fit distorts the shape or data, recompose and draw again${extraChecks}`;
 
 // The two screen formats use distinct compositions, captured per version so older posters keep their layout.
-const DEFAULT_FORMAT = 'instagram';
+/* Owner's decision 2026-11-29: only Presentation 16:9 is offered; the picker is hidden and every new generation is
+   16:9. Older versions in 4:5 or A4 still show and export in their own format. ONLY_FORMAT = null restores the choice. */
+const ONLY_FORMAT = 'presentation';
+const DEFAULT_FORMAT = ONLY_FORMAT || 'instagram';
 const OUTPUT_SIZES = Object.freeze({
   presentation: Object.freeze({width:1920, height:1080, layoutWidth:960}),
   instagram: Object.freeze({width:1080, height:1350, layoutWidth:540}),
@@ -3326,7 +3330,7 @@ const formatOptions = [...formatMenu.querySelectorAll('button')];
 
 function formatOption(format){ return formatOptions.find(button => button.dataset.format === format); }
 function syncFormat(format){
-  const option = formatOption(format) || formatOption(DEFAULT_FORMAT);
+  const option = formatOption(ONLY_FORMAT || format) || formatOption(DEFAULT_FORMAT);
   formatButton.dataset.format = option.dataset.format;
   formatButton.setAttribute('aria-label', 'Output format: ' + option.getAttribute('aria-label'));
   $('#formatRatio').textContent = option.textContent.trim();
