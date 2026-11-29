@@ -84,6 +84,11 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
   - `index.html` on `feature/isometric-v2` is restored to `0e224ba`: `POSTER_SOFTEN = 0.35` and the soft-field rules (palette V3 wording), without palette V4 or the recoloured examples.
   - The test Artifact was republished as version 8 with exactly that page.
   - The main Artifact (version 20) is still the original bold Poster.
+- **Soft field only (owner, 2026-11-29), test Artifact version 9 (`1795939418-ae48`):** on version 8 (everything desaturated) the owner found the trains result better, but the highlighted text ("603 km/h") and the grey trains were lost against the field and needed more contrast.
+  - **Rendering:** only `theme.bg` and `theme.bg2` are desaturated now. `softenPoster(root, fieldHex, accentHex)` desaturates only drawing fills in the field's own hue family (within 14° of the field's hue, saturation at least 0.2, never the accent, never text). Objects, the highlight, key numbers and ink keep full colour. New helper `hueSat()`.
+  - **Rule:** a "Contrast on the soft field" line after the field-tone rule. The subject is clearly lighter or darker and more saturated than the field (never grey or field-like on it), and key numbers are in the full-strength accent, large and bold.
+  - **Verified** with `.claude/stub-poster.js` (coffee, 16:9): the field `#C23F28` became `#A75243` and its shadow `#79362B`; the cups (`#FBF4E8`), beans and accent (`#F2B320`) are unchanged; the prompt has the contrast rule; no console errors.
+  - **Unverified:** real generations (the trains case).
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)

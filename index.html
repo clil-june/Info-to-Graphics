@@ -760,14 +760,30 @@ function softHex(hex, k = POSTER_SOFTEN){
   const [R, G, B] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
   return '#' + [R, G, B].map(v => Math.round((v + o) * 255).toString(16).padStart(2, '0')).join('');
 }
-function softenPoster(root){
-  root.querySelectorAll('[fill], [stroke], [stop-color]').forEach(el => ['fill', 'stroke', 'stop-color'].forEach(a => {
-    const v = el.getAttribute(a); if (v && /^#[0-9a-f]{6}$/i.test(v)) el.setAttribute(a, softHex(v));
-  }));
-  root.querySelectorAll('[style]').forEach(el => {
-    const st = el.getAttribute('style');
-    const t = st.replace(/#[0-9a-f]{6}/gi, m => softHex(m));
-    if (t !== st) el.setAttribute('style', t);
+// Hue (0-360) and saturation (0-1) of a hex colour, or null for greys.
+function hueSat(hex){
+  const m = /^#([0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return null;
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+  if (d < 0.02) return null;
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return {h: (h * 60 + 360) % 360, s: d / (1 - Math.abs(2 * l - 1))};
+}
+/* Only the field softens (owner, 2026-11-29: the highlight and the objects lost contrast when everything was dimmed):
+   colours of the field's own hue family (the field, its bands and its shadow tones) are desaturated; objects,
+   highlights, key numbers and text keep their full colour, so they stand out more against the calmer field. */
+function softenPoster(root, fieldHex, accentHex){
+  const field = hueSat(fieldHex); if (!field) return;
+  const accent = String(accentHex || '').toUpperCase();
+  const fieldFamily = v => {
+    if (!/^#[0-9a-f]{6}$/i.test(v) || v.toUpperCase() === accent) return false;
+    const hs = hueSat(v); if (!hs || hs.s < 0.2) return false;
+    const dh = Math.min(Math.abs(hs.h - field.h), 360 - Math.abs(hs.h - field.h));
+    return dh <= 14;
+  };
+  root.querySelectorAll('figure.ig-hero svg [fill], figure.ig-hero svg [stop-color]').forEach(el => {
+    if (el.closest('text')) return;
+    ['fill', 'stop-color'].forEach(a => { const v = el.getAttribute(a); if (v && fieldFamily(v)) el.setAttribute(a, softHex(v)); });
   });
 }
 function readTheme(doc){
@@ -1008,7 +1024,8 @@ function renderIG(html, proj, {expand = true, composition} = {}){
   if (root.querySelector('.ig-hero')) root.classList.add('ig--poster');
   const soft = POSTER_SOFTEN > 0 && styleOf(proj).id === 'poster';
   const theme = readTheme(doc);
-  if (theme && soft) ['bg', 'bg2', 'ink', 'muted', 'accent'].forEach(k => { if (theme[k]) theme[k] = softHex(theme[k]); });
+  const fieldHex = theme?.bg, accentHex = theme?.accent;
+  if (theme && soft) ['bg', 'bg2'].forEach(k => { if (theme[k]) theme[k] = softHex(theme[k]); });
   if (theme) applyTheme(root, theme);
   if (partition){
     const bg = theme?.bg || '#F3F2EF';
@@ -1030,7 +1047,7 @@ function renderIG(html, proj, {expand = true, composition} = {}){
   try{ expandMaps(root); }catch(e){}
   try{ expandAssets(root); }catch(e){}
   if (expand) expandIG(root, proj, !partition && doc.querySelector('.ig-symdefs')?.dataset.key !== 'none');
-  if (soft) softenPoster(root);
+  if (soft) softenPoster(root, fieldHex, accentHex);
   return root;
 }
 function expandIG(root, proj, showKey = true){
@@ -1785,6 +1802,7 @@ const READABILITY_PALETTE_RULES = `READABILITY_AND_PALETTE_V3
 Build the palette as a Material Design colour theme from the 2014 Material palette, so it changes with the subject and the story. Write colours as tokens HUE-TONE (for example teal-700, deep-orange-A200, blue-grey-900; tones 50 to 900 from palest to darkest, A100 to A700 vivid accents, white, black); the app turns them into exact colours. Hex is still allowed. Hues in colour-wheel order: ${Object.keys(MATERIAL).slice(0, 16).join(', ')}; neutrals: brown, grey, blue-grey.
 - Primary (the ONE soft colour field): take the hue from the subject's own world (the real colour of the object, material, place, season or period; for example sea and ice: light-blue, cyan, indigo; forests and farming: green, light-green, lime; coffee, wood, earth: brown, deep-orange; fire, blood, alarm: red, deep-orange; flowers and romance: pink, purple; gold and grain: amber, yellow; night and space: indigo, deep-purple, blue-grey; metal and machines: blue-grey, grey). Do not default to blue: if several hues fit, choose the one that suits this particular story best.
 - Tone of the field from the story's mood, kept soft: bright and joyful 200 to 400; confident and energetic 400 to 600; serious, dramatic, historic or night 700 to 800; light and airy 100 to 200 (always clearly a colour, never white). Avoid the vivid A100 to A700 tones for the field. The app shows every Poster colour slightly desaturated, so choose the hue you want and let the app soften it.
+- Contrast on the soft field (owner, 2026-11-29): the subject of the answer and its key number must stand out at a glance. Draw the subject in a colour clearly lighter or darker AND more saturated than the field (never a grey or a field-like tone on the field; a grey train on a slate field disappears), and set key numbers in the full-strength accent, large and bold, never in a dim or field-like tone. Context objects may stay quieter.
 - Primary variants: the shadow tone is the same hue two to four tones darker (or blue-grey-900, brown-900); light planes and highlights are the same hue two to four tones lighter, or its 50.
 - Secondary (accent, used sparingly for the key quantity or one detail): choose the harmony from the mood, as the Material palette generator does: analogous (a neighbouring hue) for calm and natural stories, complementary (about eight hues away on the wheel) for contrast, conflict and comparison, triadic (about five hues away either way) for playful and lively ones. Choose its tone for emphasis without forcing high saturation. Use a different ink if its tone cannot carry legible type.
 - Surface: cream or a hue-50 tone for light objects and labels on dark fields. Real things keep their real colours: water is blue or clear, soil brown, leaves green, wood, metal and skin true to life. The accent colour goes on the key label, number or a highlight mark, never on a real object if that gives it a wrong colour (no yellow water, no blue leaves). Real data colours stay real (a red car stays red), and categories are told apart by shape, label or pattern as well as colour.
