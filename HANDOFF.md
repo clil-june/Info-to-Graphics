@@ -1,14 +1,14 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: PR #2 merged into main; main Artifact version 23).
+Last updated 2026-11-29 (Claude Code: Vivid replaces Isometric on main; main Artifact version 24).
 
 ## Which Artifact is which (read this first)
 
-- **Main, in use:** https://claude.ai/artifact/Q7iCc5Rf2E7vbMiekyiPZp ("Info to Graphics", in the owner's current claude.ai account), version 23 as of 2026-11-29. Publish releases here only.
+- **Main, in use:** https://claude.ai/artifact/Q7iCc5Rf2E7vbMiekyiPZp ("Info to Graphics", in the owner's current claude.ai account), version 24 as of 2026-11-29 (`1795947251-fb78`, from `7233cab`). Publish releases here only. It is shared as "anyone with the link".
 - **Test, for experiments:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF ("Info to Graphics (test)"). Publish from `feature/isometric-v2` first and move to Main only after the owner approves.
 - **Old, retired:** https://claude.ai/artifact/QssQb37NrpXPg5Z3MWvYKZ (in another account; its last version was 52, from `d83647a`). It is no longer updated: do not publish to it.
 - **Access:** Main and Test are private to the owner. A collaborator needs the owner to share them from the page's Share menu, with edit access to publish. Publishing to someone else's Artifact without that access fails. Read the live version first and record each publish here, because two people may publish to the same Artifact.
-- **Branches:** `main` holds what Main runs. On 2026-11-29 it was fast-forwarded from `9a82f5b` to `3d46364` (= `feature/four-elements`), and GitHub marked [PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2) as merged. Start new shared work from `main`. `feature/isometric-v2` holds experiments (now also the third style, "Vivid", with the Isometric button hidden, test version 13, not approved for Main). [PR #3](https://github.com/clil-june/Info-to-Graphics/pull/3) (the guide) is already contained in `main` and can be closed.
+- **Branches:** `main` holds what Main runs. On 2026-11-29 it was fast-forwarded from `9a82f5b` to `3d46364` (= `feature/four-elements`), and GitHub marked [PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2) as merged. Start new shared work from `main`. Later on 2026-11-29 `main` was fast-forwarded to `7233cab` (`feature/isometric-v2`): the styles are now Poster and Vivid, with Isometric hidden (owner-approved). `feature/isometric-v2` is level with `main`; use it for the next experiments. [PR #3](https://github.com/clil-june/Info-to-Graphics/pull/3) (the guide) is already contained in `main` and can be closed.
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
@@ -129,7 +129,8 @@ Last updated 2026-11-29 (Claude Code: PR #2 merged into main; main Artifact vers
 - **Isometric hidden, Vivid kept (owner's choice, 2026-11-29), on `feature/isometric-v2`, test Artifact version 13 (`1795947055-eca5`):** the owner prefers Vivid to Isometric. The Isometric button is hidden, not deleted, because Vivid is built from the Isometric rules (`vividText()` over `STYLES.isometric`); removing them would mean rewriting Vivid.
   - **Code:** the `data-style="isometric"` button has `hidden`; `.style-switch` has two columns; `HIDDEN_STYLES = {isometric: 'vivid'}` makes `syncStyle()` press Vivid when a draft or older result is in Isometric, so the next Generate redraws it in Vivid. Saved Isometric results still open and export unchanged.
   - **Verified** in the built-in Chromium pane on the local static server: only Poster and Vivid show (103 px each); a project whose draft was set to `isometric` in IndexedDB reopened with Vivid pressed; no console errors.
-  - **Unverified:** real generations; not yet on Main (needs the owner's approval, and would bring Vivid with it).
+  - **Unverified:** real generations.
+  - **Moved to Main (owner-approved, 2026-11-29):** `main` fast-forwarded to `7233cab`; main Artifact **version 24 (`1795947251-fb78`)**, capabilities carried forward. Restore point: main version 23 = `39c5e84`.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
