@@ -1,6 +1,50 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: written summary on a matching panel; Info to Graphics 2 version 3).
+Last updated 2026-11-29 (Claude Code: IG 2 interface from the owner's frames, on feature/isometric-v2).
+
+## IG 2 interface from the owner's frames (Claude Code, 2026-11-29)
+
+- **Current task:** the owner redesigned the workspace in a series of frames, explained one by one, and asked that nothing be added beyond them ("It's important to me that you follow my instruction and not add anything I haven't told you to"). Work started on "Let's get going".
+- **Branch / PR:** `feature/isometric-v2`; published only to Info to Graphics 2. `main` and the Q7iC Artifact are unchanged.
+- **Owner's frames and answers:**
+  - **Default page:** IG 2 logo, an "Add Source" field with a paperclip button, an "Ask Anything" box, the Style toggle, a purple Generate button, Source Library and Questions tabs at the foot of the left column, a home button and the project's name tab above a grey canvas, "Magic coming soon..." with sparkles when empty, a Move Elements / Move Text bar, and the gallery strip on the right.
+  - **Home page:** reached from the house button. All projects as cards; a double-click on a name renames it; the purple "+" card makes a new project.
+  - **Style toggle:** Poster is now "Style 1" (blue strip, light pill on the left) and Vivid is "Style 2" (grey strip, dark pill on the right); clicking switches between them.
+  - **Source Library and Questions:** collapsed at the bottom and opening upward.
+  - **Gallery:** slides in from the right over a darkened, blurred page. Select turns selection mode on (a selected picture gets a grey tint and a blue check). Format and Export are inactive until something is selected.
+  - **Move bar:** the owner asked for it "there for now but inactive. I don't want it to do anything".
+- **Decisions where the frames were silent** (owner sent no answer to the questions; simplest reading chosen):
+  - **Questions:** lists the questions asked in this project, with no click action.
+  - **Artwork:** the logo, house, picture icon, sparkles and Style strips are close redrawings in inline SVG, to be replaced with the owner's files.
+  - **Selection:** a gallery click outside Select mode opens that result. Turning Select off clears the selection. New results are no longer pre-selected.
+  - **Drawers:** only one opens at a time.
+  - **Naming:** new projects are named "Project N" (the first one "Project 1").
+- **What changed (`index.html`):**
+  - **App styles and layout:** rewritten (the `appcss` block and the markup between `#app` and the project dialog). The old header, mobile tabs, project dropdown and three-button style switch are gone. The format picker stays hidden (16:9 only).
+  - **JS:**
+    - `setDisclosure` drives the two drawers (`data-open`, `data-raised`). New `renderQuestions`.
+    - `renderProjects` fills `#projectTab`.
+    - Home page: `openHome`, `renderHome`, `renameOnHome`, `nextProjectName`.
+    - Gallery: `setGalleryOpen` and `setSelectMode`; the tile click opens or selects.
+    - Style toggle: `#styleToggle` with `STYLE_NAMES`.
+    - `addVersion` no longer pre-selects. The empty canvas shows sparkles; the summary panel has an "Information Summary" heading.
+  - Generation, prompts, rendering, export, the summary and all checks are unchanged.
+- **What was verified** (built-in Chromium pane, standalone `index.html` on the local static server, stand-in `window.claude` at `?stub=1`, 1920 × 1080):
+  - `node --check` on the inline script. A fresh tab showed no console errors.
+  - **Default page:** matches the frame.
+  - **Generation:** the picture fills the canvas width (1463 px of 1531), the Information Summary panel is the same width below it, and the move bar floats over the bottom.
+  - **Drawers:** each opens upward. With Questions open, Source Library's header stays visible above it. Opening one closes the other.
+  - **Style toggle:** switches Style 1 ↔ Style 2 and the look matches both frames.
+  - **Gallery:** opens with a backdrop and closes from the arrow. A click outside Select mode opens the result without selecting it. Format and Export are inactive until a picture is selected in Select mode, then active, with the tint and check.
+  - **Home page:** lists the projects. A double-click renamed one (the tab updated), "+" made "Project 3" and opened it, and a card click opened a project.
+  - **At 375 px:** no horizontal scroll; the gallery strip sits at mid-height.
+  - **Caught during testing:** the opening `<style id="appcss">` tag was dropped by the first edit and restored. The Questions panel covered Source Library's title (spacing fixed). New results were pre-selected for export (removed).
+- **Unverified:**
+  - the look inside claude.ai;
+  - a real PNG, JPEG or PDF export from the new panel;
+  - real generations;
+  - how closely the redrawn artwork matches the owner's originals.
+- **Next step:** the owner sends the remaining frames, or the original artwork files; the owner reviews in Info to Graphics 2 before anything goes to `main`.
 
 ## Written summary under each infographic (Claude Code, 2026-11-29)
 
