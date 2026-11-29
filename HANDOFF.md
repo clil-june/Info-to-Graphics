@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 interface from the owner's frames, on feature/isometric-v2).
+Last updated 2026-11-29 (Claude Code: IG 2 interface; Info to Graphics 2 version 4).
 
 ## IG 2 interface from the owner's frames (Claude Code, 2026-11-29)
 
@@ -44,6 +44,7 @@ Last updated 2026-11-29 (Claude Code: IG 2 interface from the owner's frames, on
   - a real PNG, JPEG or PDF export from the new panel;
   - real generations;
   - how closely the redrawn artwork matches the owner's originals.
+- **Published:** Info to Graphics 2 **version 4, `1795969421-ce71`**, from `5865b0b` with the title "Info to Graphics 2". Capabilities and contract `0.2.96` were carried forward. At publish time the artifact was shared as "Anyone with the link" (the owner shared it).
 - **Next step:** the owner sends the remaining frames, or the original artwork files; the owner reviews in Info to Graphics 2 before anything goes to `main`.
 
 ## Written summary under each infographic (Claude Code, 2026-11-29)
