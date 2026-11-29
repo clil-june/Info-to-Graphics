@@ -4,7 +4,7 @@ Drop in sources, say in a sentence or two what the infographic should show, and 
 
 ## Using it
 
-1. Click **create infographic** to open the workspace. Use **New Project** to name a project. Click the current project name in the left panel to switch projects or rename the current one.
+1. The app opens straight into the workspace with your last project. Use **New Project** to name a project. Click the current project name in the left panel to switch projects or rename the current one.
 2. **Add your sources.** Drop files or choose them with the paperclip. Paste one or more links or source text into the same field, then press **Enter** or **Generate** to submit any text still in the field. Supported files include PDF, Word (.docx), text, CSV, JSON, and images. Open **Source Library** to see the sources for the current project. Long names fit on one line, with the full name available on hover.
 3. **Name the information you're after**, for example “Where do blue whales feed?”. Choose the drawing style, **Poster** or **Isometric**. Every infographic is made for **Presentation, 1920 × 1080 px (16:9)**: show the shortest accurate answer in large type and one dominant visual (owner's decision, 29 November 2026; the 4:5 and A4 formats are no longer offered, though older results in those formats still open and export).
    - **Poster**: flat mid-century poster illustration with one soft colour field and a vivid subject and key numbers (the original house style).
