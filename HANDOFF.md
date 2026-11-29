@@ -26,6 +26,16 @@ Last updated 2026-11-29 (Codex: event-driven Vivid capybara loader, based on Inf
 - `node --test tests/capybara-loader.test.cjs`: 11 lifecycle checks passed, including automatic success, mid-turn interruption, early completion, cancellation, background tabs, reduced motion, missing/late images, restart cleanup, small/hidden stages and home navigation.
 - Rendered the integrated loader with the native Canvas runtime (`@napi-rs/canvas`), inspected dance/raised-paw turn/finale snapshots, and sampled pixels around the sprite: exact stage grey `#e6e6e6`, with no white rectangle. This is a Canvas check, not a full browser or live Claude test.
 
+### Browser check (Claude Code, 2026-11-29)
+
+- Run in the built-in Chromium pane on the standalone `index.html` (`c18c434`) with the stand-in `window.claude` (`?stub=1`, answers slowed to 11-20 s), at 1440 × 810 and 1000 × 562.
+  - **Dancing:** the capybara walks in and dances on the plain grey stage, with no white rectangle.
+  - **Progress row:** "Magic coming soon…", the timer and Stop show in grey (`#7a7a7a`); nothing covers them.
+  - **Success:** the result opened afterwards.
+  - **Stop:** the loader disappeared at once, the status read "Stopped.", no result was added and Generate was enabled again.
+  - **Console:** a fresh tab showed no errors. `node --check` passes.
+- **Not run here:** `tests/capybara-loader.test.cjs` (`node --test` needs a newer Node than the v14 on this machine). The pane crops screenshots, so the bow and star exit were not seen frame by frame.
+
 ### Still open / unverified
 
 - **Not yet published to Claude.** The published Info to Graphics 2 is still version 10 unless a later publish is recorded below. GitHub source changes do not update the Artifact.
