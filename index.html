@@ -82,8 +82,8 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 .area{width:100%;min-height:126px;border:1px solid var(--rule);background:var(--field);border-radius:12px;padding:11px 13px;resize:vertical}
 .work-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
 .work-actions:has(> .format-picker[hidden]){grid-template-columns:minmax(0,1fr)}
-.style-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid var(--control-border);border-radius:999px;background:var(--sheet)}
-.style-switch button{min-height:32px;min-width:0;border:0;border-radius:999px;padding:0 8px;background:none;color:inherit;opacity:.72;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.style-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border:1px solid var(--control-border);border-radius:999px;background:var(--sheet)}
+.style-switch button{min-height:32px;min-width:0;border:0;border-radius:999px;padding:0 3px;background:none;color:inherit;opacity:.72;font-size:12px;letter-spacing:-.01em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .style-switch button:not(:disabled):hover{background:var(--hover);opacity:1}
 .style-switch button[aria-pressed="true"]{background:var(--hover);color:var(--teal);opacity:1}
 .style-switch button:focus-visible{outline-offset:-2px}
@@ -404,7 +404,8 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
           <textarea id="briefIn" class="area" placeholder="Name the information you’re after" aria-label="Name the information you’re after"></textarea>
           <div class="style-switch" id="styleSwitch" role="group" aria-label="Drawing style">
             <button type="button" data-style="poster" aria-pressed="true" title="Flat mid-century poster: one bold colour field">Poster</button>
-            <button type="button" data-style="isometric" aria-pressed="false" title="Flat isometric: greys with one meaningful accent colour">Isometric</button>
+            <button type="button" data-style="isometric" aria-pressed="false" title="Flat isometric: white background, natural muted colours">Isometric</button>
+            <button type="button" data-style="vivid" aria-pressed="false" title="Flat isometric with a saturated palette">Vivid</button>
           </div>
           <div class="work-actions">
             <div class="format-picker" id="formatPicker" hidden>
@@ -2019,6 +2020,31 @@ ${ex}
 </example>`;
     }
   }
+};
+/* Third style (owner's test, 2026-11-29): Flat Isometric with a saturated palette. Everything else (white background,
+   grey people, rules, library, examples) is the Isometric style; only the hues change, mapped one to one. */
+const ISO_VIVID_MAP = {'#CB665C': '#E4533F', '#B9784D': '#D8762E', '#A98942': '#E2A62A', '#608B69': '#3E9B58',
+  '#438A90': '#12959A', '#6083BA': '#2F6FD6', '#8677AC': '#7A5CC8', '#B0718A': '#D94F86'};
+const vividText = t => String(t)
+  .replace(/#[0-9a-f]{6}/gi, h => ISO_VIVID_MAP[h.toUpperCase()] || h)
+  .replace(/FLAT_ISOMETRIC_PALETTE_V2/g, 'FLAT_ISOMETRIC_PALETTE_VIVID')
+  .replace(/natural muted colour/g, 'natural saturated colour');
+const ISO_PALETTE_VIVID = `FLAT_ISOMETRIC_PALETTE_VIVID (the Flat Isometric palette with saturated hues; owner's test 2026-11-29)
+Neutrals: White #FFFFFF (background), Paper gray #F2F2F2, Light gray #D9D9D9, Mid gray #A6A6A6, Dark gray #666666, Graphite #252525.
+Natural saturated hues, one per object: Coral #E4533F (apples, tomatoes, books, alerts), Caramel #D8762E (coffee, oranges, juice, clay, wood, bread), Gold #E2A62A (coins, money, grain, honey, sunlight), Green #3E9B58 (leaves, plants, nature), Teal #12959A (medicine, technology, treated water), Blue #2F6FD6 (water, sky, air, cold, ice), Violet #7A5CC8 (night, sleep, chemistry, ideas), Raspberry #D94F86 (the body, health, care, sweets).
+- Clear, rich and lively colours, but never neon or fluorescent. 3 to 4 hues per picture at most. Shade an object with lighter and darker tones of its own hue, never a second hue. Never a colour that misreads the object.
+- The subject of the answer takes the full-strength hue; supporting objects lighter tones of their hues; a baseline or past value may be grey. People and hands stay grey.
+- One object, one colour across the whole picture. Text is Graphite, except key numbers in their subject's full-strength hue (large numbers need 3:1 contrast with white).
+- Theme: data-bg #FFFFFF, data-ink #252525, data-muted #666666, data-accent the subject's hue, data-texture="none".
+${CONTRAST_RULES}`;
+STYLES.vivid = {
+  id: 'vivid', name: 'Flat Isometric Vivid', paletteName: 'FLAT_ISOMETRIC_PALETTE_VIVID',
+  get artDirection(){ return vividText(STYLES.isometric.artDirection); },
+  get palette(){ return ISO_PALETTE_VIVID; },
+  get drawing(){ return vividText(STYLES.isometric.drawing); },
+  typography: ISO_TYPOGRAPHY,
+  get texture(){ return STYLES.isometric.texture; },
+  example: format => vividText(STYLES.isometric.example(format)).replace('Example in the Flat Isometric style', 'Example in the Flat Isometric Vivid style')
 };
 const DEFAULT_STYLE = 'poster';
 const validStyle = id => Object.hasOwn(STYLES, id) ? id : DEFAULT_STYLE;

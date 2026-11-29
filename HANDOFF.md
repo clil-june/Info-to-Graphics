@@ -110,6 +110,14 @@ Last updated 2026-11-29 (Claude Code: welcome screen removed, merged; main Artif
   - **Verified** in the built-in Chromium pane on the local static server: no `#home`; the workspace shows the last project on load; a stand-in generation rendered; no console errors.
   - **Unverified:** first load with an empty browser store on claude.ai.
 - **Merged:** the welcome-screen removal was fast-forwarded into `feature/four-elements` at `f1a32ab`. The main Artifact is now **version 23 (`1795943256-1f03`)**. Restore point: main version 22 = `a2cde76`.
+- **Third style "Vivid" (owner's test, 2026-11-29), on `feature/isometric-v2`, test Artifact version 12 (`1795943927-d3df`):** Flat Isometric with a saturated palette. Everything else is the Isometric style: the white background, grey people, rules, library and examples.
+  - **Code:**
+    - `STYLES.vivid` reuses `STYLES.isometric` through `vividText()`. It maps the eight muted hues one to one in the prompt texts and examples: Coral `#CB665C`→`#E4533F`, Terracotta `#B9784D`→`#D8762E`, Ochre `#A98942`→`#E2A62A`, Sage `#608B69`→`#3E9B58`, Muted teal `#438A90`→`#12959A`, Muted blue `#6083BA`→`#2F6FD6`, Lavender `#8677AC`→`#7A5CC8`, Dusty rose `#B0718A`→`#D94F86`.
+    - It renames the palette anchor to `FLAT_ISOMETRIC_PALETTE_VIVID` and the wording "natural muted colour" to "natural saturated colour".
+    - `ISO_PALETTE_VIVID` is its own palette text: rich but never neon, the subject at full strength.
+  - **UI:** a third style button, "Vivid". The switch now has three columns, with tighter padding and 12 px text so "Isometric" fits in the narrow rail.
+  - **Verified** in the built-in Chromium pane on the local static server, with `.claude/stub-example-style.js`: the Vivid button is pressed; the prompt has the vivid palette and no V2 or muted hexes; the 16:9 example rendered with `#D8762E` numbers and saturated assets; all three buttons fit at 68 px; no console errors.
+  - **Unverified:** real generations.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
