@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: main Artifact version 26, link errors show their code; contract 0.2.96).
+Last updated 2026-11-29 (Claude Code: Info to Graphics 2 created for shared use, from main 3882677).
 
 ## Which Artifact is which (read this first)
 
@@ -11,6 +11,14 @@ Last updated 2026-11-29 (Claude Code: main Artifact version 26, link errors show
   - **Cause found (2026-11-29):** on version 26 the collaborator's message ends in `(no mcp)`: `claude.use('mcp')` resolved `null` (not served or not granted; the runtime does not say which). The Artifact runtime guide for contract 0.2.96 says the `mcp` grant is viewer-consented and "outside viewers get `null`": a viewer outside the owner's organization never gets connectors or `host:claude_browser`. The owner's personal account is its own organization, so the collaborator is an outside viewer. The contract pin does not change this. Fixes: the collaborator reads links in a copy published from `main` in their own account (as with the retired Artifact), or both accounts join one Team organization; pasting the page text works everywhere.
   - **Version 26:** a failed link read now shows the code Claude gave in brackets (`errCode()`): after "Reading links needs the Claude desktop app" (the `use('mcp')` rejection, `no window.claude` or `no mcp`) and after "Could not read the link". Verified in the built-in Chromium pane on the local static server: a link shows "(no window.claude)". Unverified on claude.ai: which code the collaborator gets.
 - **Test, for experiments:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF ("Info to Graphics (test)"). Publish from `feature/isometric-v2` first and move to Main only after the owner approves.
+- **Info to Graphics 2, for shared use (created 2026-11-29 by Claude Code at the owner's request):** https://claude.ai/artifact/6KnKdpfNRPvkoabqAiZZH4, version 1 (`1795957155-616b`).
+  - **Account:** published from the same claude.ai account as the old QssQb37 Artifact, where link reading worked for the collaborator; the owner wants an artifact both can fully use.
+  - **Contents:** `index.html` from `main` at `3882677` (version 26 code), with only the `<title>` changed to "Info to Graphics 2", plus the six `references/flat-isometric/prompt/*.webp` files.
+  - **Capabilities and contract:** `{"sample":{"images":true},"downloads":{},"mcp":{"servers":[{"server":"host:claude_browser","tools":["preview_start","get_page_text"]}]}}`; contract pinned to `0.2.96`.
+  - **Verified:** a read-back shows the stored declaration and contract above, all seven files with their sizes, and the page containing that code byte for byte (line endings normalised), plus only the host's standard wrapper.
+  - **Sharing:** private when created. The owner shares it from its Share menu: by email, with edit access for anyone who should publish.
+  - **Unverified:** link reading and generation by other accounts.
+  - **Publishing:** only Claude sessions signed in to this account can publish here. Record each publish in this file.
 - **Old, retired:** https://claude.ai/artifact/QssQb37NrpXPg5Z3MWvYKZ (in another account; its last version was 52, from `d83647a`). It is no longer updated: do not publish to it.
 - **Access:** Main and Test are private to the owner. A collaborator needs the owner to share them from the page's Share menu, with edit access to publish. Publishing to someone else's Artifact without that access fails. Read the live version first and record each publish here, because two people may publish to the same Artifact.
 - **Branches:** `main` holds what Main runs. On 2026-11-29 it was fast-forwarded from `9a82f5b` to `3d46364` (= `feature/four-elements`), and GitHub marked [PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2) as merged. Start new shared work from `main`. Later on 2026-11-29 `main` was fast-forwarded to `7233cab` (`feature/isometric-v2`): the styles are now Poster and Vivid, with Isometric hidden (owner-approved). `feature/isometric-v2` is level with `main`; use it for the next experiments. [PR #3](https://github.com/clil-june/Info-to-Graphics/pull/3) (the guide) is already contained in `main` and can be closed.
