@@ -1,13 +1,14 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: main Artifact version 25, runtime contract pinned to 0.2.96).
+Last updated 2026-11-29 (Claude Code: main Artifact version 26, link errors show their code; contract 0.2.96).
 
 ## Which Artifact is which (read this first)
 
-- **Main, in use:** https://claude.ai/artifact/Q7iCc5Rf2E7vbMiekyiPZp ("Info to Graphics", in the owner's current claude.ai account), version 25 as of 2026-11-29 (`1795948615-d370`; `index.html` identical to `main` at `1ff6691`). Publish releases here only. It is shared as "anyone with the link".
+- **Main, in use:** https://claude.ai/artifact/Q7iCc5Rf2E7vbMiekyiPZp ("Info to Graphics", in the owner's current claude.ai account), version 26 as of 2026-11-29 (`1795949412-10dd`; version 25 = `1795948615-d370`). Publish releases here only. It is shared as "anyone with the link".
   - **Runtime contract: pinned to `0.2.96`** (it was `0.2.99` up to version 24). 0.2.96 is the version used by the copy where reading links works for another account. A publish that omits `contract` keeps 0.2.96; do not pass `latest` unless you mean to undo this.
   - **Capabilities (stored declaration, checked by reading the Artifact):** `{"sample":{"images":true},"downloads":{},"mcp":{"servers":[{"server":"host:claude_browser","tools":["preview_start","get_page_text"]}]}}`. Version 24 already had exactly these; version 25 passes them explicitly.
-  - **Unverified:** link reading from another account on version 25 (needs that account to try it in the Claude desktop app).
+  - **Link reading for the collaborator (open, 2026-11-29):** in the desktop app, after reloading, the collaborator sees "Reading links needs the Claude desktop app" on the main Artifact: `window.claude.use('mcp')` fails before any page is opened. The link code is unchanged since the retired Artifact (v52, `d83647a`), where it worked; that Artifact belongs to another account. Hypothesis, unproven: host MCP (`host:claude_browser`) is not given to a viewer of an Artifact owned by someone else. Tests asked for: the owner reads the same link on Main; the collaborator reads it on the retired Artifact.
+  - **Version 26:** a failed link read now shows the code Claude gave in brackets (`errCode()`): after "Reading links needs the Claude desktop app" (the `use('mcp')` rejection, `no window.claude` or `no mcp`) and after "Could not read the link". Verified in the built-in Chromium pane on the local static server: a link shows "(no window.claude)". Unverified on claude.ai: which code the collaborator gets.
 - **Test, for experiments:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF ("Info to Graphics (test)"). Publish from `feature/isometric-v2` first and move to Main only after the owner approves.
 - **Old, retired:** https://claude.ai/artifact/QssQb37NrpXPg5Z3MWvYKZ (in another account; its last version was 52, from `d83647a`). It is no longer updated: do not publish to it.
 - **Access:** Main and Test are private to the owner. A collaborator needs the owner to share them from the page's Share menu, with edit access to publish. Publishing to someone else's Artifact without that access fails. Read the live version first and record each publish here, because two people may publish to the same Artifact.

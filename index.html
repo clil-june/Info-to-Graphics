@@ -2789,8 +2789,9 @@ const BROWSER = 'host:claude_browser';
 let linkChain = Promise.resolve();
 function readLinkQueued(url){ const run = linkChain.then(() => readLink(url), () => readLink(url)); linkChain = run.catch(() => {}); return run; }
 async function readLink(url){
-  const mcp = window.claude?.use ? await window.claude.use('mcp').catch(() => null) : null;
-  if (!mcp) throw new Error('Reading links needs the Claude desktop app. Paste the page text below.');
+  let why = window.claude?.use ? '' : 'no window.claude';
+  const mcp = window.claude?.use ? await window.claude.use('mcp').catch(e => { why = errCode(e); return null; }) : null;
+  if (!mcp) throw new Error('Reading links needs the Claude desktop app. Paste the page text below. (' + (why || 'no mcp') + ')');
   let res; try{ res = await mcp.callTool(BROWSER, 'preview_start', {url}); }catch(e){ throw new Error(linkErr(e)); }
   const raw = JSON.stringify(res.payload ?? res.content ?? '');
   const tabId = (raw.match(/tabId\\?"?\s*[:= ]\s*\\?"?([\w-]+)/) || [])[1];
@@ -2802,12 +2803,14 @@ async function readLink(url){
   if (!txt || txt.trim().length < 80) throw new Error('The page had almost no text. Paste it below.');
   return txt;
 }
+/* The code (or message) Claude gave, shown in brackets so a failed link read can be diagnosed from a screenshot. */
+function errCode(e){ return String(e?.code || e?.message || e || '').slice(0, 120); }
 function linkErr(e){
   switch (e?.code){
     case 'server_not_connected': return 'Links can only be read in the Claude desktop app. Paste the page text below.';
     case 'cancelled': case 'not_in_manifest': case 'approval_required': return 'Browser access was not allowed. Paste the page text below.';
     case 'tool_error': return 'The browser could not open that page. Paste its text below.';
-    default: return 'Could not read the link. Paste the page text below.';
+    default: return 'Could not read the link. Paste the page text below.' + (errCode(e) ? ` (${errCode(e)})` : '');
   }
 }
 
