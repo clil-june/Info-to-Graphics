@@ -19,6 +19,7 @@ Last updated 2026-11-29 (Claude Code: written summary under each infographic, on
   - **Gallery:** going back to the first version brings its summary back.
   - **Console:** no errors.
   - **Caught during testing:** `visualPoster()` first removed the summary before it was stored; the allowed list was extended.
+- **Published:** to Info to Graphics 2 (https://claude.ai/artifact/6KnKdpfNRPvkoabqAiZZH4) as **version 2, `1795964378-59cd`**, from `09216e6` with the title "Info to Graphics 2". Capabilities and contract `0.2.96` were carried forward. The artifact was still private ("readable by only you") at publish time. The main Artifact Q7iC is not changed.
 - **Unverified:**
   - whether real Claude output includes good summaries;
   - phone width;
