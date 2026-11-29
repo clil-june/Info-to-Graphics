@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Codex: event-driven Vivid capybara loader, based on Info to Graphics 2 version 10; Claude publication pending).
+Last updated 2026-11-29 (Codex: capybara loader; published by Claude Code as Info to Graphics 2 version 11).
 
 ## Current task — capybara loading scene (Codex, 2026-11-29)
 
@@ -36,9 +36,13 @@ Last updated 2026-11-29 (Codex: event-driven Vivid capybara loader, based on Inf
   - **Console:** a fresh tab showed no errors. `node --check` passes.
 - **Not run here:** `tests/capybara-loader.test.cjs` (`node --test` needs a newer Node than the v14 on this machine). The pane crops screenshots, so the bow and star exit were not seen frame by frame.
 
+### Published (Claude Code, 2026-11-29)
+
+- After confirming the live version was still 10 (`1795973854-4c46`), `index.html` from `c18c434` (title "Info to Graphics 2") went to Info to Graphics 2 as **version 11, `1795974529-2418`**. Contract `0.2.96`, capabilities and the six reference images were carried forward. A read-back contains the page. Rollback: version 10.
+
 ### Still open / unverified
 
-- **Not yet published to Claude.** The published Info to Graphics 2 is still version 10 unless a later publish is recorded below. GitHub source changes do not update the Artifact.
+- **Published as version 11 (see above).** Earlier note: The published Info to Graphics 2 is still version 10 unless a later publish is recorded below. GitHub source changes do not update the Artifact.
 - Full browser and live Claude generation remain unverified in this environment. The installed Chromium executable is missing; downloading the headless browser was blocked (HTTP 403). No live generation was claimed.
 
 ### Next step
