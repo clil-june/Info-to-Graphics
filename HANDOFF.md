@@ -1,6 +1,26 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 interface; Info to Graphics 2 version 4).
+Last updated 2026-11-29 (Claude Code: IG 2 proportions, question and gallery clicks).
+
+## IG 2 proportions, questions and gallery clicks (Claude Code, 2026-11-29, follow-up)
+
+- **Owner feedback:** everything looked bulkier and bigger than in the frames; the corner radii should match. A question in the Questions list should open its infographic. A gallery click outside Select mode should open that result on the main canvas.
+- **Cause of the bulk:** the frames are 1920 px wide and every size had been set in fixed pixels, so on a smaller screen the controls kept their full size while the space around them shrank.
+- **What changed (`index.html`):**
+  - **Scaling:** the workspace part of `appcss` (everything before `.project-dialog`) now uses `--u`, one design pixel of the 1920-wide frames, `clamp(0.7px, 100vw / 1920, 1.4px)`. 215 sizes of 3 px or more became `calc(N * var(--u))`; hairlines stay. The phone layout (≤ 840 px) sets `--u:1px`. The dialog, toast and generation screen are unchanged.
+  - **Measured against the frames:** the gallery has 116 px left padding, a 75 px top and 287 px tiles; the arrow sits 28 px in; the move bar is 76 px tall.
+  - **Corner radii from the frames:** the picture and the summary 8, gallery tiles 2, project cards and "+" 4, Select 4, export controls 3. The project tab got curved feet into the canvas.
+  - **New `showVersion(index)`:** shows a result on the canvas, loads its question and marks it in the gallery and the Questions list.
+  - **Questions:** each question is a button that opens the latest infographic made for it; the current one is bold.
+  - **Gallery:** a click outside Select mode calls `showVersion` and closes the gallery. `setGalleryOpen` now lets a close win over a pending slide-in (it found the panel reopening after a quick click).
+- **What was verified** (built-in Chromium pane, local static server, stand-in `window.claude` at `?stub=1`, 1440 × 810, positions converted back to the 1920 frame):
+  - `node --check`; a fresh tab showed no console errors.
+  - **Left column (x, y, w, h), frame values in brackets:** logo 20,10,46,40 (20,10,44,38); Add Source 20,60,196,48 (196 × 48); paperclip 227,60,48,48; Ask Anything 20,124,255,108 (y 124); Style y 248 (249); Generate 20,300,255,60 (y 297); Source tab top 962 (960); Questions tab top 1021 (1020).
+  - **Canvas:** house 320,5,64; tab 393,0,233,76; canvas from 302,76; move bar 859,990,410,72 (865,986,410,76).
+  - **Gallery:** panel from x 1090 (1082), 830 wide; tile 287 × 161 at 145 (1198,145); format 200 × 40 and Export 372 × 40 at y 1021 (1020).
+  - **Home page:** logo at 901,48 (903,50), 118 × 100; first card 340,220, 200 × 162 (340,223).
+  - **Behaviour:** the two questions each showed their own infographic and question. A gallery click showed result 2 on the canvas and closed the gallery and backdrop, without selecting it. A quick open-then-close stays closed. Select mode still selects with the tint and check.
+- **Unverified:** the look inside claude.ai at the owner's screen size; screens narrower than about 1280 px (sizes stop shrinking there, so the layout is slightly larger than the frames).
 
 ## IG 2 interface from the owner's frames (Claude Code, 2026-11-29)
 
