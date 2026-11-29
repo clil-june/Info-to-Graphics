@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 polish).
+Last updated 2026-11-29 (Claude Code: IG 2 polish; Info to Graphics 2 version 6).
 
 ## IG 2 polish (Claude Code, 2026-11-29, second follow-up)
 
@@ -23,6 +23,7 @@ Last updated 2026-11-29 (Claude Code: IG 2 polish).
   - **Format menu:** label-to-arrow gap 7 px, arrow centred with the name; switching to JPEG updated the label; enabled once a picture is selected.
   - **Format to Export:** 12 px apart.
   - **Canvas scroll bar:** 6 px wide, light grey, no arrows.
+- **Published:** Info to Graphics 2 **version 6, `1795971762-cc0b`**, from `657f189`, with capabilities and contract `0.2.96` carried forward.
 - **Unverified:** inside claude.ai; Firefox and Safari scroll bars.
 
 ## IG 2 proportions, questions and gallery clicks (Claude Code, 2026-11-29, follow-up)
