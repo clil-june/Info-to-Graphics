@@ -36,7 +36,7 @@ button:disabled,select:disabled{cursor:default}
 .link:not(:disabled):hover{color:var(--ink);text-decoration:underline}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
-::-webkit-scrollbar-track{background:transparent;margin:24px 0}
+::-webkit-scrollbar-track{background:transparent;margin:64px 0}
 ::-webkit-scrollbar-thumb{background:#d4d4d4;border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:#c2c2c2}
 ::-webkit-scrollbar-corner{background:transparent}
@@ -50,20 +50,20 @@ button:disabled,select:disabled{cursor:default}
 .logo svg{display:block;width:100%;height:100%}
 .rail-controls{display:grid;gap:calc(16 * var(--u))}
 .source-form{display:grid;grid-template-columns:minmax(0,1fr) calc(48 * var(--u));gap:calc(11 * var(--u));align-items:stretch}
-.source-form input{min-width:0;height:calc(48 * var(--u));border:0;border-radius:calc(3 * var(--u));background:var(--field);box-shadow:var(--lift);padding:0 calc(9 * var(--u));font-size:calc(13 * var(--u))}
+.source-form input{min-width:0;height:calc(48 * var(--u));border:0;border-radius:calc(8 * var(--u));background:var(--field);box-shadow:var(--lift);padding:0 calc(9 * var(--u));font-size:calc(13 * var(--u))}
 .source-form.over input{outline:2px solid var(--sky)}
-.source-form .attach{display:grid;place-items:center;height:calc(48 * var(--u));padding:0;border:0;border-radius:calc(3 * var(--u));background:var(--sky);color:#fff}
+.source-form .attach{display:grid;place-items:center;height:calc(48 * var(--u));padding:0;border:0;border-radius:calc(8 * var(--u));background:var(--sky);color:#fff}
 .source-form .attach:hover{filter:brightness(.95)}
-.area{width:100%;height:calc(108 * var(--u));border:0;border-radius:calc(3 * var(--u));background:var(--field);box-shadow:var(--lift);padding:calc(9 * var(--u));font-size:calc(13 * var(--u));resize:none;overflow-y:auto}
-.style-toggle{position:relative;display:block;width:100%;height:calc(36 * var(--u));padding:0;border:0;border-radius:calc(3 * var(--u));overflow:hidden;background:var(--sky) var(--style1-art) center/cover no-repeat;box-shadow:var(--lift)}
+.area{width:100%;height:calc(108 * var(--u));border:0;border-radius:calc(8 * var(--u));background:var(--field);box-shadow:var(--lift);padding:calc(9 * var(--u)) calc(10 * var(--u));font-size:calc(13 * var(--u));resize:none;overflow-y:auto}
+.style-toggle{position:relative;display:block;width:100%;height:calc(36 * var(--u));padding:0;border:0;border-radius:calc(8 * var(--u));overflow:hidden;background:var(--sky) var(--style1-art) center/cover no-repeat;box-shadow:var(--lift)}
 .style-toggle[data-style="vivid"]{background:#a8a8a8 var(--style2-art) center/cover no-repeat}
-.style-pill{position:absolute;top:calc(4 * var(--u));bottom:calc(4 * var(--u));left:calc(4 * var(--u));width:47%;display:grid;place-items:center;border-radius:calc(3 * var(--u));background:var(--sky-3);color:var(--violet);font-size:calc(13 * var(--u));font-weight:700;transition:left .2s ease,background .2s ease,color .2s ease}
+.style-pill{position:absolute;top:calc(4 * var(--u));bottom:calc(4 * var(--u));left:calc(4 * var(--u));width:47%;display:grid;place-items:center;border-radius:calc(6 * var(--u));background:var(--sky-3);color:var(--violet);font-size:calc(13 * var(--u));font-weight:700;transition:left .2s ease,background .2s ease,color .2s ease}
 .style-toggle[data-style="vivid"] .style-pill{left:calc(53% - calc(4 * var(--u)));background:#4a4a4a;color:#fff;font-weight:500}
 .style-toggle[data-style="vivid"] .style-pill b{color:var(--sky)}
 .style-pill b{font-weight:inherit}
 .style-toggle:disabled{opacity:.6}
 .work-actions{display:grid}
-.work-actions .btn.primary,#goBtn{height:calc(60 * var(--u));border:0;border-radius:calc(3 * var(--u));background:var(--violet);color:#fff;font-size:calc(18 * var(--u));font-weight:700;box-shadow:var(--lift)}
+.work-actions .btn.primary,#goBtn{height:calc(60 * var(--u));border:0;border-radius:calc(8 * var(--u));background:var(--violet);color:#fff;font-size:calc(18 * var(--u));font-weight:700;box-shadow:var(--lift)}
 #goBtn:not(:disabled):hover{background:var(--violet-hover)}
 #goBtn:disabled{opacity:.6}
 .status,.note{font-size:calc(12 * var(--u));color:var(--ink-2);margin:0}
@@ -72,18 +72,19 @@ button:disabled,select:disabled{cursor:default}
 .format-picker{display:none}
 
 /* Source Library and Questions: tabs at the foot of the column that open upward */
-.drawers{display:flex;flex-direction:column;margin-top:auto;padding-top:calc(48 * var(--u));min-height:0}
-.drawers[data-open]{flex:1}
-.drawer{display:flex;flex-direction:column;min-height:0;border-radius:calc(16 * var(--u)) calc(16 * var(--u)) 0 0;color:#fff;box-shadow:0 -2px calc(6 * var(--u)) rgba(0,0,0,.08)}
+.drawers{display:flex;flex-direction:column;flex:0 1 auto;margin-top:auto;padding-top:calc(48 * var(--u));min-height:0;transition:flex-grow .55s cubic-bezier(.22,.61,.36,1)}
+.drawers[data-open]{flex-grow:1}
+.drawer{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;transition:flex-grow .55s cubic-bezier(.22,.61,.36,1);border-radius:calc(16 * var(--u)) calc(16 * var(--u)) 0 0;color:#fff;box-shadow:0 -2px calc(6 * var(--u)) rgba(0,0,0,.08)}
 .drawer + .drawer{margin-top:calc(-30 * var(--u))}
 .drawer.sources{background:var(--sky)}
 .drawer.questions{background:var(--sky-2)}
-.drawer[data-open]{flex:1}
-.drawer-head{position:relative;display:grid;justify-items:center;width:100%;min-height:calc(60 * var(--u));padding:calc(18 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));border:0;background:transparent;color:inherit;font-size:calc(20 * var(--u));font-weight:400;letter-spacing:.01em}
+.drawer[data-open]{flex-grow:1}
+.drawer-head{position:relative;display:grid;transition:padding .45s cubic-bezier(.22,.61,.36,1);justify-items:center;width:100%;min-height:calc(60 * var(--u));padding:calc(18 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));border:0;background:transparent;color:inherit;font-size:calc(20 * var(--u));font-weight:400;letter-spacing:.01em}
 .drawer.sources:not([data-open]) .drawer-head{padding-bottom:calc(42 * var(--u))}
+.drawer:not([data-open]) .drawer-body{opacity:0;overflow:hidden;transition:opacity .2s ease}
 .drawer-head::before{content:"";position:absolute;top:calc(10 * var(--u));left:50%;width:calc(30 * var(--u));height:1px;margin-left:calc(-15 * var(--u));background:currentColor;opacity:.9}
 .drawer[data-raised] .drawer-head::before{top:calc(8 * var(--u));width:calc(9 * var(--u));height:calc(9 * var(--u));margin-left:calc(-5 * var(--u));background:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
-.drawer-body{flex:1;min-height:0;overflow:auto;padding:calc(4 * var(--u)) calc(17 * var(--u)) calc(40 * var(--u))}
+.drawer-body{flex:1 1 0;min-height:0;overflow:auto;opacity:1;transition:opacity .35s ease .15s;padding:calc(4 * var(--u)) calc(17 * var(--u)) calc(40 * var(--u))}
 .drawer.questions .drawer-body{padding-bottom:calc(20 * var(--u))}
 .drawer-body .note{color:#fff;opacity:.85}
 .src-list,.question-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -109,7 +110,9 @@ button:disabled,select:disabled{cursor:default}
 .home-btn svg{width:calc(42 * var(--u));height:calc(42 * var(--u))}
 .project-tab{position:relative;display:grid;place-items:center;height:calc(60 * var(--u));padding:0 calc(34 * var(--u));border-radius:calc(20 * var(--u)) calc(20 * var(--u)) 0 0;background:var(--canvas);color:var(--ink);font-size:calc(22 * var(--u))}
 .project-tab span{display:block;max-width:40vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.stage{position:relative;display:flex;flex-direction:column;overflow:auto;min-width:0;min-height:0;background:var(--canvas);border-radius:calc(22 * var(--u)) calc(22 * var(--u)) 0 0;padding:calc(24 * var(--u)) calc(34 * var(--u)) 0}
+.stage{position:relative;display:flex;flex-direction:column;overflow:auto;min-width:0;min-height:0;background:var(--canvas);border-radius:calc(22 * var(--u)) calc(22 * var(--u)) 0 0;padding:0 calc(34 * var(--u))}
+.stage::before{content:"";position:sticky;top:0;z-index:3;flex:none;display:block;height:calc(24 * var(--u));margin:0 calc(-34 * var(--u));background:var(--canvas)}
+.stage[data-generating]::before{display:none}
 .stage-top{flex:none;display:grid;gap:calc(7 * var(--u));margin:0 0 calc(12 * var(--u))}
 .stage-top:empty{display:none}
 .banner,.check{border-radius:calc(8 * var(--u));padding:calc(8 * var(--u)) calc(11 * var(--u));font-size:calc(12 * var(--u))}
@@ -157,12 +160,16 @@ button:disabled,select:disabled{cursor:default}
 .tile[aria-pressed="true"] .tile-check{display:grid}
 .export-bar{display:grid;grid-template-columns:calc(200 * var(--u)) minmax(0,1fr);gap:calc(16 * var(--u));padding:calc(20 * var(--u)) calc(100 * var(--u)) calc(20 * var(--u)) calc(116 * var(--u))}
 .export-bar select,.export-bar button{height:calc(40 * var(--u));border:0;border-radius:2px;font-size:calc(20 * var(--u))}
-.format-select{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));height:calc(40 * var(--u));border-radius:3px;background:var(--sky);color:#fff;font-size:calc(20 * var(--u))}
-.format-select svg{width:calc(14 * var(--u));height:auto;margin-top:calc(2 * var(--u))}
-.format-select select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0!important;cursor:pointer}
-.format-select:has(select:disabled){opacity:.5}
-.format-select:has(select:disabled) select{cursor:default}
-.format-select:has(select:focus-visible){outline:2px solid var(--violet);outline-offset:3px}
+.format-select{position:relative;height:calc(40 * var(--u))}
+.format-btn{display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));width:100%;height:100%;padding:0;border:0;border-radius:calc(8 * var(--u));background:var(--sky);color:#fff;font-size:calc(20 * var(--u));outline:none}
+.format-btn svg{width:calc(14 * var(--u));height:auto;margin-top:calc(2 * var(--u));transition:transform .2s ease}
+.format-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.format-btn:not(:disabled):hover{filter:brightness(.96)}
+.format-btn:disabled{opacity:.5;cursor:default}
+.format-menu{position:absolute;left:0;right:0;bottom:calc(100% + 8 * var(--u));z-index:4;display:grid;gap:calc(2 * var(--u));margin:0;padding:calc(6 * var(--u));list-style:none;border-radius:calc(10 * var(--u));background:#fff;box-shadow:0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(0,0,0,.16)}
+.format-menu button{display:block;width:100%;padding:calc(8 * var(--u)) calc(12 * var(--u));border:0;border-radius:calc(6 * var(--u));background:transparent;color:var(--ink);font-size:calc(17 * var(--u));text-align:center;outline:none}
+.format-menu button:hover,.format-menu button:focus-visible{background:var(--sky-3)}
+.format-menu button[aria-selected="true"]{color:var(--sky);font-weight:600}
 .export-bar select option{color:var(--ink);background:#fff}
 #exportBtn{background:var(--violet);color:#fff}
 .export-bar :disabled{opacity:.5}
@@ -177,19 +184,20 @@ button:disabled,select:disabled{cursor:default}
 .home-thumb .ig-frame{width:100%}
 .home-thumb svg.pic{width:calc(20 * var(--u));height:calc(20 * var(--u))}
 .home-name{display:grid;place-items:center;padding:0 calc(10 * var(--u));color:#666;font-size:calc(16 * var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.home-name input{width:100%;border:1px solid var(--sky);border-radius:calc(3 * var(--u));padding:calc(3 * var(--u)) calc(6 * var(--u));text-align:center;font-size:calc(15 * var(--u))}
+.home-name input{width:100%;border:0;border-bottom:1px solid var(--sky);border-radius:0;padding:calc(2 * var(--u)) 0;background:transparent;color:#555;text-align:center;font-size:calc(16 * var(--u));outline:none}
+.home-name input::selection{background:var(--sky-3);color:var(--ink)}
 .home-new{display:grid;place-items:center;width:calc(200 * var(--u));height:calc(162 * var(--u));border:0;background:var(--violet);color:#fff;font-size:calc(34 * var(--u));font-weight:300;box-shadow:0 calc(3 * var(--u)) calc(7 * var(--u)) rgba(0,0,0,.18)}
 .home-new:hover{background:var(--violet-hover)}
 .home-new:disabled{opacity:.6}
 
 
 /* corner radii from the owner's frames */
-.stage #out > .ig-frame{border-radius:calc(8 * var(--u))}
-.ig-summary-note{border-radius:calc(8 * var(--u))}
-.tile-preview{border-radius:2px}
-.home-card,.home-new{border-radius:calc(4 * var(--u))}
-.select-btn[aria-pressed="true"]{border-radius:calc(4 * var(--u))}
-.export-bar select,.export-bar button{border-radius:3px}
+.stage #out > .ig-frame{border-radius:calc(16 * var(--u))}
+.ig-summary-note{border-radius:calc(16 * var(--u))}
+.tile-preview{border-radius:calc(8 * var(--u))}
+.home-card,.home-new{border-radius:calc(10 * var(--u))}
+.select-btn[aria-pressed="true"]{border-radius:calc(8 * var(--u))}
+.export-bar select,.export-bar button{border-radius:calc(8 * var(--u))}
 /* a question is a link to its infographic */
 .question-list li{padding:0}
 .question{display:block;width:100%;padding:calc(4 * var(--u)) 0;border:0;background:none;color:#fff;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));text-align:start;overflow-wrap:anywhere;cursor:pointer}
@@ -478,14 +486,14 @@ button:disabled,select:disabled{cursor:default}
     <div class="drawers" id="drawers">
       <section class="drawer sources" id="sourceDrawer">
         <button type="button" id="sourceBtn" class="drawer-head" aria-expanded="false" aria-controls="sourceLibrary">Source Library</button>
-        <div class="drawer-body" id="sourceLibrary" hidden>
+        <div class="drawer-body" id="sourceLibrary" inert>
           <p class="note" id="sourceEmpty">No sources yet.</p>
           <ul class="src-list" id="srcList"></ul>
         </div>
       </section>
       <section class="drawer questions" id="questionDrawer">
         <button type="button" id="questionsBtn" class="drawer-head" aria-expanded="false" aria-controls="questionsPanel">Questions</button>
-        <div class="drawer-body" id="questionsPanel" hidden>
+        <div class="drawer-body" id="questionsPanel" inert>
           <p class="note" id="questionsEmpty">No questions yet.</p>
           <ul class="question-list" id="questionList"></ul>
         </div>
@@ -513,7 +521,7 @@ button:disabled,select:disabled{cursor:default}
       </div>
       <div class="stage-top" id="stageTop"></div>
       <div id="out" class="ig-output"></div>
-      <div class="ig-summary-note" id="summaryNote" hidden><h2>Information Summary</h2><p id="summaryText"></p></div>
+      <div class="ig-summary-note" id="summaryNote" hidden><h2 id="summaryTitle" dir="auto"></h2><p id="summaryText"></p></div>
       <div class="move-bar" aria-hidden="true"><span>Move Elements</span><span>Move Text</span></div>
     </section>
   </main>
@@ -530,8 +538,14 @@ button:disabled,select:disabled{cursor:default}
   <button type="button" class="gallery-close" id="galleryClose" aria-label="Close the gallery"><svg viewBox="0 0 28 52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 4l12 22L8 48"/></svg></button>
   <div class="gallery" id="gallery"></div>
   <div class="export-bar">
-    <div class="format-select"><span id="exportFormatLabel" aria-hidden="true">PNG</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg>
-      <select id="exportFormat" aria-label="Export file type" disabled>
+    <div class="format-select" id="formatSelect">
+      <button type="button" class="format-btn" id="exportFormatBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="exportFormatMenu" aria-label="Export file type: PNG" disabled><span id="exportFormatLabel">PNG</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></button>
+      <ul class="format-menu" id="exportFormatMenu" role="listbox" aria-label="Export file type" hidden>
+        <li><button type="button" role="option" data-value="pdf" aria-selected="false">PDF</button></li>
+        <li><button type="button" role="option" data-value="png" aria-selected="true">PNG</button></li>
+        <li><button type="button" role="option" data-value="jpeg" aria-selected="false">JPEG</button></li>
+      </ul>
+      <select id="exportFormat" hidden disabled>
         <option value="pdf">PDF</option>
         <option value="png" selected>PNG</option>
         <option value="jpeg">JPEG</option>
@@ -2517,10 +2531,10 @@ function setDisclosure(button, open){
   // Source Library and Questions: opening one closes the other
   if (open) for (const other of [$('#sourceBtn'), $('#questionsBtn')]) if (other !== button && other.getAttribute('aria-expanded') === 'true'){
     other.setAttribute('aria-expanded', 'false');
-    document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+    document.getElementById(other.getAttribute('aria-controls')).inert = true;
   }
   button.setAttribute('aria-expanded', String(open));
-  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  document.getElementById(button.getAttribute('aria-controls')).inert = !open;
   const sourcesOpen = $('#sourceBtn').getAttribute('aria-expanded') === 'true';
   const questionsOpen = $('#questionsBtn').getAttribute('aria-expanded') === 'true';
   $('#sourceDrawer').toggleAttribute('data-open', sourcesOpen);
@@ -2644,6 +2658,8 @@ function updateExportControls(){
   const busy = exporting || $('#stage').hasAttribute('data-generating');
   $('#exportBtn').disabled = !selected || busy;
   $('#exportFormat').disabled = !selected || busy;
+  $('#exportFormatBtn').disabled = !selected || busy;
+  if (!selected || busy) setFormatMenu(false);
   const homeNew = $('#homeNew'); if (homeNew) homeNew.disabled = !!ctl;
 }
 function renderVersion(project, version){
@@ -2727,6 +2743,7 @@ function renderStage(){
   out.append(artboard(ig));
   const summary = summaries.get(ig);
   if (summary){
+    $('#summaryTitle').textContent = versionBrief(proj, version).trim() || 'Information Summary';
     $('#summaryText').textContent = summary; note.hidden = false; $('#stage').dataset.summary = '';
     // the same canvas as the infographic: its field colour and texture, its text colour and body font
     const surface = ig.closest('.ig-surface'), frame = ig.closest('.ig-frame'), igStyle = getComputedStyle(ig);
@@ -3427,7 +3444,27 @@ async function makeImageZip(files){
   return new Blob([...contents, ...directory, end.buffer], {type:'application/zip'});
 }
 
-$('#exportFormat').addEventListener('change', e => { $('#exportFormatLabel').textContent = e.target.selectedOptions[0]?.textContent || ''; });
+// the export format menu: a button and a short list, in the app's style
+function setFormatMenu(open){
+  const menu = $('#exportFormatMenu'), btn = $('#exportFormatBtn');
+  if (!menu || !btn) return;
+  menu.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) menu.querySelector('[aria-selected="true"]')?.focus();
+}
+$('#exportFormatBtn').addEventListener('click', () => setFormatMenu($('#exportFormatMenu').hidden));
+$('#exportFormatMenu').addEventListener('click', e => {
+  const option = e.target.closest('button[data-value]');
+  if (!option) return;
+  $('#exportFormat').value = option.dataset.value;
+  $('#exportFormatLabel').textContent = option.textContent;
+  $('#exportFormatBtn').setAttribute('aria-label', 'Export file type: ' + option.textContent);
+  $('#exportFormatMenu').querySelectorAll('button[data-value]').forEach(b => b.setAttribute('aria-selected', String(b === option)));
+  setFormatMenu(false);
+  $('#exportFormatBtn').focus();
+});
+document.addEventListener('pointerdown', e => { if (!$('#exportFormatMenu').hidden && !$('#formatSelect').contains(e.target)) setFormatMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#exportFormatMenu').hidden){ setFormatMenu(false); $('#exportFormatBtn').focus(); } });
 $('#exportBtn').addEventListener('click', async () => {
   if (exporting || !selectedResults().size) return;
   const project = proj;

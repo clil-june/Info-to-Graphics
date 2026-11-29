@@ -1,6 +1,34 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 polish; Info to Graphics 2 version 6).
+Last updated 2026-11-29 (Claude Code: IG 2 corrections).
+
+## IG 2 corrections (Claude Code, 2026-11-29, third follow-up)
+
+- **Owner asked for seven corrections:**
+  1. A shorter scroll bar.
+  2. A grey margin that stays at the top of the canvas while scrolling.
+  3. The question asked as the summary title, instead of "Information Summary".
+  4. Rounder corners on the parts shown: left-column fields and buttons, the picture and the summary panel, gallery tiles, the format button.
+  5. A format menu that suits the design, without the blue square around the button.
+  6. A refined rename line on the project cards, in a colour that fits.
+  7. A gentler open and close for Source Library and Questions.
+- **What changed (`index.html`):**
+  1. The scroll-bar track has 64 px end margins.
+  2. `.stage` has no top padding; a sticky `.stage::before` band (24 design px, canvas grey) stays at the top while the content scrolls under it. It is hidden during generation.
+  3. `#summaryTitle` shows `versionBrief` of the shown version, falling back to "Information Summary".
+  4. **Radii** (design px): left-column fields, paperclip, Ask box, Style toggle and Generate 8; Style pill 6; picture and summary 16; gallery tiles 8; project cards and "+" 10; Select 8; export controls 8.
+  5. **Format menu:** the native `<select>` (kept hidden as the value holder for export) is driven by the app's own control: `#exportFormatBtn` (light blue, 8 radius, no outline; the chevron turns when open) and `#exportFormatMenu`, a white rounded list above the button with light-blue hover and the chosen format in blue. It closes on choice, outside click or Escape, and is disabled with Export.
+  6. **Rename field:** no box, a 1 px bottom line in the app's blue, no focus outline, and a light-blue text selection.
+  7. **Drawers:** `flex-grow` transitions (0.55 s, ease-out curve) on the drawers area and each drawer, a padding transition on the headers, and a fade on the lists. The lists stay in place while closed, using `inert` instead of `hidden` (`setDisclosure`), so they can fade.
+- **What was verified** (built-in Chromium pane, local static server, stand-in `window.claude` at `?stub=1`, 1100 × 620):
+  - `node --check`; a fresh tab showed no console errors.
+  - **Summary title:** the shown version's question.
+  - **Top margin:** scrolled 300 px, the canvas top edge still shows the grey band (sticky, 16.8 px at this width) and the picture passes under it.
+  - **Drawers:** Source Library opening was midway at 0.15 s (y 366 on its way to 286), its list fully shown; closing faded the list to 0 and made it inert.
+  - **Radii:** 5.6 px (8 design px) on the fields and Generate; 11.2 px (16) on the picture and summary.
+  - **Format menu:** enabled after selecting a picture; opens above the button; no outline; choosing JPEG set the label and the value and closed the list.
+  - **Rename:** 0 top border, a blue bottom line, no outline, no radius.
+- **Unverified:** inside claude.ai; keyboard arrow navigation in the format list (Tab and Enter work; there are no arrow keys).
 
 ## IG 2 polish (Claude Code, 2026-11-29, second follow-up)
 
