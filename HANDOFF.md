@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 house and drawer arrows).
+Last updated 2026-11-29 (Claude Code: IG 2 house and drawer arrows; Info to Graphics 2 version 9).
 
 ## IG 2: house and drawer arrows (Claude Code, 2026-11-29, fifth follow-up)
 
@@ -17,6 +17,7 @@ Last updated 2026-11-29 (Claude Code: IG 2 house and drawer arrows).
   - **Gap:** from the arrow tip to the title's glyph top (canvas `measureText` ascent) it is 16.0 px for both Source Library and Questions.
   - **Closed state:** with Questions open, Source Library's indicator is the 30 × 1 handle line.
   - **House:** the home button background is transparent.
+- **Published:** Info to Graphics 2 **version 9, `1795973668-c001`**, from `315ac66`, with capabilities and contract `0.2.96` carried forward.
 - **Unverified:** inside claude.ai.
 
 ## IG 2 corrections (Claude Code, 2026-11-29, fourth follow-up)
