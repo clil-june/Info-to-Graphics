@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 corrections).
+Last updated 2026-11-29 (Claude Code: IG 2 corrections; Info to Graphics 2 version 7).
 
 ## IG 2 corrections (Claude Code, 2026-11-29, third follow-up)
 
@@ -28,6 +28,7 @@ Last updated 2026-11-29 (Claude Code: IG 2 corrections).
   - **Radii:** 5.6 px (8 design px) on the fields and Generate; 11.2 px (16) on the picture and summary.
   - **Format menu:** enabled after selecting a picture; opens above the button; no outline; choosing JPEG set the label and the value and closed the list.
   - **Rename:** 0 top border, a blue bottom line, no outline, no radius.
+- **Published:** Info to Graphics 2 **version 7, `1795972493-be4c`**, from `db73cd5`, with capabilities and contract `0.2.96` carried forward.
 - **Unverified:** inside claude.ai; keyboard arrow navigation in the format list (Tab and Enter work; there are no arrow keys).
 
 ## IG 2 polish (Claude Code, 2026-11-29, second follow-up)
