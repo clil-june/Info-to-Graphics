@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 corrections, fourth round).
+Last updated 2026-11-29 (Claude Code: IG 2 corrections, fourth round; Info to Graphics 2 version 8).
 
 ## IG 2 corrections (Claude Code, 2026-11-29, fourth follow-up)
 
@@ -28,6 +28,7 @@ Last updated 2026-11-29 (Claude Code: IG 2 corrections, fourth round).
   - **Capital letter:** `::first-letter` computes to uppercase.
   - **Text sizes:** question box 11.2 px and answer 13.3 px at this width; the question box stayed 268 × 113.
   - **Home square:** 340,17 at 63 × 63, beside the tab at 428,17 at 138 × 63, bottoms aligned, radius 14 14 0 0 at this width.
+- **Published:** Info to Graphics 2 **version 8, `1795973319-a6af`**, from `d2694e0`, with capabilities and contract `0.2.96` carried forward.
 - **Unverified:** the real-time feel of the animation in a visible window and in claude.ai.
 
 ## IG 2 corrections (Claude Code, 2026-11-29, third follow-up)
