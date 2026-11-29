@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: 16:9 only, merged; main Artifact version 22).
+Last updated 2026-11-29 (Claude Code: welcome screen removed, merged; main Artifact version 23).
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
@@ -109,6 +109,7 @@ Last updated 2026-11-29 (Claude Code: 16:9 only, merged; main Artifact version 2
   - README step 1 says the app opens straight into the workspace.
   - **Verified** in the built-in Chromium pane on the local static server: no `#home`; the workspace shows the last project on load; a stand-in generation rendered; no console errors.
   - **Unverified:** first load with an empty browser store on claude.ai.
+- **Merged:** the welcome-screen removal was fast-forwarded into `feature/four-elements` at `f1a32ab`. The main Artifact is now **version 23 (`1795943256-1f03`)**. Restore point: main version 22 = `a2cde76`.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
