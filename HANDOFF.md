@@ -1,6 +1,40 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 house hover shadow; Info to Graphics 2 version 10).
+Last updated 2026-11-29 (Codex: event-driven Vivid capybara loader, based on Info to Graphics 2 version 10; Claude publication pending).
+
+## Current task — capybara loading scene (Codex, 2026-11-29)
+
+### Branch / PR
+
+- Continue `feature/isometric-v2`, the branch used by **Info to Graphics 2**: https://claude.ai/artifact/6KnKdpfNRPvkoabqAiZZH4.
+- Base updated during implementation to `fb71cd5` (version 10 handoff; page from `0ff8388`). Versions 9 and 10's house and drawer corrections are preserved. `main` is older and must not be used as the publication source for this change.
+- Restore points: GitHub branch `backup/before-capybara-loader-2026-11-29` retains the initial version-8 base (`3475548`); `backup/before-capybara-loader-v10-2026-11-29` retains the current version-10 base (`fb71cd5`). Claude rollback: **Info to Graphics 2 version 10, `1795973854-4c46`**. Git and Claude rollback points are separate.
+
+### What changed
+
+- Replaced the pencil loader and the Done badge in `index.html` with the owner's approved Vivid capybara fairy. The four approved sprite sheets are embedded as WebP data URLs, so publishing requires no new files or network image requests.
+- Entrance: walk from outside the left edge to the middle of the actual grey canvas in about 2.6 seconds.
+- Waiting: varied steps, hops, wand flourishes and full turns with both paws overhead; **1.2× dance speed**, matching the last approved preview. The waiting loop reserves the final bow for actual completion.
+- Completion: the existing `endRun(completed)` success branch immediately interrupts the current pose, settles, bows, raises the wand, and disappears in four-point stars. Result reveal after **2850 ms**, without waiting for the dance loop. No fake 30-second generation timer and no finish button.
+- Stop/error: immediate cleanup without a success bow. Controls remain locked through the successful finale; a timer also reveals the result when animation frames are paused in a background tab.
+- The stage background is composited before the sprite is drawn, with `darken` to remove the white frame rectangle verified in the preview. Reduced motion uses a static character and a 250 ms reveal. Late or failed image decoding does not delay a completed result.
+- Generation prompts, models, library, source intake, result rendering and the latest interface corrections were not changed.
+
+### What was verified
+
+- `node --check` on the extracted inline application script.
+- `node --test tests/capybara-loader.test.cjs`: 11 lifecycle checks passed, including automatic success, mid-turn interruption, early completion, cancellation, background tabs, reduced motion, missing/late images, restart cleanup, small/hidden stages and home navigation.
+- Rendered the integrated loader with the native Canvas runtime (`@napi-rs/canvas`), inspected dance/raised-paw turn/finale snapshots, and sampled pixels around the sprite: exact stage grey `#e6e6e6`, with no white rectangle. This is a Canvas check, not a full browser or live Claude test.
+
+### Still open / unverified
+
+- **Not yet published to Claude.** The published Info to Graphics 2 is still version 10 unless a later publish is recorded below. GitHub source changes do not update the Artifact.
+- Full browser and live Claude generation remain unverified in this environment. The installed Chromium executable is missing; downloading the headless browser was blocked (HTTP 403). No live generation was claimed.
+
+### Next step
+
+- From the Claude session signed in to the owner account, read the latest live Info to Graphics 2 version first, then publish this branch's `index.html` (same outer-wrapper handling as before), plus the existing six `references/flat-isometric/prompt/*.webp` files. Preserve contract **0.2.96** and the current `sample` (images), `downloads` and `host:claude_browser` MCP capabilities.
+- Test a real generation, a Stop, and a ready result during a turn. Confirm the grey stage has no white rectangle. Record the published version and checks here. If Claude has newer unpublished work, integrate it before publishing; do not replace it with an older snapshot.
 
 ## IG 2: house hover shadow (Claude Code, 2026-11-29)
 
