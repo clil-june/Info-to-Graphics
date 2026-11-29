@@ -68,6 +68,18 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
     - the Isometric coffee example still uses `#B9784D` for its number and cup;
     - no console errors.
   - **Unverified:** contrast of cream text on softened fields across subjects (desaturation changes luminance a little); real generations.
+- **Desaturation dropped; cream palette instead (owner, 2026-11-29), test Artifact version 7 (`1795937477-4edf`):** the owner did not want the colours dimmed. The goal is a different palette: creamy colours, with the things to highlight juicier but not garish.
+  - `index.html` was first restored to `450f2f0`, removing `POSTER_SOFTEN` and the soft-field wording.
+  - **`READABILITY_AND_PALETTE_V4`** (renamed from V3 everywhere) replaces the Material bold-field rules:
+    - **one creamy field:** Cream `#F4EBDC` (default), Sand `#EBDDC6`, Oat `#EFE8D8`, Blush `#F3DDD3`, Pale sage `#E3E9D6`, Pale sky `#DEE8EE`, Butter `#F6EBC2`, Lilac mist `#E8E1EE`;
+    - **objects** in calm natural tones, with cast shadows a darker tone of the field;
+    - **one juicy, non-neon highlight** for the subject and its key number: Tomato `#E0553A`, Tangerine `#EE8B2F`, Marigold `#E8B03A`, Fresh green `#4E9F5D`, Teal `#23978C`, Cobalt `#3466B0`, Raspberry `#C8436A`, Plum `#8C4B8E`;
+    - **ink:** Espresso `#2B2420`, Taupe `#6B5D53`;
+    - the contrast rules are kept.
+  - **House-style rule 8** asks for a creamy field, natural objects and one juicy highlight. The Poster button tooltip was updated.
+  - **Examples:** the three `COMPARISON_EXAMPLES` were recoloured: field `#C23F28` → Cream, red shadows → `#E2D3BC`, cream text → Espresso or Taupe, cream cups → white, the yellow accent → Tomato, and the key number "≈95 mg" → Tomato. `EXAMPLE_POSTER` moved from sky blue to Pale sky with a Tomato accent.
+  - **Verified** in the built-in Chromium pane on the local static server, with `.claude/stub-poster.js` at 16:9 and 4:5: cream field `#F4EBDC`, dark readable text, a tomato key number; the prompt has V4 and the creamy-field rule and no "bold colour field"; no console errors.
+  - **Unverified:** real generations; whether Claude picks fitting fields and highlights for other subjects. The guide (`docs/`) still describes palette V3; update it if this is merged.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
