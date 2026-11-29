@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: written summary under each infographic, on feature/isometric-v2).
+Last updated 2026-11-29 (Claude Code: written summary on a matching panel; Info to Graphics 2 version 3).
 
 ## Written summary under each infographic (Claude Code, 2026-11-29)
 
@@ -29,6 +29,7 @@ Last updated 2026-11-29 (Claude Code: written summary under each infographic, on
     - **Grain texture:** the background image and size are identical to the picture's.
     - **Width and position:** 904 px at 1440 × 900 and 564 px at 1100 × 700, the same as the picture, with the same left edge, 12 px below it.
     - **Errors:** none from this version. An earlier "Unexpected token" error in the log came from a broken intermediate edit that was fixed before commit; the page ran fully after reload.
+  - **Published:** Info to Graphics 2 **version 3, `1795965481-c22d`**, from `fd883f4` with the title "Info to Graphics 2". Capabilities and contract `0.2.96` were carried forward. It was still private at publish time.
 - **Unverified:**
   - whether real Claude output includes good summaries;
   - phone width;
