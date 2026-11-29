@@ -341,6 +341,10 @@ Anchor a leader to the exact feature it describes, preferably on the edge neares
 - Inspect the finished page at 360–390 CSS px viewport widths and on desktop. Check overlap, clipping, glyphs, numeric punctuation and right-to-left text after fonts load. Check the HTML export with fallback fonts if it will be read offline. Keep labels as text and check HTML text enlargement up to 200% and user spacing overrides. [W3C Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) · [W3C Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
 - Inspect the design in greyscale to see whether categories, routes and the takeaway remain clear. Measure the essential text and graphic pairs separately. Use a contrast checker for solid pairs and inspect the weakest local pair for layered areas.
 
+### Soft field, vivid subject (owner's decision, 29 November 2026)
+
+The Poster keeps its one coloured field, but the app shows the field calmer: the field colour and the drawing colours of the field's own hue family (its bands and shadow tones) are desaturated by `POSTER_SOFTEN` (35%), keeping hue and lightness. Objects, the accent, key numbers and text keep full colour, so the answer stands out more against the calmer field. The prompt asks for a soft, muted field (tones 200 to 800 by mood, no vivid A-tones), and for a subject and key numbers clearly lighter or darker and more saturated than the field. A grey object on a slate field disappears. Isometric is not affected.
+
 ### Generator rule
 
 `READABILITY_AND_PALETTE_V3` (Poster style) or `FLAT_ISOMETRIC_PALETTE_V1` (Flat Isometric style), both sharing the contrast rules in `CONTRAST_RULES`, and the drawing instructions in `index.html` supply the rules to Generate, Change it and Try a different picture. For a callout, the generated SVG provides a fixed evidence anchor and a separate label group. The renderer moves this group together and redraws the leader's label end. During revisions, apply the checks to affected elements and preserve unrelated design decisions. Verify colour, label size and connections in the composed result, including the HTML export.

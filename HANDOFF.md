@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elements; main Artifact version 20).
+Last updated 2026-11-29 (Claude Code: soft-field Poster merged; main Artifact version 21).
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
@@ -89,6 +89,11 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
   - **Rule:** a "Contrast on the soft field" line after the field-tone rule. The subject is clearly lighter or darker and more saturated than the field (never grey or field-like on it), and key numbers are in the full-strength accent, large and bold.
   - **Verified** with `.claude/stub-poster.js` (coffee, 16:9): the field `#C23F28` became `#A75243` and its shadow `#79362B`; the cups (`#FBF4E8`), beans and accent (`#F2B320`) are unchanged; the prompt has the contrast rule; no console errors.
   - **Unverified:** real generations (the trains case).
+- **Merged into the main version (owner: "both styles work", 2026-11-29):**
+  - `feature/isometric-v2` was fast-forwarded into `feature/four-elements` at `2de48ab`: soft-field Poster, Isometric as in main version 20 (asset subset reverted), and `tests/isometric-benchmark.md`.
+  - The guide gained "Soft field, vivid subject" in section 9.
+  - The main Artifact is now **version 21 (`1795940237-901f`)**, with capabilities carried forward.
+  - Restore points: main version 20 = `4ad5ece`; tag `isometric-v19-stable` = version 19.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
