@@ -82,7 +82,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 .area{width:100%;min-height:126px;border:1px solid var(--rule);background:var(--field);border-radius:12px;padding:11px 13px;resize:vertical}
 .work-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
 .work-actions:has(> .format-picker[hidden]){grid-template-columns:minmax(0,1fr)}
-.style-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border:1px solid var(--control-border);border-radius:999px;background:var(--sheet)}
+.style-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:3px;border:1px solid var(--control-border);border-radius:999px;background:var(--sheet)}
 .style-switch button{min-height:32px;min-width:0;border:0;border-radius:999px;padding:0 3px;background:none;color:inherit;opacity:.72;font-size:12px;letter-spacing:-.01em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .style-switch button:not(:disabled):hover{background:var(--hover);opacity:1}
 .style-switch button[aria-pressed="true"]{background:var(--hover);color:var(--teal);opacity:1}
@@ -404,7 +404,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
           <textarea id="briefIn" class="area" placeholder="Name the information you’re after" aria-label="Name the information you’re after"></textarea>
           <div class="style-switch" id="styleSwitch" role="group" aria-label="Drawing style">
             <button type="button" data-style="poster" aria-pressed="true" title="Flat mid-century poster: one bold colour field">Poster</button>
-            <button type="button" data-style="isometric" aria-pressed="false" title="Flat isometric: white background, natural muted colours">Isometric</button>
+            <button type="button" data-style="isometric" aria-pressed="false" hidden title="Flat isometric: white background, natural muted colours">Isometric</button>
             <button type="button" data-style="vivid" aria-pressed="false" title="Flat isometric with a saturated palette">Vivid</button>
           </div>
           <div class="work-actions">
@@ -3347,8 +3347,11 @@ function syncFormat(format){
 }
 const styleButtons = [...document.querySelectorAll('#styleSwitch button[data-style]')];
 function currentStyleChoice(){ return validStyle(styleButtons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.style); }
+// Hidden styles keep their rules (Vivid is built from Isometric's) but have no button;
+// an older result in a hidden style reopens in its replacement.
+const HIDDEN_STYLES = {isometric: 'vivid'};
 function syncStyle(style){
-  const id = validStyle(style);
+  const id = HIDDEN_STYLES[validStyle(style)] || validStyle(style);
   styleButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === id)));
 }
 function setFormatMenuOpen(open, moveFocus = false){

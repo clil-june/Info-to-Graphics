@@ -8,7 +8,7 @@ Last updated 2026-11-29 (Claude Code: PR #2 merged into main; main Artifact vers
 - **Test, for experiments:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF ("Info to Graphics (test)"). Publish from `feature/isometric-v2` first and move to Main only after the owner approves.
 - **Old, retired:** https://claude.ai/artifact/QssQb37NrpXPg5Z3MWvYKZ (in another account; its last version was 52, from `d83647a`). It is no longer updated: do not publish to it.
 - **Access:** Main and Test are private to the owner. A collaborator needs the owner to share them from the page's Share menu, with edit access to publish. Publishing to someone else's Artifact without that access fails. Read the live version first and record each publish here, because two people may publish to the same Artifact.
-- **Branches:** `main` holds what Main runs. On 2026-11-29 it was fast-forwarded from `9a82f5b` to `3d46364` (= `feature/four-elements`), and GitHub marked [PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2) as merged. Start new shared work from `main`. `feature/isometric-v2` holds experiments (now also the third style, "Vivid", test version 12, not approved for Main). [PR #3](https://github.com/clil-june/Info-to-Graphics/pull/3) (the guide) is already contained in `main` and can be closed.
+- **Branches:** `main` holds what Main runs. On 2026-11-29 it was fast-forwarded from `9a82f5b` to `3d46364` (= `feature/four-elements`), and GitHub marked [PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2) as merged. Start new shared work from `main`. `feature/isometric-v2` holds experiments (now also the third style, "Vivid", with the Isometric button hidden, test version 13, not approved for Main). [PR #3](https://github.com/clil-june/Info-to-Graphics/pull/3) (the guide) is already contained in `main` and can be closed.
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
@@ -126,6 +126,10 @@ Last updated 2026-11-29 (Claude Code: PR #2 merged into main; main Artifact vers
   - **UI:** a third style button, "Vivid". The switch now has three columns, with tighter padding and 12 px text so "Isometric" fits in the narrow rail.
   - **Verified** in the built-in Chromium pane on the local static server, with `.claude/stub-example-style.js`: the Vivid button is pressed; the prompt has the vivid palette and no V2 or muted hexes; the 16:9 example rendered with `#D8762E` numbers and saturated assets; all three buttons fit at 68 px; no console errors.
   - **Unverified:** real generations.
+- **Isometric hidden, Vivid kept (owner's choice, 2026-11-29), on `feature/isometric-v2`, test Artifact version 13 (`1795947055-eca5`):** the owner prefers Vivid to Isometric. The Isometric button is hidden, not deleted, because Vivid is built from the Isometric rules (`vividText()` over `STYLES.isometric`); removing them would mean rewriting Vivid.
+  - **Code:** the `data-style="isometric"` button has `hidden`; `.style-switch` has two columns; `HIDDEN_STYLES = {isometric: 'vivid'}` makes `syncStyle()` press Vivid when a draft or older result is in Isometric, so the next Generate redraws it in Vivid. Saved Isometric results still open and export unchanged.
+  - **Verified** in the built-in Chromium pane on the local static server: only Poster and Vivid show (103 px each); a project whose draft was set to `isometric` in IndexedDB reopened with Vivid pressed; no console errors.
+  - **Unverified:** real generations; not yet on Main (needs the owner's approval, and would bring Vivid with it).
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
