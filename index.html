@@ -109,7 +109,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 .check.warn{background:var(--warn-soft);color:var(--warn)}
 .stage #out{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 .stage[data-summary] #out{align-content:end;align-items:end} /* the picture sits right above its summary */
-.ig-summary-note{flex:none;width:100%;max-width:1080px;margin:16px auto 0;font-size:15px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.ig-summary-note{flex:none;box-sizing:border-box;width:100%;max-width:1080px;margin:12px auto 0;padding:20px 28px;font-size:16px;line-height:1.55;color:var(--ink);background:#F3F2EF;text-wrap:pretty}
 .stage #out > .ig-frame{max-width:min(var(--art-width),calc(100cqh * (var(--art-ratio))))}
 .stage #out > .ig{width:100%;align-self:start}
 .empty{max-width:360px;margin:auto;text-align:center;color:var(--ink-2);font-size:13px}
@@ -2614,10 +2614,11 @@ function renderGallery(){
   });
   updateExportControls();
 }
+let summaryWidth = null; // keeps the summary panel as wide as the picture
 function renderStage(){
   const top = $('#stageTop'), out = $('#out'), note = $('#summaryNote');
   top.replaceChildren(); out.replaceChildren();
-  note.hidden = true; note.textContent = ''; delete $('#stage').dataset.summary;
+  note.hidden = true; note.textContent = ''; delete $('#stage').dataset.summary; note.removeAttribute('style');
   if (proj.example) top.append(h('div', {class: 'banner'},
     h('span', {}, h('strong', {}, 'Example. '), 'Made from the study notes on the left.'),
     h('button', {class: 'btn', type: 'button', onclick: () => openProjectDialog('new')}, 'Start my own')));
@@ -2631,7 +2632,21 @@ function renderStage(){
   const ig = renderVersion(proj, version);
   out.append(artboard(ig));
   const summary = summaries.get(ig);
-  if (summary){ note.textContent = summary; note.hidden = false; $('#stage').dataset.summary = ''; }
+  if (summary){
+    note.textContent = summary; note.hidden = false; $('#stage').dataset.summary = '';
+    // the same canvas as the infographic: its field colour and texture, its text colour and body font
+    const surface = ig.closest('.ig-surface'), frame = ig.closest('.ig-frame'), igStyle = getComputedStyle(ig);
+    note.style.backgroundColor = surface?.style.backgroundColor || igStyle.getPropertyValue('--bg') || '';
+    note.style.backgroundImage = surface?.style.backgroundImage || '';
+    note.style.backgroundSize = surface?.style.backgroundSize || '';
+    note.style.color = igStyle.getPropertyValue('--ink').trim() || igStyle.color;
+    note.style.fontFamily = igStyle.getPropertyValue('--txt').trim() || igStyle.fontFamily;
+    // exactly as wide as the picture, also when the window changes size
+    const match = () => { const w = frame?.getBoundingClientRect().width; if (w) note.style.maxWidth = w + 'px'; };
+    match();
+    summaryWidth?.disconnect();
+    if (frame && typeof ResizeObserver === 'function'){ summaryWidth = new ResizeObserver(match); summaryWidth.observe(frame); }
+  }
   fitArtboard(ig.closest('.ig-frame'));
   fitSoon(ig);
   if (version.cut) top.append(h('div', {class: 'check warn', role: 'status'}, h('span', {}, h('b', {}, 'The drawing was cut off. '), 'Claude’s answer stopped before the end, so the last parts of the picture may be missing. Try again, or ask for a simpler picture.')));

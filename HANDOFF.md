@@ -20,6 +20,15 @@ Last updated 2026-11-29 (Claude Code: written summary under each infographic, on
   - **Console:** no errors.
   - **Caught during testing:** `visualPoster()` first removed the summary before it was stored; the allowed list was extended.
 - **Published:** to Info to Graphics 2 (https://claude.ai/artifact/6KnKdpfNRPvkoabqAiZZH4) as **version 2, `1795964378-59cd`**, from `09216e6` with the title "Info to Graphics 2". Capabilities and contract `0.2.96` were carried forward. The artifact was still private ("readable by only you") at publish time. The main Artifact Q7iC is not changed.
+- **Summary on the infographic's canvas (owner, 2026-11-29: "put the summary on a canvas like that of the infographic … its background matches"):**
+  - **Look:** `renderStage()` copies the frame surface's background colour, texture and texture size, the infographic's `--ink` and its body font (`--txt`) onto `#summaryNote`, with 20 × 28 px padding and square corners like the frame.
+  - **Width:** a `ResizeObserver` (`summaryWidth`) keeps its `max-width` equal to the picture's width. The inline style is cleared for versions without a summary.
+  - **Verified** (same local pane and stand-in):
+    - **Light green field:** the background `rgb(219, 231, 206)` and ink `#1B5E20` match the picture.
+    - **Dark teal field:** `rgb(17, 80, 83)` and `#FBF6EC` match.
+    - **Grain texture:** the background image and size are identical to the picture's.
+    - **Width and position:** 904 px at 1440 × 900 and 564 px at 1100 × 700, the same as the picture, with the same left edge, 12 px below it.
+    - **Errors:** none from this version. An earlier "Unexpected token" error in the log came from a broken intermediate edit that was fixed before commit; the page ran fully after reload.
 - **Unverified:**
   - whether real Claude output includes good summaries;
   - phone width;
