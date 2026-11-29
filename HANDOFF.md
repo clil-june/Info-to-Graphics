@@ -1,6 +1,23 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 corrections, fourth round; Info to Graphics 2 version 8).
+Last updated 2026-11-29 (Claude Code: IG 2 house and drawer arrows).
+
+## IG 2: house and drawer arrows (Claude Code, 2026-11-29, fifth follow-up)
+
+- **Owner asked for three changes:**
+  1. The house without its background square.
+  2. With Questions open, Source Library's indicator should be in its closed state.
+  3. About 16 px between the arrow's bottom tip and the top of the drawer title.
+- **What changed (`index.html`):**
+  1. `.home-btn` has a transparent background (same 60 × 60 design px area and 48 px house).
+  2. The down arrow now shows only on `.drawer[data-open]`; a raised but closed drawer keeps its handle line.
+  3. An open drawer's header has `padding-top` of 26.5 design px and the arrow sits at `top` 6.
+- **What was verified** (built-in Chromium pane, local static server, stand-in `window.claude`, 1920 × 1080 so 1 design px = 1 px; animations finished by hand):
+  - `node --check`.
+  - **Gap:** from the arrow tip to the title's glyph top (canvas `measureText` ascent) it is 16.0 px for both Source Library and Questions.
+  - **Closed state:** with Questions open, Source Library's indicator is the 30 × 1 handle line.
+  - **House:** the home button background is transparent.
+- **Unverified:** inside claude.ai.
 
 ## IG 2 corrections (Claude Code, 2026-11-29, fourth follow-up)
 
