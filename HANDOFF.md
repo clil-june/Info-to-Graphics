@@ -1,6 +1,28 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: Info to Graphics 2 created for shared use, from main 3882677).
+Last updated 2026-11-29 (Claude Code: written summary under each infographic, on feature/isometric-v2).
+
+## Written summary under each infographic (Claude Code, 2026-11-29)
+
+- **Current task:** the owner asked for "a little paragraph or a couple of sentences summarizing the information" beneath each infographic, in the space just below the picture in the workspace (marked on a screenshot).
+- **Branch / PR:** `feature/isometric-v2` (the experiment branch). `main` is not changed until the owner approves.
+- **What changed (`index.html`):**
+  - **Prompt (`posterFormat`, so new posters, revisions and format switches alike):** a fifth output part, `<aside class="ig-summary">`. It holds two or three plain sentences, at most 60 words, that sum up what the infographic shows: the answer first, then what the drawing compares or explains. Only facts and numbers that appear in the infographic; no new facts, source names or advice. It is shown outside the image, does not count toward the word budget, and the infographic must still be complete without it.
+  - **`visualPoster()`** keeps a top-level `aside.ig-summary` when it stores a version; the stored HTML is unchanged otherwise.
+  - **`renderIG()`** takes the summary text out before rendering (into a `WeakMap`, `summaries`), so it never appears in the picture, the number check, the thumbnails or exports.
+  - **`renderStage()`** shows it in the new `<p class="ig-summary-note" id="summaryNote">` below `#out`. While a summary is shown, `#stage[data-summary]` aligns the picture to the bottom of its area, so the text sits 16 px under the picture. It is hidden during generation and for versions without a summary (all versions made before this change).
+- **What was verified** (built-in Chromium pane, standalone `index.html` on the local static server, stand-in `window.claude` at `?stub=1`, 1440 × 900):
+  - `node --check` on the inline script.
+  - **Prompt:** contains the `<aside class="ig-summary">` part.
+  - **With a summary:** an answer that includes one shows the text under the picture (904 px wide, the picture's width, 16 px below it). The text is not in the poster.
+  - **Without a summary:** an answer without one shows nothing there.
+  - **Gallery:** going back to the first version brings its summary back.
+  - **Console:** no errors.
+  - **Caught during testing:** `visualPoster()` first removed the summary before it was stored; the allowed list was extended.
+- **Unverified:**
+  - whether real Claude output includes good summaries;
+  - phone width;
+  - that PNG, JPEG and PDF exports exclude the text (expected, since it sits outside the exported frame, but not run).
 
 ## Which Artifact is which (read this first)
 

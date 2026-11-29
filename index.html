@@ -108,6 +108,8 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 .check.ok{background:var(--ok-soft);color:var(--ok)}
 .check.warn{background:var(--warn-soft);color:var(--warn)}
 .stage #out{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.stage[data-summary] #out{align-content:end;align-items:end} /* the picture sits right above its summary */
+.ig-summary-note{flex:none;width:100%;max-width:1080px;margin:16px auto 0;font-size:15px;line-height:1.55;color:var(--ink);text-wrap:pretty}
 .stage #out > .ig-frame{max-width:min(var(--art-width),calc(100cqh * (var(--art-ratio))))}
 .stage #out > .ig{width:100%;align-self:start}
 .empty{max-width:360px;margin:auto;text-align:center;color:var(--ink-2);font-size:13px}
@@ -155,7 +157,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
 @media(max-width:600px){.home-col{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .stage[data-generating]{padding:0;overflow:hidden;background:var(--teal)}
-.stage[data-generating] :is(#stageTop,#out){display:none}
+.stage[data-generating] :is(#stageTop,#out,#summaryNote){display:none}
 .generation-screen{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;color:var(--on-teal)}
 .generation-screen[hidden],.generation-progress[hidden],.generation-done[hidden]{display:none}
 .generation-screen canvas{display:block;width:100%;height:100%;object-fit:contain}
@@ -448,6 +450,7 @@ button:disabled,select:disabled{opacity:.45;cursor:default}
       </div>
       <div class="stage-top" id="stageTop"></div>
       <div id="out" class="ig-output"></div>
+      <p class="ig-summary-note" id="summaryNote" hidden></p>
     </section>
     <aside class="results" aria-labelledby="resultsTitle">
       <div class="results-head">
@@ -983,9 +986,14 @@ function svgSafe(html){
     .replace(/<span\b[^>]*>/gi, '<tspan>').replace(/<\/span>/gi, '</tspan>')
     .replace(/<br\s*\/?>/gi, ' ').replace(/<\/?(p|div|small)\b[^>]*>/gi, ''));
 }
+const summaries = new WeakMap(); // rendered infographic -> its plain-language summary
 function renderIG(html, proj, {expand = true, composition} = {}){
   const doc = new DOMParser().parseFromString('<!doctype html><body>' + svgSafe(html) + '</body>', 'text/html');
   const root = h('article', {class:'ig', style:`--acc:${proj.accent || '#A3203A'}`});
+  // the written summary is shown under the infographic by the app, never inside the picture or its exports
+  const summaryEl = doc.querySelector('aside.ig-summary');
+  summaries.set(root, summaryEl ? summaryEl.textContent.replace(/\s+/g, ' ').trim().slice(0, 600) : '');
+  doc.querySelectorAll('aside.ig-summary').forEach(el => el.remove());
   const partitionFigure = doc.body.querySelector(':scope > figure.ig-hero.ig-partition');
   const partition = partitionFigure && proj.format === 'instagram' && partitionOk(partitionFigure, proj.format) ? partitionFigure : null;
   if (partitionFigure && !partition) partitionFigure.classList.remove('ig-partition'); // near-miss: normal layout
@@ -1921,6 +1929,7 @@ ${style.typography}
    Put everything you place on the map at real coordinates: <g data-lon="-30.5" data-lat="55"> marker, leader line and label drawn around 0,0 </g>. Routes: <path data-route="lon,lat lon,lat lon,lat" data-curve="0.2" stroke="#HEX" stroke-width="2"/> (the app draws the path; data-curve 0 is straight). Size markers by the data (circle AREA proportional to the value), keep labels off the busiest coast, and style land and sea in the theme's colours.
    Only if the fact is a plain ranking or share that no drawing can show better, you may use one of these instead of the svg: a pictogram <div class="ig-picto" data-sym="ID" data-n="10" style="--v:1.9"></div> (data-n marks drawn, --v filled); sorted bars <div class="ig-bars" style="--max:50"><div class="ig-bar" style="--v:47"><i data-sym="ID"></i><b class="ig-bar-v">47%</b></div></div>; or one big number <div class="ig-stats"><div class="ig-stat"><b class="ig-big ig-big--hero">≈7</b><span>years</span></div></div>.
 4. <footer class="ig-foot"><p><strong>Source:</strong> title, organisation, date</p></footer>
+5. <aside class="ig-summary">two or three plain sentences, at most 60 words, that sum up what this infographic shows: the answer first, then what the drawing compares or explains. Use only facts that appear in the infographic, with the same numbers and units. No new facts, no source names, no advice.</aside> The app shows this text below the infographic, outside the image, for readers who want it in words. It is not part of the picture: it does not count toward the word budget, and the infographic must still be complete without it.
 ${format === 'instagram' ? `
 Three-part diagrams. When the answer is a whole divided into three parts that can be arranged as an upper part and two lower parts, use the exact structure below instead of manually positioning SVG text. For example, show an illustrated plate with the upper half, lower-left and lower-right quarters. Allocate each label to its actual position in the image. Set the SVG viewBox tightly around the artwork. Keep illustrations, shadows and any leader segments in this SVG, and all wording in the three HTML labels. The renderer reserves separate areas and adds short external connectors. If drawing internal leaders, start them at the exact feature and end them near the corresponding SVG edge: top centre, bottom quarter-width or bottom three-quarter-width. Keep leaders out of other marks and add a slim dark casing if drawing a light line over a light fill. The SVG must contain no text or tspan. Include positive viewBox dimensions.
 <figure class="ig-hero ig-partition">
@@ -2606,8 +2615,9 @@ function renderGallery(){
   updateExportControls();
 }
 function renderStage(){
-  const top = $('#stageTop'), out = $('#out');
+  const top = $('#stageTop'), out = $('#out'), note = $('#summaryNote');
   top.replaceChildren(); out.replaceChildren();
+  note.hidden = true; note.textContent = ''; delete $('#stage').dataset.summary;
   if (proj.example) top.append(h('div', {class: 'banner'},
     h('span', {}, h('strong', {}, 'Example. '), 'Made from the study notes on the left.'),
     h('button', {class: 'btn', type: 'button', onclick: () => openProjectDialog('new')}, 'Start my own')));
@@ -2620,6 +2630,8 @@ function renderStage(){
   const version = currentVersion(proj);
   const ig = renderVersion(proj, version);
   out.append(artboard(ig));
+  const summary = summaries.get(ig);
+  if (summary){ note.textContent = summary; note.hidden = false; $('#stage').dataset.summary = ''; }
   fitArtboard(ig.closest('.ig-frame'));
   fitSoon(ig);
   if (version.cut) top.append(h('div', {class: 'check warn', role: 'status'}, h('span', {}, h('b', {}, 'The drawing was cut off. '), 'Claude’s answer stopped before the end, so the last parts of the picture may be missing. Try again, or ask for a simpler picture.')));
@@ -2992,7 +3004,7 @@ const POSTER_ARTWORK = 'svg, .ig-illo, .ig-picto, .ig-bars, .ig-stats';
 /* Apply the poster structure to generated results. Saved older pages keep their original layout. */
 function visualPoster(html, format){
   const doc = new DOMParser().parseFromString('<body>' + svgSafe(html) + '</body>', 'text/html');
-  const allowed = '.ig-symdefs, header.ig-head, figure.ig-hero, footer.ig-foot';
+  const allowed = '.ig-symdefs, header.ig-head, figure.ig-hero, footer.ig-foot, aside.ig-summary'; // the summary is shown under the picture, not in it
   for (const node of [...doc.body.childNodes]){
     if (!node.matches?.(allowed)) node.remove();
   }
