@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: soft-field Poster merged; main Artifact version 21).
+Last updated 2026-11-29 (Claude Code: 16:9 only, merged; main Artifact version 22).
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
@@ -102,6 +102,7 @@ Last updated 2026-11-29 (Claude Code: soft-field Poster merged; main Artifact ve
   - README step 3 describes 16:9 only; the Poster line was updated to the soft field.
   - **Verified** in the built-in Chromium pane on the local static server, with a stand-in `sample`: the picker is not visible, Generate fills the 217 px row, the prompt says "Fixed output canvas: 1920 × 1080 px.", the new version is `presentation`, and there are no console errors.
   - **Unverified:** real generations; old 4:5 projects in the owner's browser.
+- **Merged:** "16:9 only" was fast-forwarded into `feature/four-elements` at `4bb2114`. The main Artifact is now **version 22 (`1795940929-9612`)**. Restore point: main version 21 = `ec7d151`.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
