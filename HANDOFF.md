@@ -80,6 +80,10 @@ Last updated 2026-11-28 (Claude Code: Isometric v2 merged into feature/four-elem
   - **Examples:** the three `COMPARISON_EXAMPLES` were recoloured: field `#C23F28` → Cream, red shadows → `#E2D3BC`, cream text → Espresso or Taupe, cream cups → white, the yellow accent → Tomato, and the key number "≈95 mg" → Tomato. `EXAMPLE_POSTER` moved from sky blue to Pale sky with a Tomato accent.
   - **Verified** in the built-in Chromium pane on the local static server, with `.claude/stub-poster.js` at 16:9 and 4:5: cream field `#F4EBDC`, dark readable text, a tomato key number; the prompt has V4 and the creamy-field rule and no "bold colour field"; no console errors.
   - **Unverified:** real generations; whether Claude picks fitting fields and highlights for other subjects. The guide (`docs/`) still describes palette V3; update it if this is merged.
+- **Back to the softened Poster (owner, 2026-11-29):** after seeing the cream palette (test version 7), the owner preferred the softened version.
+  - `index.html` on `feature/isometric-v2` is restored to `0e224ba`: `POSTER_SOFTEN = 0.35` and the soft-field rules (palette V3 wording), without palette V4 or the recoloured examples.
+  - The test Artifact was republished as version 8 with exactly that page.
+  - The main Artifact (version 20) is still the original bold Poster.
 - **Next step (earlier):** tighten ONE LEADING ITEM for series (one strong colour for the record, others quiet or grey) and the A4 fill. Then step 4 (layout templates) on a new experiment branch if needed. Ask the designer for the missing assets. If it is better, step 4 (layout templates) follows; then merge into `feature/four-elements` and publish to the main Artifact.
 
 ## Flat Isometric drawing style (Claude Code, 2026-11-26)
