@@ -1,6 +1,29 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 proportions, question and gallery clicks; Info to Graphics 2 version 5).
+Last updated 2026-11-29 (Claude Code: IG 2 polish).
+
+## IG 2 polish (Claude Code, 2026-11-29, second follow-up)
+
+- **Owner asked for five changes:**
+  1. The question box must not be resizable; it scrolls when the question is long.
+  2. The project tab should be smaller around the same-size name, with its bottom curving into the canvas.
+  3. The export format arrow sat too far from the name and too close to the edge.
+  4. The format menu and Export should be closer together.
+  5. The scroll bar should be just a bar: no arrows, thinner, shorter and lighter grey.
+- **What changed (`index.html`):**
+  1. `.area`: `resize:none`, fixed height (108 design px) and `overflow-y:auto`.
+  2. `.project-tab` fits its name (60 design px tall, 34 px side padding, 20 px top radius); the name sits in `#projectTabName`, which clips with an ellipsis. The tab no longer clips, so the curved feet (`::before` and `::after`) show.
+  3. The format menu is `.format-select`: the visible name (`#exportFormatLabel`) and a chevron centred together 10 design px apart, with the real `<select>` laid transparently over the whole button. A `change` listener updates the name. Disabled shows at 50% opacity.
+  4. The gap between format and Export went from 42 to 16 design px.
+  5. Scroll bars everywhere in the app: 6 px wide, `#d4d4d4` thumb, no buttons, a transparent track with 24 px margins so the bar is shorter. Firefox gets thin `#d4d4d4` via `@supports`.
+- **What was verified** (built-in Chromium pane, local static server, stand-in `window.claude` at `?stub=1`, 1440 × 810 and 1100 × 620):
+  - `node --check`.
+  - **Question box:** `resize:none`; it scrolls with a long question.
+  - **Project tab:** 98 × 45 around "Plants" (name 47 px wide, 16.5 px text); the feet are visible.
+  - **Format menu:** label-to-arrow gap 7 px, arrow centred with the name; switching to JPEG updated the label; enabled once a picture is selected.
+  - **Format to Export:** 12 px apart.
+  - **Canvas scroll bar:** 6 px wide, light grey, no arrows.
+- **Unverified:** inside claude.ai; Firefox and Safari scroll bars.
 
 ## IG 2 proportions, questions and gallery clicks (Claude Code, 2026-11-29, follow-up)
 

@@ -34,6 +34,13 @@ button:disabled,select:disabled{cursor:default}
 .btn:disabled{opacity:.45}
 .link{border:0;background:transparent;color:var(--ink-2);padding:calc(5 * var(--u)) 0;text-align:left;font-size:calc(12 * var(--u))}
 .link:not(:disabled):hover{color:var(--ink);text-decoration:underline}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track{background:transparent;margin:24px 0}
+::-webkit-scrollbar-thumb{background:#d4d4d4;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#c2c2c2}
+::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Workspace: left column, canvas, gallery strip ---------- */
@@ -47,7 +54,7 @@ button:disabled,select:disabled{cursor:default}
 .source-form.over input{outline:2px solid var(--sky)}
 .source-form .attach{display:grid;place-items:center;height:calc(48 * var(--u));padding:0;border:0;border-radius:calc(3 * var(--u));background:var(--sky);color:#fff}
 .source-form .attach:hover{filter:brightness(.95)}
-.area{width:100%;min-height:calc(108 * var(--u));border:0;border-radius:calc(3 * var(--u));background:var(--field);box-shadow:var(--lift);padding:calc(9 * var(--u));font-size:calc(13 * var(--u));resize:vertical}
+.area{width:100%;height:calc(108 * var(--u));border:0;border-radius:calc(3 * var(--u));background:var(--field);box-shadow:var(--lift);padding:calc(9 * var(--u));font-size:calc(13 * var(--u));resize:none;overflow-y:auto}
 .style-toggle{position:relative;display:block;width:100%;height:calc(36 * var(--u));padding:0;border:0;border-radius:calc(3 * var(--u));overflow:hidden;background:var(--sky) var(--style1-art) center/cover no-repeat;box-shadow:var(--lift)}
 .style-toggle[data-style="vivid"]{background:#a8a8a8 var(--style2-art) center/cover no-repeat}
 .style-pill{position:absolute;top:calc(4 * var(--u));bottom:calc(4 * var(--u));left:calc(4 * var(--u));width:47%;display:grid;place-items:center;border-radius:calc(3 * var(--u));background:var(--sky-3);color:var(--violet);font-size:calc(13 * var(--u));font-weight:700;transition:left .2s ease,background .2s ease,color .2s ease}
@@ -100,7 +107,8 @@ button:disabled,select:disabled{cursor:default}
 .canvas-tabs{display:flex;align-items:flex-end;gap:calc(9 * var(--u));padding-left:calc(18 * var(--u))}
 .home-btn{display:grid;place-items:center;align-self:center;width:calc(64 * var(--u));height:calc(64 * var(--u));margin-top:-2px;border:0;border-radius:50%;background:var(--canvas);padding:0}
 .home-btn svg{width:calc(42 * var(--u));height:calc(42 * var(--u))}
-.project-tab{position:relative;display:grid;place-items:center;min-width:calc(233 * var(--u));max-width:40vw;height:calc(76 * var(--u));padding:0 calc(28 * var(--u));border-radius:calc(22 * var(--u)) calc(22 * var(--u)) 0 0;background:var(--canvas);color:var(--ink);font-size:calc(22 * var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-tab{position:relative;display:grid;place-items:center;height:calc(60 * var(--u));padding:0 calc(34 * var(--u));border-radius:calc(20 * var(--u)) calc(20 * var(--u)) 0 0;background:var(--canvas);color:var(--ink);font-size:calc(22 * var(--u))}
+.project-tab span{display:block;max-width:40vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .stage{position:relative;display:flex;flex-direction:column;overflow:auto;min-width:0;min-height:0;background:var(--canvas);border-radius:calc(22 * var(--u)) calc(22 * var(--u)) 0 0;padding:calc(24 * var(--u)) calc(34 * var(--u)) 0}
 .stage-top{flex:none;display:grid;gap:calc(7 * var(--u));margin:0 0 calc(12 * var(--u))}
 .stage-top:empty{display:none}
@@ -147,9 +155,14 @@ button:disabled,select:disabled{cursor:default}
 .tile-check{position:absolute;top:calc(10 * var(--u));right:calc(10 * var(--u));display:none;place-items:center;width:calc(30 * var(--u));height:calc(30 * var(--u));border-radius:50%;background:var(--sky);border:2px solid #fff;color:#fff}
 .tile[aria-pressed="true"] .tile-preview::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
 .tile[aria-pressed="true"] .tile-check{display:grid}
-.export-bar{display:grid;grid-template-columns:calc(200 * var(--u)) minmax(0,1fr);gap:calc(42 * var(--u));padding:calc(20 * var(--u)) calc(100 * var(--u)) calc(20 * var(--u)) calc(116 * var(--u))}
+.export-bar{display:grid;grid-template-columns:calc(200 * var(--u)) minmax(0,1fr);gap:calc(16 * var(--u));padding:calc(20 * var(--u)) calc(100 * var(--u)) calc(20 * var(--u)) calc(116 * var(--u))}
 .export-bar select,.export-bar button{height:calc(40 * var(--u));border:0;border-radius:2px;font-size:calc(20 * var(--u))}
-.export-bar select{padding:0 calc(14 * var(--u));background:var(--sky);color:#fff;text-align:center;text-align-last:center}
+.format-select{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--u));height:calc(40 * var(--u));border-radius:3px;background:var(--sky);color:#fff;font-size:calc(20 * var(--u))}
+.format-select svg{width:calc(14 * var(--u));height:auto;margin-top:calc(2 * var(--u))}
+.format-select select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0!important;cursor:pointer}
+.format-select:has(select:disabled){opacity:.5}
+.format-select:has(select:disabled) select{cursor:default}
+.format-select:has(select:focus-visible){outline:2px solid var(--violet);outline-offset:3px}
 .export-bar select option{color:var(--ink);background:#fff}
 #exportBtn{background:var(--violet);color:#fff}
 .export-bar :disabled{opacity:.5}
@@ -482,7 +495,7 @@ button:disabled,select:disabled{cursor:default}
   <main class="workspace" id="main" data-tab="make">
     <div class="canvas-tabs">
       <button type="button" class="home-btn" id="homeBtn" title="All projects" aria-label="All projects"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 6 23h5v18h26V23h5z" fill="#9ed3e4"/><path d="M24 7 6 23h5l13-11.5L37 23h5z" fill="#62bbdd"/><rect x="15" y="27" width="6" height="6" fill="#5151c6"/><rect x="27" y="30" width="5" height="11" fill="#5151c6"/></svg></button>
-      <div class="project-tab" id="projectTab">Untitled project</div>
+      <div class="project-tab" id="projectTab"><span id="projectTabName">Untitled project</span></div>
     </div>
     <section class="stage" id="stage">
       <div class="generation-screen" id="generationScreen" hidden>
@@ -517,11 +530,13 @@ button:disabled,select:disabled{cursor:default}
   <button type="button" class="gallery-close" id="galleryClose" aria-label="Close the gallery"><svg viewBox="0 0 28 52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 4l12 22L8 48"/></svg></button>
   <div class="gallery" id="gallery"></div>
   <div class="export-bar">
-    <select id="exportFormat" aria-label="Export file type" disabled>
-      <option value="pdf">PDF</option>
-      <option value="png" selected>PNG</option>
-      <option value="jpeg">JPEG</option>
-    </select>
+    <div class="format-select"><span id="exportFormatLabel" aria-hidden="true">PNG</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg>
+      <select id="exportFormat" aria-label="Export file type" disabled>
+        <option value="pdf">PDF</option>
+        <option value="png" selected>PNG</option>
+        <option value="jpeg">JPEG</option>
+      </select>
+    </div>
     <button type="button" id="exportBtn" disabled>Export</button>
   </div>
 </aside>
@@ -2528,7 +2543,7 @@ function activateProject(project){
   saveNow();
 }
 function renderProjects(){
-  $('#projectTab').textContent = proj.title || 'Untitled project';
+  $('#projectTabName').textContent = proj.title || 'Untitled project';
   $('#projectTab').title = proj.title || 'Untitled project';
   if (!$('#home').hidden) renderHome();
 }
@@ -3412,6 +3427,7 @@ async function makeImageZip(files){
   return new Blob([...contents, ...directory, end.buffer], {type:'application/zip'});
 }
 
+$('#exportFormat').addEventListener('change', e => { $('#exportFormatLabel').textContent = e.target.selectedOptions[0]?.textContent || ''; });
 $('#exportBtn').addEventListener('click', async () => {
   if (exporting || !selectedResults().size) return;
   const project = proj;
