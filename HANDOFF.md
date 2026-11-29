@@ -1,6 +1,34 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 corrections; Info to Graphics 2 version 7).
+Last updated 2026-11-29 (Claude Code: IG 2 corrections, fourth round).
+
+## IG 2 corrections (Claude Code, 2026-11-29, fourth follow-up)
+
+- **Owner asked for four corrections:**
+  1. A question always starts with a capital letter.
+  2. The drawer spacing was off against the frames, and the drawers bounced; they must stay glued to the floor.
+  3. Bigger text in the question box and the answer paragraph, without changing the boxes.
+  4. The home button becomes a square with the tab's corner radii and a larger house, ending on the same line as the project tab.
+- **Causes found:**
+  - Closed drawer lists kept their padding (44 design px), so the collapsed Source Library tab was 93 instead of about 60.
+  - While closing, the drawers area (`justify-content` start) left spare space under the drawers, so the Questions tab rose off the floor (bottom 720 to 642) and came back.
+  - With both the area and the drawer animating, closing first paused and then snapped.
+- **What changed (`index.html`):**
+  1. `::first-letter` capitalises `#summaryTitle`, the Questions buttons and the gallery captions (display only; the typed question is unchanged).
+  2. **Drawers:**
+     - `.drawers` has `justify-content:flex-end`; only the drawers area animates `flex-grow` (0.5 s, `cubic-bezier(.4,0,.2,1)`, no overshoot), between a tiny non-zero value and 1.
+     - The drawer that fills it uses `data-grow`, set at once on open and removed 520 ms after the last one closes (`setDisclosure`), so the drawer closes with the area.
+     - Closed lists have no vertical padding (animated).
+  3. The question box text went from 13 to 16 design px (line-height 1.4) and the answer from 16 to 19; box sizes are unchanged.
+  4. `.home-btn` is 60 × 60 design px with a 20 px top radius, flat at the bottom on the canvas line, and a 48 px house; the tabs row gap is 24 and its start 22 (past the canvas's rounded corner).
+- **What was verified** (built-in Chromium pane, local static server, stand-in `window.claude` at `?stub=1`, 1280 × 720; positions in design px):
+  - `node --check`.
+  - **Collapsed:** Source Library top 934, Questions top 996, so 62 visible (frame 60).
+  - **Animation:** the pane was hidden, which pauses animations, so it was stepped by hand (`currentTime` 0-500 ms). Opening moved Source Library 934 → 866 → 624 → 491 → 441 → 428 and closing 428 → 496 → 737 → 870 → 920 → 932. The Questions tab stayed at top 996 and bottom 1080 throughout.
+  - **Capital letter:** `::first-letter` computes to uppercase.
+  - **Text sizes:** question box 11.2 px and answer 13.3 px at this width; the question box stayed 268 × 113.
+  - **Home square:** 340,17 at 63 × 63, beside the tab at 428,17 at 138 × 63, bottoms aligned, radius 14 14 0 0 at this width.
+- **Unverified:** the real-time feel of the animation in a visible window and in claude.ai.
 
 ## IG 2 corrections (Claude Code, 2026-11-29, third follow-up)
 
