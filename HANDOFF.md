@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: welcome screen removed, merged; main Artifact version 23).
+Last updated 2026-11-29 (Claude Code: PR #2 merged into main; main Artifact version 23).
 
 ## Which Artifact is which (read this first)
 
@@ -8,7 +8,7 @@ Last updated 2026-11-29 (Claude Code: welcome screen removed, merged; main Artif
 - **Test, for experiments:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF ("Info to Graphics (test)"). Publish from `feature/isometric-v2` first and move to Main only after the owner approves.
 - **Old, retired:** https://claude.ai/artifact/QssQb37NrpXPg5Z3MWvYKZ (in another account; its last version was 52, from `d83647a`). It is no longer updated: do not publish to it.
 - **Access:** Main and Test are private to the owner. A collaborator needs the owner to share them from the page's Share menu, with edit access to publish. Publishing to someone else's Artifact without that access fails. Read the live version first and record each publish here, because two people may publish to the same Artifact.
-- **Branches:** `feature/four-elements` ([PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2)) holds what Main runs. `feature/isometric-v2` holds experiments (now also the third style, "Vivid", test version 12, not approved for Main). `main` has not been updated since 2026-11-12.
+- **Branches:** `main` holds what Main runs. On 2026-11-29 it was fast-forwarded from `9a82f5b` to `3d46364` (= `feature/four-elements`), and GitHub marked [PR #2](https://github.com/clil-june/Info-to-Graphics/pull/2) as merged. Start new shared work from `main`. `feature/isometric-v2` holds experiments (now also the third style, "Vivid", test version 12, not approved for Main). [PR #3](https://github.com/clil-june/Info-to-Graphics/pull/3) (the guide) is already contained in `main` and can be closed.
 
 ## Isometric v2 experiments (Claude Code, 2026-11-28)
 
