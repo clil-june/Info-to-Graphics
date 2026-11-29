@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-29 (Claude Code: IG 2 proportions, question and gallery clicks).
+Last updated 2026-11-29 (Claude Code: IG 2 proportions, question and gallery clicks; Info to Graphics 2 version 5).
 
 ## IG 2 proportions, questions and gallery clicks (Claude Code, 2026-11-29, follow-up)
 
@@ -20,6 +20,7 @@ Last updated 2026-11-29 (Claude Code: IG 2 proportions, question and gallery cli
   - **Gallery:** panel from x 1090 (1082), 830 wide; tile 287 × 161 at 145 (1198,145); format 200 × 40 and Export 372 × 40 at y 1021 (1020).
   - **Home page:** logo at 901,48 (903,50), 118 × 100; first card 340,220, 200 × 162 (340,223).
   - **Behaviour:** the two questions each showed their own infographic and question. A gallery click showed result 2 on the canvas and closed the gallery and backdrop, without selecting it. A quick open-then-close stays closed. Select mode still selects with the tint and check.
+- **Published:** Info to Graphics 2 **version 5, `1795970117-ca38`**, from `fb7d380`. Capabilities and contract `0.2.96` were carried forward. It is shared as "Anyone with the link".
 - **Unverified:** the look inside claude.ai at the owner's screen size; screens narrower than about 1280 px (sizes stop shrinking there, so the layout is slightly larger than the frames).
 
 ## IG 2 interface from the owner's frames (Claude Code, 2026-11-29)
