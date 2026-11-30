@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: still canvas, page-height scroll bar, no focus outlines, Enter generates).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 12 — still canvas, page-height scroll bar, gentle gallery, no outlines, Enter generates).
 
 ## IG 2: still canvas, page-height scroll bar, no outlines, Enter generates (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`, published to **Info to Graphics 2** (version recorded below once published).
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 12, `1796026927-d2e3`** (page from `92fbe57`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the new scroll bar, gallery timing, Enter key and drawer fix are present. Rollback: version 11, `1795974529-2418`.
 
 ### What changed (`index.html` only)
 
