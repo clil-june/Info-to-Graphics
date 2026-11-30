@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: thinking capybara on the home page; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 18 — thinking capybara on the home page).
 
 ## IG 2: thinking capybara on the home page (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 17 until the owner says publish.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 18, `1796056705-4a67`** (page from `0a26b14`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the home capybara is present. Rollback: version 17, `1796055208-1bc6`.
 
 ### What changed (`index.html` only)
 
