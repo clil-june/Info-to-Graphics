@@ -1,6 +1,34 @@
 # Handoff
 
-Last updated 2026-11-29 (Codex: capybara loader; published by Claude Code as Info to Graphics 2 version 11).
+Last updated 2026-11-30 (Claude Code: still canvas, page-height scroll bar, no focus outlines, Enter generates).
+
+## IG 2: still canvas, page-height scroll bar, no outlines, Enter generates (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`, published to **Info to Graphics 2** (version recorded below once published).
+
+### What changed (`index.html` only)
+
+- **Canvas hop:** the hidden full source names (`.name-full`, positioned absolutely) used the page as their containing block. They escaped the closed drawer's clipping and made the page taller than the window. A page scroll bar then came and went as the drawers moved, and the whole layout shifted 6 px sideways (the infographic resized). `.rail` and `.drawer-body` are now `position:relative`, so the page never overflows.
+- **Scroll bar:** the canvas's native scroll bar is hidden. A short bar of our own (`#pageScroll` / `#pageScrollThumb`: 6 px wide, 48 design px long, `#d4d4d4`, darker on hover or drag) sits at the canvas's right edge. It travels from the top of the page to the bottom in proportion to the canvas scroll, and can be dragged. It is hidden when there is nothing to scroll. Wheel and touch scrolling are unchanged. Other scroll areas (drawers, gallery) keep the slim native bar.
+- **Selection squares:** the global `:focus-visible` outline and the Stop link's outline are gone. `*:focus,*:focus-visible{outline:none}` removes browser focus outlines on every button, box and field.
+- **Question box:** Enter generates (as clicking Generate, so nothing happens while it is disabled). Shift+Enter starts a new line. Ignored while an input method is composing.
+
+### What was verified
+
+- Local server with the stub runtime (`?stub=1`), built-in browser emulating 1920 × 1080, 15 sources and a result on the canvas. Opened and closed Source Library and Questions five times, stepping the transitions to 100 and 300 ms. The page height stayed 1080, the page width 1920, the canvas width 1544 and the infographic's position and width did not change at any point (before the fix, the canvas width alternated 1538/1544).
+- Scroll bar: at the top, the thumb ran from 0 to 48 px; at the end of the canvas, from 1032 to 1080 (the window's bottom). A synthetic drag moved the canvas.
+- Enter: plain Enter prevented the newline and clicked Generate once; Shift+Enter did neither. Computed outline `none` on the Generate button and the focused question box.
+- `node syncheck.js index.html`: 1 script, 0 errors. No console errors.
+
+### Unverified
+
+- Real mouse dragging and the look in the live Artifact; phone layout (≤840 px) with the new bar; keyboard-only users now see no focus ring (the owner asked for this).
+
+### Next step
+
+- Owner looks at Info to Graphics 2.
 
 ## Current task — capybara loading scene (Codex, 2026-11-29)
 

@@ -27,7 +27,7 @@ body{background:var(--paper);color:var(--ink);font:calc(14 * var(--u))/1.45 Inte
 button,input,textarea,select{font:inherit;color:inherit}
 button,select{cursor:pointer}
 button:disabled,select:disabled{cursor:default}
-:focus-visible{outline:2px solid var(--violet);outline-offset:calc(3 * var(--u))}
+*:focus,*:focus-visible{outline:none} /* no selection outlines anywhere (owner, 2026-11-30) */
 ::placeholder{color:#9a9a9a;opacity:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(7 * var(--u));min-height:calc(36 * var(--u));border:1px solid var(--rule);border-radius:calc(6 * var(--u));padding:0 calc(14 * var(--u));background:var(--sheet);color:var(--ink);font-size:calc(13 * var(--u));font-weight:600;white-space:nowrap}
 .btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
@@ -45,7 +45,7 @@ button:disabled,select:disabled{cursor:default}
 
 /* ---------- Workspace: left column, canvas, gallery strip ---------- */
 .app{display:grid;grid-template-columns:calc(302 * var(--u)) minmax(0,1fr) calc(56 * var(--u));height:100%;height:100dvh;overflow:hidden}
-.rail{display:flex;flex-direction:column;min-height:0;padding:calc(10 * var(--u)) calc(27 * var(--u)) 0 calc(20 * var(--u));overflow:hidden}
+.rail{position:relative;display:flex;flex-direction:column;min-height:0;padding:calc(10 * var(--u)) calc(27 * var(--u)) 0 calc(20 * var(--u));overflow:hidden}
 .logo{display:block;width:calc(46 * var(--u));height:calc(40 * var(--u));margin:0 0 calc(10 * var(--u))}
 .logo svg{display:block;width:100%;height:100%}
 .rail-controls{display:grid;gap:calc(16 * var(--u))}
@@ -86,7 +86,7 @@ button:disabled,select:disabled{cursor:default}
 /* the arrow shows only on the open drawer; a raised but closed drawer keeps its handle line */
 .drawer[data-open] .drawer-head{padding-top:calc(26.5 * var(--u))} /* 16 design px from the arrow tip to the title */
 .drawer[data-open] .drawer-head::before{top:calc(6 * var(--u));width:calc(9 * var(--u));height:calc(9 * var(--u));margin-left:calc(-5 * var(--u));background:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
-.drawer-body{flex:1 1 0;min-height:0;overflow:auto;opacity:1;transition:opacity .3s ease .15s,padding .5s cubic-bezier(.4,0,.2,1);padding:calc(4 * var(--u)) calc(17 * var(--u)) calc(40 * var(--u))}
+.drawer-body{position:relative;flex:1 1 0;min-height:0;overflow:auto;opacity:1;transition:opacity .3s ease .15s,padding .5s cubic-bezier(.4,0,.2,1);padding:calc(4 * var(--u)) calc(17 * var(--u)) calc(40 * var(--u))}
 .drawer.questions .drawer-body{padding-bottom:calc(20 * var(--u))}
 .drawer-body .note{color:#fff;opacity:.85}
 .src-list,.question-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -117,6 +117,13 @@ button:disabled,select:disabled{cursor:default}
 .stage{position:relative;display:flex;flex-direction:column;overflow:auto;min-width:0;min-height:0;background:var(--canvas);border-radius:calc(22 * var(--u)) calc(22 * var(--u)) 0 0;padding:0 calc(34 * var(--u))}
 .stage::before{content:"";position:sticky;top:0;z-index:3;flex:none;display:block;height:calc(24 * var(--u));margin:0 calc(-34 * var(--u));background:var(--canvas)}
 .stage[data-generating]::before{display:none}
+.stage{scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none;width:0;height:0}
+.workspace{position:relative}
+.page-scroll{position:absolute;top:0;bottom:0;right:calc(18 * var(--u) + 3px);z-index:4;width:6px;pointer-events:none}
+.page-scroll[hidden]{display:none}
+.page-scroll-thumb{position:absolute;top:0;left:0;width:6px;height:calc(48 * var(--u));border-radius:3px;background:#d4d4d4;pointer-events:auto;cursor:default;touch-action:none}
+.page-scroll-thumb:hover,.page-scroll[data-drag] .page-scroll-thumb{background:#c2c2c2}
 .stage-top{flex:none;display:grid;gap:calc(7 * var(--u));margin:0 0 calc(12 * var(--u))}
 .stage-top:empty{display:none}
 .banner,.check{border-radius:calc(8 * var(--u));padding:calc(8 * var(--u)) calc(11 * var(--u));font-size:calc(12 * var(--u))}
@@ -246,7 +253,6 @@ button:disabled,select:disabled{cursor:default}
 .generation-status{font-size:clamp(17px,2.8vw,22px);font-weight:400}
 .generation-actions{display:flex;align-items:center;gap:14px;font-size:13px}
 .generation-actions .link{color:inherit;text-decoration:underline;padding:5px;min-height:36px}
-.generation-actions .link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .generation-screen[data-state="finishing"] .generation-progress{visibility:hidden}
 </style>
 <style id="igcss">
@@ -521,6 +527,7 @@ button:disabled,select:disabled{cursor:default}
       <div class="ig-summary-note" id="summaryNote" hidden><h2 id="summaryTitle" dir="auto"></h2><p id="summaryText"></p></div>
       <div class="move-bar" aria-hidden="true"><span>Move Elements</span><span>Move Text</span></div>
     </section>
+    <div class="page-scroll" id="pageScroll" aria-hidden="true" hidden><div class="page-scroll-thumb" id="pageScrollThumb"></div></div>
   </main>
   <button type="button" class="gallery-strip" id="galleryOpen" aria-label="Open the gallery" aria-controls="galleryPanel" aria-expanded="false"><svg class="pic" viewBox="0 0 28 28" fill="none" stroke="#62bbdd" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="17" height="15" rx="1.5"/><path d="M7 4h17.5v15"/><path d="M4 19l5-6 4 4 3-3 4 5"/><circle cx="15" cy="11.5" r="1.6"/></svg><span class="grip" aria-hidden="true"></span></button>
 </div>
@@ -3598,8 +3605,43 @@ $('#cancelProjectBtn').addEventListener('click', () => $('#projectDialog').close
 });
 $('#briefIn').addEventListener('input', saveWorkRequest);
 $('#briefIn').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('#goBtn').click();
+  // Enter generates; Shift+Enter starts a new line (owner, 2026-11-30)
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if (!$('#goBtn').disabled) $('#goBtn').click();
 });
+/* The canvas scroll bar: short, and it travels the whole page height. */
+(() => {
+  const stage = $('#stage'), bar = $('#pageScroll'), thumb = $('#pageScrollThumb');
+  const range = () => Math.max(0, bar.clientHeight - thumb.offsetHeight);
+  const update = () => {
+    const max = stage.scrollHeight - stage.clientHeight;
+    bar.hidden = max <= 1 || !stage.offsetParent;
+    if (!bar.hidden) thumb.style.transform = 'translateY(' + (range() * Math.min(1, stage.scrollTop / max)) + 'px)';
+  };
+  stage.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  if (typeof ResizeObserver === 'function'){
+    const watch = new ResizeObserver(update);
+    [stage, $('#out'), $('#summaryNote'), $('#stageTop'), $('#generationScreen')].forEach(el => watch.observe(el));
+  }
+  new MutationObserver(update).observe(stage, {childList:true, subtree:true, attributes:true, attributeFilter:['hidden']});
+  thumb.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    thumb.setPointerCapture(e.pointerId);
+    bar.dataset.drag = '';
+    const startY = e.clientY, startTop = stage.scrollTop;
+    const move = ev => {
+      const r = range();
+      if (r > 0) stage.scrollTop = startTop + (ev.clientY - startY) * (stage.scrollHeight - stage.clientHeight) / r;
+    };
+    const end = () => { delete bar.dataset.drag; thumb.removeEventListener('pointermove', move); thumb.removeEventListener('pointerup', end); thumb.removeEventListener('pointercancel', end); };
+    thumb.addEventListener('pointermove', move);
+    thumb.addEventListener('pointerup', end);
+    thumb.addEventListener('pointercancel', end);
+  });
+  update();
+})();
 $('#styleToggle').addEventListener('click', () => {
   syncStyle(currentStyleChoice() === 'vivid' ? 'poster' : 'vivid');
   saveWorkRequest();
