@@ -22,6 +22,11 @@ Last updated 2026-11-30 (Claude Code: still canvas, page-height scroll bar, no f
 - Enter: plain Enter prevented the newline and clicked Generate once; Shift+Enter did neither. Computed outline `none` on the Generate button and the focused question box.
 - `node syncheck.js index.html`: 1 script, 0 errors. No console errors.
 
+### Follow-up (owner, 2026-11-30, before publishing)
+
+- **Scroll bar length:** proportional again. Its length is the visible share of the canvas, measured against the whole page height, with a 24 px minimum. Its range stays top of page to bottom. Verified: ratio 0.839 gave a 907 px thumb in a 1080 px window, moving from 0–907 to 173–1080.
+- **Gallery motion:** the panel slide and the darkened backdrop now use the drawers' timing and ease (0.5 s, `cubic-bezier(.4,0,.2,1)`). Before, they used 0.3 s and 0.25 s `ease`. The panel also stays visible while sliding out (before, it vanished at once on close). This covers closing with the arrow, the backdrop, Escape, and a click on a result to show it. Verified in the stub browser: 500 ms transform and opacity transitions, panel hidden at the end and backdrop removed. Not watched with the eye (the pane was hidden).
+
 ### Unverified
 
 - Real mouse dragging and the look in the live Artifact; phone layout (≤840 px) with the new bar; keyboard-only users now see no focus ring (the owner asked for this).

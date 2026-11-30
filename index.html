@@ -122,7 +122,7 @@ button:disabled,select:disabled{cursor:default}
 .workspace{position:relative}
 .page-scroll{position:absolute;top:0;bottom:0;right:calc(18 * var(--u) + 3px);z-index:4;width:6px;pointer-events:none}
 .page-scroll[hidden]{display:none}
-.page-scroll-thumb{position:absolute;top:0;left:0;width:6px;height:calc(48 * var(--u));border-radius:3px;background:#d4d4d4;pointer-events:auto;cursor:default;touch-action:none}
+.page-scroll-thumb{position:absolute;top:0;left:0;width:6px;height:calc(48 * var(--u));min-height:24px;border-radius:3px;background:#d4d4d4;pointer-events:auto;cursor:default;touch-action:none}
 .page-scroll-thumb:hover,.page-scroll[data-drag] .page-scroll-thumb{background:#c2c2c2}
 .stage-top{flex:none;display:grid;gap:calc(7 * var(--u));margin:0 0 calc(12 * var(--u))}
 .stage-top:empty{display:none}
@@ -149,10 +149,10 @@ button:disabled,select:disabled{cursor:default}
 .gallery-strip{position:relative;display:block;width:calc(56 * var(--u));height:100%;padding:0;border:0;border-radius:calc(22 * var(--u)) 0 0 calc(22 * var(--u));background:#fff;box-shadow:-2px 0 calc(6 * var(--u)) rgba(0,0,0,.12)}
 .gallery-strip .pic{position:absolute;top:calc(22 * var(--u));left:calc(14 * var(--u));width:calc(28 * var(--u));height:calc(28 * var(--u))}
 .gallery-strip .grip{position:absolute;top:50%;left:calc(12 * var(--u));width:calc(6 * var(--u));height:calc(56 * var(--u));margin-top:calc(-28 * var(--u));border-radius:2px;background:var(--sky)}
-.gallery-backdrop{position:fixed;inset:0;z-index:20;background:rgba(40,40,40,.38);backdrop-filter:blur(calc(3 * var(--u)));-webkit-backdrop-filter:blur(calc(3 * var(--u)));opacity:0;transition:opacity .25s ease}
+.gallery-backdrop{position:fixed;inset:0;z-index:20;background:rgba(40,40,40,.38);backdrop-filter:blur(calc(3 * var(--u)));-webkit-backdrop-filter:blur(calc(3 * var(--u)));opacity:0;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
 .gallery-backdrop[data-open]{opacity:1}
-.gallery-panel{position:fixed;top:0;right:0;bottom:0;z-index:21;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(calc(830 * var(--u)),92vw);border-radius:calc(22 * var(--u)) 0 0 calc(22 * var(--u));background:#fff;box-shadow:calc(-4 * var(--u)) 0 calc(18 * var(--u)) rgba(0,0,0,.18);transform:translateX(100%);transition:transform .3s ease;visibility:hidden}
-.gallery-panel[data-open]{transform:none;visibility:visible}
+.gallery-panel{position:fixed;top:0;right:0;bottom:0;z-index:21;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(calc(830 * var(--u)),92vw);border-radius:calc(22 * var(--u)) 0 0 calc(22 * var(--u));background:#fff;box-shadow:calc(-4 * var(--u)) 0 calc(18 * var(--u)) rgba(0,0,0,.18);transform:translateX(100%);transition:transform .5s cubic-bezier(.4,0,.2,1),visibility 0s linear .5s;visibility:hidden}
+.gallery-panel[data-open]{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.4,0,.2,1),visibility 0s}
 .gallery-top{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(14 * var(--u)) calc(34 * var(--u)) 0 calc(35 * var(--u));min-height:calc(70 * var(--u))}
 .gallery-top .pic{margin-top:calc(8 * var(--u))}
 .gallery-top .pic{width:calc(28 * var(--u));height:calc(28 * var(--u))}
@@ -3617,6 +3617,8 @@ $('#briefIn').addEventListener('keydown', e => {
   const update = () => {
     const max = stage.scrollHeight - stage.clientHeight;
     bar.hidden = max <= 1 || !stage.offsetParent;
+    // its length shows how much of the canvas is in view, measured against the whole page height
+    if (!bar.hidden) thumb.style.height = Math.max(24, bar.clientHeight * stage.clientHeight / stage.scrollHeight) + 'px';
     if (!bar.hidden) thumb.style.transform = 'translateY(' + (range() * Math.min(1, stage.scrollTop / max)) + 'px)';
   };
   stage.addEventListener('scroll', update, {passive:true});
@@ -3768,7 +3770,7 @@ function setGalleryOpen(open){
     requestAnimationFrame(slideIn); setTimeout(slideIn, 120);
   } else {
     delete backdrop.dataset.open; delete panel.dataset.open;
-    setTimeout(() => { if (!panel.hasAttribute('data-open')) backdrop.hidden = true; }, 260);
+    setTimeout(() => { if (!panel.hasAttribute('data-open')) backdrop.hidden = true; }, 520);
   }
 }
 function setSelectMode(on){
