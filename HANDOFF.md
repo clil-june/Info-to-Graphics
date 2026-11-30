@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: one smooth timing for every movement; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 13 — one smooth timing for every movement).
 
 ## IG 2: one smooth timing for every movement (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 12 until the owner says publish.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 13, `1796027325-cecf`** (page from `c640c53`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the smooth timing, home fade and toggle cross-fade are present. Rollback: version 12, `1796026927-d2e3`.
 
 ### What changed (`index.html` only)
 
