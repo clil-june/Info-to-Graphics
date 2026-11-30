@@ -1,6 +1,28 @@
 # Handoff
 
-Last updated 2026-11-30 (Codex: capybara outfit recoloured; published by Claude Code as Info to Graphics 2 version 15).
+Last updated 2026-11-30 (Claude Code: capybara peeking from the open drawers; not yet published).
+
+## IG 2: the capybara peeks out of the open drawers (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`, on top of Codex's outfit commit `f418404` (published as version 15). **Not yet published.**
+
+### What changed (`index.html` only)
+
+- The owner supplied two capybara pictures. Their light-grey background was removed in the browser: a flood fill from the edges, with softened, un-blended edge pixels. They were cropped and embedded as small WebP data URLs, about 6 KB and 8 KB.
+  - **Source Library open:** the capybara looking up (`.peek-up`, 86 × 39 design px). It sits at the bottom right of the Source Library, 18 px from the right edge, peeking over the top of the Questions tab. It rises from behind the tab.
+  - **Questions open:** half a capybara face (`.peek-side`, 68 × 102 design px) at the left edge of the Questions list, 138 px above the bottom. It slides in from the edge.
+- Both fade and move with the shared `--glide` timing, start 0.25 s after the drawer opens, and leave at once when it closes. They are decorative (`aria-hidden`, no pointer events).
+- The Questions drawer is stacked above the Source Library (`position:relative; z-index:1`), so the tab covers the capybara's chin. The open Source Library list has 80 px of bottom space, so names end above the capybara.
+
+### What was verified
+
+- Stub browser at 1650 × 910 (the size of the owner's screenshots). The looking-up capybara measured 147–221 × 812–845 px, with the Questions tab starting at 842; the owner's mark was about 158–228 × 808–842. The side capybara measured 17–76 × 704–792; the mark was about 15–68 × 712–795. Zoomed screenshots checked: no grey box around either. Only the open drawer's capybara shows. `syncheck` 0 errors.
+
+### Unverified
+
+- Not watched at real speed or in the live Artifact. With a very long Questions list, questions can scroll behind the side capybara.
 
 ## Current task — outfit colours from the interface reference (Codex, 2026-11-30)
 
