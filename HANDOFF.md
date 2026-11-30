@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: type hierarchy and layout grid; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 20 — type hierarchy and layout grid).
 
 ## Type hierarchy and layout grid (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 19 until the owner says publish.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 20, `1796058867-bc5e`** (page from `9ecdde3`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: `typeScale` and rule 4h are present. Rollback: version 19, `1796058362-70fd`.
 
 ### Why
 
