@@ -1,6 +1,32 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 14 — smooth wheel scrolling).
+Last updated 2026-11-30 (Codex: capybara outfit recoloured to the interface palette; based on version 14, Claude publication pending).
+
+## Current task — outfit colours from the interface reference (Codex, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`, based on `2e7ed98` (published **Info to Graphics 2 version 14, `1796027533-2b7f`**). Preserve its scrolling and transition changes.
+- Restore point: `backup/before-capybara-outfit-2026-11-30` at `2e7ed98`; Claude restore point is version 14. This clothing update is **not yet published to Claude**.
+
+### What changed
+
+- Recoloured the clothing in all four embedded capybara sprite sheets using the owner's attached interface screenshot: violet tutu (reference `#5151BF`), sky-blue bodice (`#78B9D9`), pale-blue straps/trim (`#A9D2E2`), retaining tonal fold shading.
+- The sampled values are the dominant flat colours in the screenshot, not new interface CSS tokens. The app's own colours were not changed.
+- Kept the caramel body, grey wings, gold crown/wand, teal wand star and the same dance poses.
+- Only `CAPYBARA_ASSETS.sheets` changed in `index.html`. Verified that the rest of the page is byte-identical to the base after excluding this data declaration, including all animation timing, 1.2× dance speed, completion hook, error/cancel handling, UI, prompts and models. Wand coordinates are unchanged.
+
+### What was verified
+
+- Inspected all four recoloured 4 × 4 sheets, including full back views and raised-paw turns.
+- Inline application script: `node --check` passed.
+- Existing loader regressions: `node --test tests/capybara-loader.test.cjs`, 11 passed.
+- Native Canvas render of the updated embedded artwork: dance/turn/finale snapshots inspected; background samples remained exactly `#e6e6e6` with no white rectangle. This does not substitute for a live Claude test.
+
+### Still open / Next step
+
+- Publish this branch to the existing **Info to Graphics 2** artifact `6KnKdpfNRPvkoabqAiZZH4` from the owner's Claude session, preserving contract `0.2.96` and existing capabilities/reference files. Record the resulting version here.
+- Live Claude behaviour/publication has not been verified by Codex. GitHub updates do not themselves republish the artifact.
 
 ## IG 2: scrolling glides with the same timing (Claude Code, 2026-11-30)
 
