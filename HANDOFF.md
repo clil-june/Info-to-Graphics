@@ -1,13 +1,14 @@
 # Handoff
 
-Last updated 2026-11-30 (Codex: capybara outfit recoloured to the interface palette; based on version 14, Claude publication pending).
+Last updated 2026-11-30 (Codex: capybara outfit recoloured; published by Claude Code as Info to Graphics 2 version 15).
 
 ## Current task — outfit colours from the interface reference (Codex, 2026-11-30)
 
 ### Branch / PR
 
 - `feature/isometric-v2`, based on `2e7ed98` (published **Info to Graphics 2 version 14, `1796027533-2b7f`**). Preserve its scrolling and transition changes.
-- Restore point: `backup/before-capybara-outfit-2026-11-30` at `2e7ed98`; Claude restore point is version 14. This clothing update is **not yet published to Claude**.
+- Restore point: `backup/before-capybara-outfit-2026-11-30` at `2e7ed98`; Claude restore point is version 14 (`1796027533-2b7f`).
+- **Published (Claude Code, 2026-11-30):** Info to Graphics 2 **version 15, `1796053425-e79a`**, page from `f418404`, capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the recoloured sheets and the version 14 scrolling code are present. Claude Code also viewed the `steps` and `spell` sheets (violet tutu, sky-blue bodice, pale-blue straps). The loader tests were not re-run there (Node 14 has no `--test`).
 
 ### What changed
 
