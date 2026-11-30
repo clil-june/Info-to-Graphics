@@ -1,6 +1,32 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 18 — thinking capybara on the home page).
+Last updated 2026-11-30 (Claude Code: text never on text, checked line by line; not yet published).
+
+## Text never overlaps text: checked line by line (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 18 until the owner says publish.
+
+### What went wrong
+
+- The owner's capybara habitat slide printed "Grassland" over "keep cool, escape predators". The guard in `clearArtwork` compared whole label blocks (a title plus its subtitle) and trimmed 12% off the top and bottom of each block for line spacing. On a two-line block that trim cut away most of the last line, so the clash between "Freshwater"'s subtitle and the "Grassland" title was never seen. The guard ran and left everything in place.
+
+### What changed (`index.html`, `clearArtwork`)
+
+- Label against label is now checked **line by line**: every line of a label against every line of every other label, both when deciding whether a label must move and when testing each spot it could move to. Line boxes are no longer trimmed, so two lines may not even touch.
+- The scatter guard (which puts all labels back when moves grew the drawing by more than a third) no longer runs when any text sat on text.
+- **Last word:** after everything else, any label with a line still on another label's line goes below everything, and the drawing grows.
+
+### What was verified
+
+- Rebuilt the slide as a stub fixture (`habitattest.js`, same words, sizes and positions) at 1650 × 910. Before the fix, the line check found "Grassland X keep cool, escape predators" and the guard left it. After the fix, "Grassland" and "for grazing" moved down 30 units, with no text overlapping any text, and the guard was not reverted. A screenshot was checked.
+- Stress test: two label blocks moved on top of "Freshwater" (8 line clashes), guard re-run: 0 clashes, with the drawing grown at the top.
+- `syncheck` 0 errors.
+
+### Unverified
+
+- Not yet in the live Artifact; other earlier fixtures were not re-run in this round.
 
 ## IG 2: thinking capybara on the home page (Claude Code, 2026-11-30)
 

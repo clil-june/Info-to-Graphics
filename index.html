@@ -1612,9 +1612,14 @@ async function clearArtwork(root){
       return !(isPanel(top) && b.left <= r.left - 1 && b.right >= r.right + 1 && b.top <= r.top - 1 && b.bottom >= r.bottom + 1); // the whole label inside the panel
     };
     const toUser = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svgM.inverse()); };
-    // label against label: a text box includes empty line spacing above and below the letters, so trim it first
-    const trim = r => { const t = (r.bottom - r.top) * 0.12; return {left: r.left, right: r.right, top: r.top + t, bottom: r.bottom - t}; };
-    const overlapsAny = (b, list) => { const p = trim(b); return list.some(r => { const q = trim(r); return p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom; }); };
+    // label against label, LINE BY LINE: every line of one label against every line of the others. A whole block's box
+    // hides a clash between its last line and another label's first line. A line's box has only a sliver of empty
+    // space above and below the letters; it is not trimmed at all, so two lines may never even touch.
+    const trim = r => r;
+    const lineBoxes = u => (u.matches('text') ? [u] : [...u.querySelectorAll('text')]).filter(t => t.textContent.trim()).map(t => t.getBoundingClientRect());
+    const moved = (bs, dx, dy) => bs.map(b => ({left: b.left + dx, right: b.right + dx, top: b.top + dy, bottom: b.bottom + dy}));
+    const overlapsAny = (bs, list) => bs.some(b => { const p = trim(b); return list.some(r => { const q = trim(r); return p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom; }); });
+    let textClash = false; // text was on text: the scatter guard below must never put that back
     const moveUnit = (unit, b0, dx, dy) => {
       const m = unit.parentNode.getScreenCTM(); if (!m) return;
       unit.setAttribute('transform', ('translate(' + Math.round(dx / m.a * 10) / 10 + ' ' + Math.round(dy / m.d * 10) / 10 + ') ' + (unit.getAttribute('transform') || '')).trim());
@@ -1670,10 +1675,12 @@ async function clearArtwork(root){
     for (const unit of units){
       const r0 = unit.getBoundingClientRect(); if (!r0.width) continue;
       const b0 = grow(r0, pad);
-      const others = units.filter(o => o !== unit).map(o => o.getBoundingClientRect());
+      const others = units.filter(o => o !== unit).flatMap(lineBoxes), own = lineBoxes(unit);
       const cutOff = r0.left < sv.left + 2 || r0.right > sv.right - 2; // past the left or right edge: it would be clipped
       const onArt = maskMixed(mask, b0) || onObject(r0);
-      if (!cutOff && !onArt && !overlapsAny(r0, others)) continue;
+      const onText = overlapsAny(own, others);
+      if (onText) textClash = true;
+      if (!cutOff && !onArt && !onText) continue;
       const near = Math.max(24, Math.min(r0.height, 90) * 2), far = Math.hypot(sv.width, sv.height);
       const centre = {x: (r0.left + r0.right) / 2, y: (r0.top + r0.bottom) / 2}, maxPointer = Math.max(60, Math.min(sv.width, sv.height) * 0.3);
       const nearestPt = (pt, b) => ({x: Math.max(b.left, Math.min(pt.x, b.right)), y: Math.max(b.top, Math.min(pt.y, b.bottom))});
@@ -1683,7 +1690,7 @@ async function clearArtwork(root){
           const r = {left: r0.left + dx, right: r0.right + dx, top: r0.top + dy, bottom: r0.bottom + dy};
           // a label may step just past the top or bottom edge (the drawing then grows to hold it), never past the sides
           if (r.left < sv.left + 2 || r.right > sv.right - 2 || r.top < sv.top - r0.height - 4 || r.bottom > sv.bottom + r0.height + 4) continue;
-          if (overlapsAny(r, others) || maskMixed(mask, grow(r, pad)) || onObject(r)) continue;
+          if (overlapsAny(moved(own, dx, dy), others) || maskMixed(mask, grow(r, pad)) || onObject(r)) continue;
           // beyond the near reach, a label that came off a drawn object needs a clean, short pointer back to it
           if (d > near && onArt && !pointerClear(mask, nearestPt(centre, r), centre, maxPointer)) continue;
           best = [dx, dy, d]; break;
@@ -1716,12 +1723,25 @@ async function clearArtwork(root){
     // runaway guard: if moving labels grew the drawing by more than a third, the moves scattered the labels
     // (a staircase of labels below a shrunken picture); put every label back where it was written instead
     const vbH1 = Number(String(svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/)[3]) || 0;
-    if (vbH0 && vbH1 > vbH0 * 1.33){
+    if (vbH0 && vbH1 > vbH0 * 1.33 && !textClash){
       before.forEach((tr, u) => { if (tr === null) u.removeAttribute('transform'); else u.setAttribute('transform', tr); });
       lineBefore.forEach((v, l) => ['x1', 'y1', 'x2', 'y2'].forEach((k, i) => { if (v[i] === null) l.removeAttribute(k); else l.setAttribute(k, v[i]); }));
       [...svg.children].forEach(c => { if (!kids0.has(c) && c.hasAttribute('data-pointer')) c.remove(); });
       svg.setAttribute('viewBox', vb0);
       svg.setAttribute('data-guard', 'reverted');
+    }
+    // LAST WORD: no line of text may sit on another line of text, whatever happened above
+    for (const unit of units){
+      const own = lineBoxes(unit), others = units.filter(o => o !== unit).flatMap(lineBoxes);
+      if (!own.length || !overlapsAny(own, others)) continue;
+      const v = String(svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+      if (v.length !== 4 || !v.every(isFinite)) continue;
+      const s3 = svg.getBoundingClientRect(), m3 = svg.getScreenCTM(), r0 = unit.getBoundingClientRect(); if (!m3) continue;
+      const lowest = Math.max(s3.bottom, ...units.filter(o => o !== unit).map(o => o.getBoundingClientRect().bottom));
+      const left = Math.max(s3.left + 4, Math.min(r0.left, s3.right - r0.width - 4));
+      moveUnit(unit, r0, left - r0.left, lowest + 10 - r0.top);
+      const need = (unit.getBoundingClientRect().bottom + 6 - s3.bottom) / m3.d;
+      if (need > 0) svg.setAttribute('viewBox', [v[0], v[1], v[2], v[3] + need].map(n => Math.round(n * 10) / 10).join(' '));
     }
   }
 }
