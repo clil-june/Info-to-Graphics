@@ -1,6 +1,32 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 12 — still canvas, page-height scroll bar, gentle gallery, no outlines, Enter generates).
+Last updated 2026-11-30 (Claude Code: one smooth timing for every movement; not yet published).
+
+## IG 2: one smooth timing for every movement (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 12 until the owner says publish.
+
+### What changed (`index.html` only)
+
+- New token `--glide: .5s cubic-bezier(.4,0,.2,1)`, the drawers' and gallery's timing. It is now used for every movement and hover change.
+- **Hovers fade:** links, source names and questions (the underline fades in), Generate, the attach button, the house shadow, the export format button and its menu items, the plus card on the home page, the remove × on sources, and the scroll bar.
+- **Style toggle:** the pill glides (it was 0.2 s), and the background art cross-fades between Style 1 and Style 2 (it switched at once).
+- **Home page:** fades and settles in when the house is clicked. Opening a project (a card or the plus) fades the home page away to reveal the project; before, both switched at once.
+- **Export format menu:** fades and rises in, and fades out (it appeared and vanished at once). Open/closed is now read from the button's `aria-expanded`.
+- **Gallery selection:** the Select button's change, the darkening of a chosen tile and its tick fade in and out.
+- **Notices:** the small toast messages use the same timing.
+- Reduced-motion users still get no animation (existing rule).
+
+### What was verified
+
+- Stub browser (`?stub=1`): listed the running transitions after each action. Home open, project open, style toggle, Select, tile select, and format menu open and close all ran at 500 ms with `cubic-bezier(0.4, 0, 0.2, 1)`. After finishing, the home page was hidden, the menu was hidden, and an outside click closed the menu. A zoomed screenshot showed the Style 2 pill above the cross-faded grey art. `syncheck` 0 errors; no console errors.
+
+### Unverified
+
+- Not watched with the eye at real speed (the preview pane was hidden); not in the live Artifact.
+- The capybara loader keeps its own animation, and a new result still replaces the old one at once on the canvas.
 
 ## IG 2: still canvas, page-height scroll bar, no outlines, Enter generates (Claude Code, 2026-11-30)
 
