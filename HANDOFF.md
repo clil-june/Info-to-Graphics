@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: text never on text, checked line by line; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 19 — text never on text, checked line by line).
 
 ## Text never overlaps text: checked line by line (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 18 until the owner says publish.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 19, `1796058362-70fd`** (page from `a83b560`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the line-by-line check and the last-word sweep are present. Rollback: version 18, `1796056705-4a67`.
 
 ### What went wrong
 
