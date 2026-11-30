@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: smooth wheel scrolling; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 14 — smooth wheel scrolling).
 
 ## IG 2: scrolling glides with the same timing (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 13 until the owner says publish.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 14, `1796027533-2b7f`** (page from `c1e34ac`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the wheel glide is present. Rollback: version 13, `1796027325-cecf`.
 
 ### What changed (`index.html` only)
 
