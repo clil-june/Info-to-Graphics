@@ -1,6 +1,26 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 17 — side capybara as a full half circle).
+Last updated 2026-11-30 (Claude Code: thinking capybara on the home page; not yet published).
+
+## IG 2: thinking capybara on the home page (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 17 until the owner says publish.
+
+### What changed (`index.html` only)
+
+- The owner's standing, thinking capybara (paw on chin, violet tutu) now stands at the bottom right of the home page: `.home-capy`, fixed 48 px from the right and 24 px from the bottom, 102 design px wide.
+- That width makes its head (ears to snout) about as big as the peeking heads in the Source Library and Questions. The background was removed (flood fill, softened edges), and the picture was cropped to the figure and embedded as a 22 KB WebP.
+- It is decorative (`aria-hidden`, no pointer events) and fades with the home page.
+
+### What was verified
+
+- Stub browser at 1650 × 910: the capybara measured 1521–1609 × 749–889 px; its head is about 73 px across, against 73–74 px for the peeking heads. A screenshot showed it at the bottom right below the project cards. Opening a project still hides the home page. `syncheck` 0 errors.
+
+### Unverified
+
+- Not in the live Artifact. With very many projects, cards scrolled to the bottom right could pass behind it.
 
 ## IG 2: the capybara peeks out of the open drawers (Claude Code, 2026-11-30)
 
