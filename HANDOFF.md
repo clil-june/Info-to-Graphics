@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: side capybara as a full half circle at the same size; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 17 — side capybara as a full half circle).
 
 ## IG 2: the capybara peeks out of the open drawers (Claude Code, 2026-11-30)
 
@@ -22,6 +22,7 @@ Last updated 2026-11-30 (Claude Code: side capybara as a full half circle at the
 
 ### Follow-up (owner, 2026-11-30): full half circle, same size
 
+- Published to **Info to Graphics 2** as **version 17, `1796055208-1bc6`** (page from `082b3c0`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the new size is present. Rollback: version 16, `1796054866-58d5`.
 - The owner's side picture was itself cut off at the bottom, and the face's centre sat 66 px off its left edge, so less than half showed. I fitted a circle to the face outline (centre x −66, y 423, radius 417 px of the original). I then continued the edge column and the bottom row to finish it as an exact half circle, with antialiased edges.
 - New size `.peek-side` 53 × 85 design px, bottom 147 px (same centre as before), so its head is as big as the Source Library capybara's. In the stub browser at 1650 × 910 the side head measured 73 px tall; the looking-up head measured 74 px wide. The new image was viewed and the half circle is complete.
 
