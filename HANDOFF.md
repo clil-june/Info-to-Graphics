@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: capybara peeking from the open drawers; not yet published).
+Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 16 — capybara peeking from the open drawers).
 
 ## IG 2: the capybara peeks out of the open drawers (Claude Code, 2026-11-30)
 
 ### Branch / PR
 
-- `feature/isometric-v2`, on top of Codex's outfit commit `f418404` (published as version 15). **Not yet published.**
+- `feature/isometric-v2`, on top of Codex's outfit commit `f418404`. Published to **Info to Graphics 2** as **version 16, `1796054866-58d5`** (page from `00b0c0f`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: both capybaras are present. Rollback: version 15, `1796053425-e79a`.
 
 ### What changed (`index.html` only)
 
