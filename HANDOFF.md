@@ -1,6 +1,29 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 13 — one smooth timing for every movement).
+Last updated 2026-11-30 (Claude Code: smooth wheel scrolling; not yet published).
+
+## IG 2: scrolling glides with the same timing (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 13 until the owner says publish.
+
+### What changed (`index.html` only)
+
+- A mouse-wheel step on any scroll area (canvas, gallery, Source Library, Questions, home page) now glides to its place over 0.5 s with `cubic-bezier(.4,0,.2,1)`, the same as every other movement. Further steps while it moves extend the glide without restarting from rest.
+- Left alone:
+  - trackpads (small or fractional steps), which already scroll smoothly;
+  - Ctrl+wheel zoom and Shift+wheel sideways scrolling;
+  - users who ask for reduced motion.
+- Dragging the scroll bar still follows the hand directly. A click or drag stops a glide. If animation frames are paused, a timer finishes the scroll after 0.65 s.
+
+### What was verified
+
+- Stub browser at 1920 × 1080, with frames stood in by a 16 ms timer because the pane was hidden. One 100 px wheel step moved the canvas 0 → 13 → 53 → 82 → 95 → 99 → 100 px over about 0.5 s. Two quick steps back glided to 0. A trackpad-sized step (7.5 px) and Ctrl+wheel were left to the browser. With frames frozen, the scroll still arrived at 100. `syncheck` 0 errors.
+
+### Unverified
+
+- Real mouse wheel at real speed; not in the live Artifact.
 
 ## IG 2: one smooth timing for every movement (Claude Code, 2026-11-30)
 

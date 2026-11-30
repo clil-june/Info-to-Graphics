@@ -3631,6 +3631,62 @@ $('#briefIn').addEventListener('keydown', e => {
   e.preventDefault();
   if (!$('#goBtn').disabled) $('#goBtn').click();
 });
+/* Mouse-wheel scrolling glides like every other movement (0.5 s, cubic-bezier(.4,0,.2,1)). Trackpads, which already
+   scroll smoothly, keep their own motion; reduced-motion users get the plain browser scroll. */
+(() => {
+  const bezier = (x1, y1, x2, y2) => t => {
+    // solve x(u) = t for u, then return y(u)
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    let u = t;
+    for (let i = 0; i < 8; i++){
+      const x = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx;
+      if (Math.abs(x) < 1e-5 || !d) break;
+      u -= x / d;
+    }
+    u = Math.min(1, Math.max(0, u));
+    return ((ay * u + by) * u + cy) * u;
+  };
+  const glide = bezier(.4, 0, .2, 1), carry = bezier(0, 0, .2, 1); // a scroll that continues one already moving keeps its speed
+  const DURATION = 500, runs = new Map();
+  const scroller = (start, dy) => {
+    for (let el = start; el && el !== document.body; el = el.parentElement){
+      if (!(el instanceof HTMLElement)) continue;
+      const oy = getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1){
+        const max = el.scrollHeight - el.clientHeight, target = runs.get(el)?.to ?? el.scrollTop;
+        if ((dy > 0 && target < max - 0.5) || (dy < 0 && target > 0.5)) return el;
+      }
+    }
+    return null;
+  };
+  document.addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || reducedMotion.matches) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    let dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    if (e.deltaMode === 0 && (Math.abs(dy) < 40 || !Number.isInteger(e.deltaY))) return; // a trackpad: leave it as it is
+    const el = scroller(e.target, dy);
+    if (!el) return;
+    e.preventDefault();
+    const max = el.scrollHeight - el.clientHeight, run = runs.get(el);
+    const to = Math.min(max, Math.max(0, (run ? run.to : el.scrollTop) + dy));
+    const next = {from: el.scrollTop, to, t0: performance.now(), ease: run ? carry : glide};
+    runs.set(el, next);
+    clearTimeout(el.glideSafety); // if frames are paused, still arrive
+    el.glideSafety = setTimeout(() => { const r = runs.get(el); if (r === next){ el.scrollTop = r.to; runs.delete(el); } }, DURATION + 150);
+    if (run) return; // the running frame loop picks up the new target
+    const step = now => {
+      const r = runs.get(el);
+      if (!r) return;
+      const p = Math.min(1, (now - r.t0) / DURATION);
+      el.scrollTop = r.from + (r.to - r.from) * r.ease(p);
+      if (p < 1) requestAnimationFrame(step); else runs.delete(el);
+    };
+    requestAnimationFrame(step);
+  }, {passive:false});
+  // a click or a drag on the scroll bar stops a glide in progress
+  document.addEventListener('pointerdown', () => runs.clear(), true);
+})();
 /* The canvas scroll bar: short, and it travels the whole page height. */
 (() => {
   const stage = $('#stage'), bar = $('#pageScroll'), thumb = $('#pageScrollThumb');
