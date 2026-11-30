@@ -395,3 +395,29 @@ The additions in rules 11 and 12:
 **Asset library.** The owner's Flat Isometric SVG library lives in `assets/flat-isometric/` (134 illustrations in v3.1: people poses, hand gestures, everyday objects, plants and food, animals, vehicles and aircraft, buildings, infrastructure, science equipment, human organs and landscapes, listed in `manifest.json` and shown in `catalog.png`). `tools/build_iso_library.py` inlines it into `index.html` (v3.1, 134 illustrations in 11 categories). Claude must use a library asset whenever one fits. It places the asset with `<g data-asset="ID" data-box="x y w h" data-accent="#HEX|none">`, and the app draws it, keeps its proportions and recolours its accent part. Only the subject's asset carries the accent; the others turn grey. Claude draws only what the library lacks: floors, counters, soil blocks, arrows and unlisted subjects. `data-tint="#HEX"` recolours an asset's whole grey drawing into tones of one hue (not people or hands). `data-hold="ID"` puts any library object into a pose's hands in place of its own held object, such as a cup in the holding pose.
 
 **Reference images in the request.** Each Isometric generation attaches two of the owner's references from `references/flat-isometric/prompt/`: the layout matching the brief (anatomy, process, sequence, comparison, quantity or place, chosen by keywords) and a second one for drawing style. Together they add roughly 1,500 input tokens per call. The prompt says what each image shows and forbids copying its subjects, text or numbers. Publishing the Artifact must include those six files beside the page. The Flat Isometric prompt carries one drawn example (a mechanical-pencil cutaway composed for 4:5) for every format.
+
+## 11. Type hierarchy and layout grid (owner's references, 30 November 2026)
+
+The owner sent references on typographic hierarchy (Toptal, Telerik; the Material and Medium pages could not be read) and on layout grids (data.europa.eu Data Visualisation Guide "The grid", Visme "Layout design", graphicdesigncourses.in "Grid system"). The owner's problem case was a capybara habitat slide: every label was nearly as big as the headline, the sub-labels were almost the size of their labels, and two labels collided.
+
+### Type hierarchy
+
+- At least three clearly separate levels. Size is the main difference, and each step also changes weight or colour. A step of one or two points does not read as a level.
+- Steps of about 1.33×, measured against the headline as the reader sees it:
+  - headline: the only big text;
+  - one key number: at most 3/4 of the headline;
+  - labels: about 1/2, bold, ink;
+  - sub-labels and qualifiers: about 3/8, regular weight, secondary ink, always smaller than their own label;
+  - source line and notes: the smallest.
+- The headline must be the most prominent element. The same role keeps the same treatment everywhere on the page.
+- **Generator rule:** prompt rule 4g. On the page, `typeScale` (run before the overlap checks) only ever shrinks text that is above its level, re-stacks the lines of a shrunk label, and moves pointer ends so they still start under the label.
+
+### Layout grid
+
+- An invisible grid: columns separated by equal gutters, inside margins. 12 columns for a slide, about 6 for a social post or an A4 page. Never draw the grid or a frame.
+- Equal left and right margins. The bottom margin is equal to or a little larger than the top.
+- One spacing unit (about one line of label text) for every gap, used as 1×, 2× or 3×.
+- Objects and labels start on, or centre on, column lines. Labels in a row share a baseline. Labels in a column share an edge. Labels sit on the same side of their objects throughout.
+- Proximity: a label is closer to its own object than to anything else. Unrelated groups are at least two units apart.
+- Place the biggest item first, on a strong position (a third line), then the labels, then the notes. Balance the weight. Break the grid at most once, for the key number.
+- **Generator rule:** prompt rule 4h.

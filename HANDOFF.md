@@ -1,6 +1,44 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 19 — text never on text, checked line by line).
+Last updated 2026-11-30 (Claude Code: type hierarchy and layout grid; not yet published).
+
+## Type hierarchy and layout grid (Claude Code, 2026-11-30)
+
+### Branch / PR
+
+- `feature/isometric-v2`. **Not yet published**: Info to Graphics 2 is still version 19 until the owner says publish.
+
+### Why
+
+- In the owner's capybara habitat slide, every label was nearly as big as the headline and the sub-labels were almost as big as their labels. The hierarchy was unclear and the big text collided.
+- Cause: the prompt sized labels as a share of the drawing's width (36–44 units on an 800-wide slide drawing, about 5%). That made them close to the headline's size on wide slides.
+- The owner sent typography and grid references. Notes from them are in `docs/visual-communication-research.md`, section 11.
+
+### What changed
+
+- **Prompt rule 4g (type hierarchy):** the headline is the only big text. Every other level is a step of about 1.33× down from it, and also changes weight or colour:
+  - one key number: at most 3/4 of the headline;
+  - labels: 1/2, bold, ink;
+  - sub-labels: 3/8, regular weight, secondary ink, smaller than their label;
+  - source line: the smallest.
+- The slide's label guidance changed from "36–44 units" to "about half the headline's size, around 24–28 units".
+- **Prompt rule 4h (layout grid):**
+  - an invisible column grid (12 columns for a slide, 6 for a post or A4) with equal gutters;
+  - equal side margins and a bottom margin at least as large as the top;
+  - one spacing unit for all gaps;
+  - shared baselines and edges for labels, labels on the same side of their objects;
+  - proximity, balance, biggest item first, and at most one break of the grid.
+- **`typeScale(ig)`** runs in `fitArtwork` before `fitLabels` and the overlap guard. It measures every SVG text against the headline as shown on screen. It only ever shrinks text: a key number to 3/4, a label's main line to 1/2, its other lines and smaller tspans to 3/8 (and below 3/4 of the label). Lines of a shrunk label are re-stacked (1.3× their size). Pointer ends that started just above or below the label follow its new edge and stay under the now-narrower label.
+
+### What was verified
+
+- Stub browser at 1650 × 910 with the rebuilt habitat slide (headline 61 px on screen): labels 30 px, sub-labels 23 px, "5–16 ha" 46 px, no text overlaps. All three pointer lines start under their labels. Screenshot checked.
+- The philodendron stub output: labels 30, sub-labels 23, note 25, no overlaps.
+- `syncheck` 0 errors.
+
+### Unverified
+
+- Not yet in the live Artifact. Whether the model now follows rule 4h's grid on its own can only be seen in live generations: the app enforces the sizes, not the grid.
 
 ## Text never overlaps text: checked line by line (Claude Code, 2026-11-30)
 

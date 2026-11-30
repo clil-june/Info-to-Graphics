@@ -1819,6 +1819,68 @@ function fitArtboard(frame){
   frame.style.setProperty('--content-y', Math.max(0,(layoutHeight - contentHeight * fit) / 2) + 'px');
 }
 /* Fit the headline and drawing inside the slide before falling back to whole-artboard scaling. */
+/* TYPE SCALE (owner, 2026-11-30): sizes inside the drawing are measured against the headline as the reader sees them.
+   A key number may be at most 3/4 of the headline, a label 1/2, a sub-label (a lighter line under a label, or a smaller
+   tspan) 3/8 and below 3/4 of its own label. Text is only ever made smaller, never larger. Lines of a label that shrank
+   are re-stacked so the label keeps its own spacing. Runs before the overlap checks, so they see the final sizes. */
+function typeScale(ig){
+  const h1 = ig.querySelector('.ig-h1'); if (!h1 || !h1.offsetWidth) return;
+  const hr = h1.getBoundingClientRect(), H = parseFloat(getComputedStyle(h1).fontSize) * (hr.width / h1.offsetWidth); // headline size on screen
+  if (!(H > 0)) return;
+  ig.querySelectorAll('figure.ig-hero svg, .ig-illo svg').forEach(svg => {
+    const vb = String(svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+    const sw = svg.getBoundingClientRect().width; if (vb.length !== 4 || !vb[2] || !sw) return;
+    const k = sw / vb[2];                                                  // screen px per drawing unit
+    const fsOf = el => parseFloat(getComputedStyle(el).fontSize) || 16;  // in drawing units
+    const cap = (el, maxPx) => { const now = fsOf(el); if (now * k > maxPx + 0.5){ el.setAttribute('font-size', String(Math.round(maxPx / k * 10) / 10)); return now; } return 0; };
+    const isNumber = t => /\d/.test(t) && t.replace(/[\d\s.,%–\-+~≈×/:$€£]/g, '').length <= 4; // "5–16 ha", "44,000+", "48%"
+    const texts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && !t.closest('defs, clipPath'));
+    // group the lines of one label: a <g data-label>, else the text alone
+    const groups = new Map();
+    texts.forEach(t => { const g = t.closest('g[data-label]') || t; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(t); });
+    for (const lines of groups.values()){
+      lines.sort((a, b) => (+a.getAttribute('y') || 0) - (+b.getAttribute('y') || 0));
+      const main = lines.reduce((m, t) => fsOf(t) > fsOf(m) ? t : m, lines[0]);
+      const ownText = t => [...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() || t.textContent.trim();
+      let shrank = false;
+      const g0 = (() => { try { const g = main.closest('g[data-label]') || main; const b = g.getBBox(); return {l: b.x, r: b.x + b.width, t: b.y, b: b.y + b.height}; } catch { return null; } })();
+      if (cap(main, (isNumber(ownText(main)) ? 0.75 : 0.5) * H)) shrank = true;
+      const mainPx = fsOf(main) * k;
+      for (const t of lines){
+        if (t === main) continue;
+        if (cap(t, Math.min(0.375 * H, 0.75 * mainPx))) shrank = true;
+      }
+      // a smaller part inside a line (a tspan with its own size) is a sub-label too
+      svg.querySelectorAll('tspan[font-size]').forEach(sp => { if (lines.includes(sp.closest('text'))) cap(sp, Math.min(0.5 * H, 0.75 * fsOf(sp.closest('text')) * k)); });
+      // re-stack a label whose lines shrank: each line keeps about 1.3× its own size from the line above
+      if (shrank && lines.length > 1 && lines.every(t => t.hasAttribute('y') && !t.querySelector('tspan[y]'))){
+        let y = +lines[0].getAttribute('y');
+        for (let i = 1; i < lines.length; i++){
+          const want = y + fsOf(lines[i]) * 1.3, had = +lines[i].getAttribute('y');
+          if (had > want) lines[i].setAttribute('y', String(Math.round(want * 10) / 10));
+          y = +lines[i].getAttribute('y');
+        }
+      }
+      // a pointer line that started just below or above the label follows its new edge, so it still touches the label
+      if (shrank && g0) try {
+        const g = main.closest('g[data-label]') || main, b = g.getBBox(), g1 = {l: b.x, r: b.x + b.width, t: b.y, b: b.y + b.height};
+        const reach = (g0.b - g0.t) * 0.8, r1 = v => String(Math.round(v * 10) / 10);
+        svg.querySelectorAll('line').forEach(l => {
+          if (l.closest('defs')) return;
+          for (const [ax, ay] of [['x1', 'y1'], ['x2', 'y2']]){
+            const x = +l.getAttribute(ax) || 0, yy = +l.getAttribute(ay) || 0;
+            if (x < g0.l - 30 || x > g0.r + 30) continue;
+            const below = yy >= g0.b - 4 && yy <= g0.b + reach, above = yy <= g0.t + 4 && yy >= g0.t - reach;
+            if (!below && !above) continue;
+            // the end keeps its gap from the label and moves under (or over) the narrower label
+            l.setAttribute(ay, r1(below ? yy + g1.b - g0.b : yy + g1.t - g0.t));
+            l.setAttribute(ax, r1(Math.max(g1.l + 4, Math.min(x, g1.r - 4))));
+          }
+        });
+      } catch {}
+    }
+  });
+}
 function fitPresentation(ig){
   if (ig.dataset.format !== 'presentation' || !ig.offsetWidth) return;
   const frame = ig.closest('.ig-frame');
@@ -1882,6 +1944,7 @@ async function fitArtwork(ig){
   fitArtboard(frame);
   const drawing = ig.dataset.format === 'presentation' ? ig.querySelector('.ig-hero > svg') : null;
   const viewBox = drawing?.getAttribute('viewBox');
+  try{ typeScale(ig); }catch(e){}
   try{ fitLabels(ig); }catch(e){}
   if (drawing?.getAttribute('viewBox') !== viewBox) fitPresentation(ig);
   fitArtboard(frame);
@@ -2016,7 +2079,7 @@ const OUTPUT_FORMATS = {
   presentation: `Presentation · 16:9 landscape. Purpose: a person across a room should grasp the answer in one glance.
 - Edit for projection. Aim for a 3–6 word takeaway that fits at most two lines of whole words. Keep units, qualifiers and any indispensable baseline next to the evidence. The footer is for the citation only. Aim for at most 18 words outside the headline and source when the complete answer fits.
 - Give the evidence the most space. A compact answer beside the illustration suits some subjects. When the scene or comparison benefits from the width, set data-layout="wide" and place it below a shallow header. A close-up or cutaway can make the evidence larger or clearer. Let the shape extend into available space and frame the drawing with modest edge clearance.
-- If a single short value is the whole answer, put it with its qualifier and unit in <p class="ig-answer"> inside the header and use the picture to show what it means. For a comparison, sequence or other multipart answer, use the header for the takeaway and label each necessary part directly in the drawing. Use short labels, around 20–24 SVG units on a compact 400-unit viewBox. The slide's drawing area is landscape: beside an answer block, use a viewBox about 400 × 360; with data-layout="wide", about 800 × 320 with labels around 36–44 units. A tall, stacked drawing leaves the slide's sides empty; spread it side by side instead.
+- If a single short value is the whole answer, put it with its qualifier and unit in <p class="ig-answer"> inside the header and use the picture to show what it means. For a comparison, sequence or other multipart answer, use the header for the takeaway and label each necessary part directly in the drawing. Use short labels, around 20–24 SVG units on a compact 400-unit viewBox. The slide's drawing area is landscape: beside an answer block, use a viewBox about 400 × 360; with data-layout="wide", about 800 × 320 with labels about half the headline's size (rule 4g), around 24–28 units. A tall, stacked drawing leaves the slide's sides empty; spread it side by side instead.
 - Check that the headline never breaks within a word or uses manual line breaks, that the illustration visibly fills the space available to it, and that the citation sits below both. For example, a short takeaway can sit above a wide drawing whose evidence (the part the answer is about) fills the centre at a generous size, with the labels aligned beside the parts they name and any context object kept smaller.`,
   instagram: `Instagram · 4:5 portrait. Purpose: hook a reader on a phone, then reward a closer read.
 - Order: short takeaway headline, complete visual answer, citation. Keep labels brief and place them beside their visual marks.
@@ -2054,6 +2117,20 @@ const posterRules = style => `How to make it:
 4c. Pointer lines: straight, short, 1.5–2.5 units wide, one solid colour with at least 3:1 contrast against everything they cross (usually the ink colour). No outline, casing, dashes or arrowheads.
 4d. No stray elements. Every shape and line is either part of a drawn object or a pointer that joins a label to its own object by the shortest clear route. A pointer never crosses another object, another label or another pointer; if it would, move the label beside its object instead. No loose lines, rules, swooshes, arrows or marks that belong to nothing.
 4e. Nothing the picture already says. Leave out any sentence the drawing makes obvious (for example "no single best" next to several fish drawn as options, or "sizes vary" next to drawings of different sizes). Every word must add a fact the reader cannot see.
+4g. Type hierarchy: a clear scale, so the reader sees at once what is most important. The headline is the ONLY big text. Every other size is a step down from it, about 1.33× per step, and each step also differs in weight or colour:
+   - Headline (h1): the largest, boldest text.
+   - One key number, if the answer is a number: at most 3/4 of the headline's size, bold, accent colour. Only one number gets this size.
+   - Labels (the name of each object or part): about 1/2 of the headline's size, bold, ink colour.
+   - Sub-labels and qualifiers (the line under a label): about 3/8 of the headline's size and smaller than their own label, regular weight, a softer colour (the secondary ink).
+   - Source line and small notes: the smallest, regular weight, softer colour.
+   Never make labels or sub-labels as big as, or close to, the headline; never make a sub-label the same size as its label. Smaller, well-spaced labels read better than big ones that crowd. On the page, the app brings any text above its level down to it.
+4h. Layout grid: plan the drawing on an invisible grid before placing anything, so the page looks organised.
+   - Columns: 12 for a presentation slide, 6 for an Instagram post, 6 for A4. Equal gutters between columns and rows, about one line of label text wide. Never draw the grid or a frame.
+   - Margins: the same on the left and right, at least 5% of the drawing's width; the bottom margin equal to or a little larger than the top. Every object and label stays inside them.
+   - One spacing unit (the gutter) for every gap: between a label and its object, between labels, between groups. Gaps are 1×, 2× or 3× that unit, never random.
+   - Alignment: each object and its label start on, or are centred on, column lines. Labels in the same row share one baseline; labels in the same column share one left edge (or one centre). Put labels on the same side of their objects throughout (all above, or all to the right).
+   - Grouping: a label sits closer to its own object than to anything else; related items share a row or column, and unrelated groups are separated by at least 2 units.
+   - Order and balance: place the biggest item first (the main object or key number) on a strong position (a third line of the drawing), then the labels, then small notes. Spread the weight so neither side is crowded and the other empty. Break the grid at most once, only for the key number.
 4f. When the sources give no single, definitive answer, show at most THREE options in total, including any "also used" or runners-up: the three the sources name most or rank highest. Leave the rest out. When there is one clear answer, it stays number one, with at most three supporting items.
 5. Report source values with units and denominators. If you derive a value, use a supported calculation and explain it when the reader needs the basis. Flag rounding and estimates. Never invent data or proportions.
 ${style.artDirection}
