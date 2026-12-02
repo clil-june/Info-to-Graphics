@@ -1,6 +1,21 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 32 — people as the subject, one scale, solid-dot eyes).
+Last updated 2026-12-02 (Claude Code: the people bank as a guide in Style 2).
+
+## The people bank as a guide in Style 2 (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What changed
+
+- The owner asked why the people bank was not being used ("take from it what helps"). When rule 13 was made subordinate to rule 8 (version 27), the people guide had been dropped entirely. It is now back, built like the animal guide:
+  - **Guide picture (Style 2):** always includes a grey row of up to three bank people (`peopleGuideFor`: named professions or actions, related words, then standing, walking, pointing), under any animal row.
+  - **Note:** take from the people their proportions, natural poses, hair, hands, and the clothing and objects that show a role; draw the people of this question in this style, each the right age, sex and role.
+  - **Rule 13 is now "Animals and people"**, with a people bullet: a head about a quarter of the height, a slim body with long legs, three-quarter poses that lean into the action, one big organic hair shape, large clear hands that really act, role clothing and objects, simple faces (solid dot eyes), connected bodies (never stick figures), and the story's age, sex and role (rule 7). The look stays rule 8's.
+- Checked in the stub (Style 2, "At what age do people retire"): one grey PNG (57 KB) with standing, walking and pointing people, the note first, and the people bullet in rule 13. `syncheck` 0 errors.
+- **Unverified:** live drawings of people.
 
 ## Retirement slide: buildings instead of people, mixed scale, a ringed eye (Claude Code, 2026-12-02)
 
