@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 21 — Animal and People reference banks).
+Last updated 2026-12-02 (Claude Code: bank animals only for the exact animal).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -34,6 +34,14 @@ Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 21 — Animal a
 - In the stub browser, every test name resolved (presets, animal-pose, related animals, base ids, people by profession and action), and unknown names ("unicorn", "astronaut") were rejected. Building the bank list took about 250 ms.
 - A rendered sheet of 15 animals (all presets, including the capybara) and 5 people was checked by eye: all assembled cleanly.
 - End to end: the habitat slide with `animal:capybara` ×3 and `person:gardener` rendered the bank drawings, with the overlap guard and type scale still working. The prompt contained the bank rules and list. No console errors. `syncheck` 0 errors.
+
+### Follow-up (owner, 2026-12-02): the right animal or none
+
+- The owner asked about otters and got a seal (the bank's related-animal list maps otter → seal). Owner's rule: a hand-drawn animal is better than the wrong animal.
+- `resolveAnimal` now accepts only a ready species (preset), a base id, or the base animal's own name, with an optional pose. The related-animal aliases (otter → seal, lion → cat, panda → bear, crocodile → lizard, whale → dolphin, bulbul → sparrow and the rest) are no longer used. The bank list sent to the model no longer shows "also …".
+- `CREATURE_RULES`: "THE RIGHT ANIMAL OR NONE". Use the bank only when the very animal is listed. Never stand in a relative or look-alike (examples given). Any other animal is drawn by hand in the house style, as before. People are still always from the bank.
+- Checked in the stub browser: otter, sea lion, lion, panda, crocodile, whale and bulbul resolve to nothing. Capybara, fox, wolf, seal, seal-swimming, dog-sitting, cat, fish and heron-flying still resolve. `syncheck` 0 errors.
+- If the model still writes `animal:otter`, that group is dropped (nothing is drawn there): the rule tells it to draw such animals itself.
 
 ### Unverified
 

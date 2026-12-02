@@ -2305,9 +2305,11 @@ function resolveAnimal(name){
   const short = Object.keys(A.bases).find(id => id.replace(/^\d+-/, '') === q); if (short) return {baseId: short};
   let pose = null; const m = q.match(new RegExp('^(.+)-(' + ANIMAL_POSES.join('|') + ')$')); if (m){ q = m[1]; pose = m[2]; }
   if (A.presets[q] && (!pose || A.bases[A.presets[q].baseId]?.pose === pose)) return {preset: q};
+  // ONLY the animal itself (owner, 2026-12-02: an otter drawn as a seal is wrong; draw it by hand instead).
+  // The bank's related-animal list (otter → seal, lion → cat, panda → bear) is not used.
   const plain = q.replace(/-/g, ' ');
-  const list = A.aliases[plain] || A.aliases[q] || Object.keys(A.bases).filter(id => A.bases[id].animal === plain);
-  if (!list || !list.length) return null;
+  const list = Object.keys(A.bases).filter(id => A.bases[id].animal === plain);
+  if (!list.length) return null;
   return {baseId: (pose && list.find(id => A.bases[id]?.pose === pose)) || list.find(id => A.bases[id]) };
 }
 /* One animal as a <g> with a tight viewBox: base pose, swapped modules, colours, patterns, proportions. */
@@ -2414,25 +2416,27 @@ function creatureList(){
   const ready = Object.keys(A.presets).map(p => `${p} (${ratio('animal:' + p)})`).join(', ');
   const types = {};
   for (const [id, b] of Object.entries(A.bases)){
-    const t = (types[b.cat] ||= {}), e = (t[b.animal] ||= {poses: [], related: new Set()});
-    e.poses.push(`${b.pose} ${ratio('animal:' + id)}`); b.related.forEach(r => e.related.add(r));
+    const t = (types[b.cat] ||= {}), e = (t[b.animal] ||= {poses: []});
+    e.poses.push(`${b.pose} ${ratio('animal:' + id)}`);
   }
   const animals = Object.entries(types).map(([cat, list]) => '   ' + cat + ': ' + Object.entries(list).map(([name, e]) =>
-    `${name} [${e.poses.join(', ')}]${e.related.size ? ' also ' + [...e.related].join('/') : ''}`).join('; ')).join('\n');
+    `${name} [${e.poses.join(', ')}]`).join('; ')).join('\n');
   const P = CREATURE_BANK.people, ppl = kind => Object.keys(P).filter(k => P[k].kind === kind).map(k => `${k.replace(/^\d+-/, '')} (${ratio('person:' + k)})`).join(', ');
   return (creatureListMemo = `   Ready species: ${ready}
 ${animals}
    People, actions: ${ppl('pose')}
    People, professions: ${ppl('profession')}`);
 }
-const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : `ANIMALS AND PEOPLE: the owner's finished drawings. NEVER draw an animal or a person yourself, in any style. Place one from these banks with an empty group, like a library asset:
+const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : `ANIMALS AND PEOPLE: the owner's finished drawings. Place one with an empty group, like a library asset:
    <g data-asset="animal:NAME" data-box="x y width height"></g> or <g data-asset="person:NAME" data-box="x y width height"></g>, optional data-flip="x".
+   - THE RIGHT ANIMAL OR NONE: use the bank only when the very animal you need is listed below (as a ready species or by its own name). Never stand in a relative or a look-alike: an otter is not a seal, a lion is not a house cat, a panda is not a brown bear, a crocodile is not a lizard, a whale is not a dolphin. For any animal that is not listed, draw it yourself in the house style, as before, so the reader sees the right animal.
+   - People: always from this bank; never draw a person yourself.
    - Animals face right and people as drawn; data-flip="x" mirrors one (for example to face the centre).
-   - Animal NAME: a ready species, or an animal and its pose ("dog-sitting", "heron-flying", "seal-swimming"), or a related animal listed after "also" ("wolf", "crocodile", "bulbul"): the app draws that body type, coloured as the base animal. For an animal not listed, use the closest body type with the pose ("cat-standing" for a lynx).
+   - Animal NAME: a ready species, or a listed animal and its pose ("dog-sitting", "heron-flying", "seal-swimming").
    - Person NAME: a profession when it fits the topic, otherwise an action. People wear grey with one accent.
    - data-box: the app fits the drawing inside, keeping its proportions, centred and standing on the box's bottom edge. Give the box the listed width/height ratio so it fills it. Keep sizes believable relative to each other unless the answer compares them; the subject is the largest.
    - Labels go beside the box, never on it; pointer lines end at the drawing's edge.
-   Bank (NAME [pose ratio, ...] also related animals):
+   Bank (NAME [pose ratio, ...]); only these animals:
 ${creatureList()}`;
 /* Who each library person is (read from catalog.png), so a pose is never used for the wrong group. */
 const ISO_PERSON = {cutting: 'a woman with a bun', pouring: 'a man with short hair', reading: 'a woman with long hair',
