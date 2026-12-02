@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: library people, aged with silver hair).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 34 — library people, aged with silver hair).
 
 ## Library people, aged with silver hair (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 34, `1796203541-9989`** (page from `87a455e`). Read back: present. Rollback: version 33, `1796202691-9381`.
 
 ### What went wrong
 
