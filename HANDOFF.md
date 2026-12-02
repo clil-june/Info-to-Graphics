@@ -1,6 +1,37 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 31 — people and animals that fit the story).
+Last updated 2026-12-02 (Claude Code: people as the subject, one real-world scale, solid-dot eyes).
+
+## Retirement slide: buildings instead of people, mixed scale, a ringed eye (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What went wrong
+
+- "China's women workers retire youngest" showed a factory, an office block and a house as the subjects, with one small grey woman beside a toy-sized factory, and an eye drawn as a ringed dot (it read as concussed).
+- Causes:
+  - Style 2's rule 11 TELLING OBJECTS said that when the topic is about people, the object should carry the fact, standing large beside the person, and "never a person instead of the telling object";
+  - no rule kept one real-world scale;
+  - the leader "ringed dot" was reused as an eye.
+
+### What changed (`index.html`)
+
+- **Rule 11, TELLING OBJECTS (Style 2):**
+  - A fact about something people use or do keeps its object.
+  - A fact about the PEOPLE THEMSELVES (age, retirement, health, jobs, population, who does what) makes the people the large heroes: one figure or group per item, each the right age, sex and role. Buildings, places or objects never stand in for them; objects are small props.
+- **Rule 8 people (Style 2):** two small SOLID dot eyes, never rings, ringed dots, dotted circles or spirals.
+- **Rule 9, Craft (both styles):** ONE REAL-WORLD SCALE per scene. A person is tiny next to a factory or a house; never a toy building beside a life-size person. Otherwise use a backdrop or separate columns.
+- **Rule 10 (both styles), a new failure mode:** a people question answered with buildings or objects, a person and a building at the same size, or eyes drawn as rings or spirals.
+
+### What was verified
+
+- All present in Style 1 and Style 2 rules (the eye rule in Style 2's people rule); the old "never a person instead of the telling object" wording is gone. `syncheck` 0 errors.
+
+### Unverified
+
+- Live generations.
 
 ## People and animals that fit the story (Claude Code, 2026-12-02)
 
