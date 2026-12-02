@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: animal bank as a construction guide, not pasted).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 24 — animal bank as a construction guide).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -70,6 +70,7 @@ Last updated 2026-12-02 (Claude Code: animal bank as a construction guide, not p
   - The PNG (68 KB) shows the two cats cleanly.
   - A Style 2 generation sent the prompt starting with the guide note plus one PNG image. The rules text was present and `animal:NAME` was gone. Style 1 has none of it.
   - No console errors; `syncheck` 0 errors.
+- Published as **version 24, `1796198367-496c`** (page from `ed43238`). Read back: present. Rollback: version 23, `1796197463-c875`.
 - **Unverified:** how much the live model's drawings improve, and whether different breeds now look different. This needs real generations.
 
 ### Unverified
