@@ -1,6 +1,13 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 36 — people built from the people bank).
+Last updated 2026-12-02 (Claude Code: Info to Graphics (test) version 14 synced with Info to Graphics 2 version 36).
+
+## Test Artifact synced with IG 2 version 36 (Claude Code, 2026-12-02)
+
+- **Owner asked:** update "Info to Graphics (test)" to the latest version from GitHub.
+- **Published:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF as **version 14, `1796204253-4761`**, page from `f98181b` (same `index.html` as IG 2 version 36, page from `3be4e9d`). The title is "Info to Graphics (test)"; the six `references/flat-isometric/prompt/*.webp` files were sent beside it. Capabilities (`sample` images, `downloads`, `host:claude_browser` `preview_start` and `get_page_text`) were carried forward. Its contract stays **0.2.99** (it was already 0.2.99 before this publish, not 0.2.96). Rollback: the previous version, `1795947055-eca5`.
+- **What was verified:** the files listing of the live version shows the page and the six images, with the declared capabilities. The standalone `index.html` loaded in the built-in Chromium pane (local static server) with no console errors, and its inline script compiles (`new Function`, since Node is not on PATH on this machine).
+- **Unverified:** a generation inside the test Artifact.
 
 ## Style 2 people built from the owner's people bank (Claude Code, 2026-12-02)
 
