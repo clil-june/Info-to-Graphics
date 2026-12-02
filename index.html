@@ -2242,7 +2242,7 @@ const STYLES = {
     get palette(){ return ISO_PALETTE_RULES; },
     // Owner's decision 2026-11-28: the construction rules are the Poster's (rules 7, 9, 10); only how things are drawn
     // and coloured changes (rule 8, the palette, the additions in rules 11-12 and the asset library).
-    get drawing(){ return drawingRules(ISO_HOUSE_STYLE, ISO_CHECKS) + '\n' + ISO_ADDITIONS + (Object.keys(ISO_LIBRARY).length ? '\n' + ISO_LIBRARY_RULES() : '') + '\n' + CREATURE_RULES() + '\n   For people, use person: from this bank rather than the library\'s people.'; },
+    get drawing(){ return drawingRules(ISO_HOUSE_STYLE, ISO_CHECKS) + '\n' + ISO_ADDITIONS + (Object.keys(ISO_LIBRARY).length ? '\n' + ISO_LIBRARY_RULES() : '') + '\n' + CREATURE_RULES() + '\n   Draw people yourself as above; do not use the library\'s people assets.'; },
     typography: ISO_TYPOGRAPHY,
     texture: 'Texture: set data-texture="none"; this style has no texture.',
     example: format => {
@@ -2392,7 +2392,7 @@ function creatureArt(id){
   const key = m[1].toLowerCase() + ':' + bankKey(m[2]);
   if (!creatureCache.has(key)){
     let out = null;
-    if (m[1].toLowerCase() === 'animal') return null; // animals are drawn by the model, guided by the bank (owner, 2026-12-02)
+    return null; // animals and people are drawn by the model, guided by the banks (owner, 2026-12-02); nothing is pasted
   if (m[1].toLowerCase() === 'person'){
       const P = CREATURE_BANK.people, q = bankKey(m[2]), k = P[q] ? q : Object.keys(P).find(x => x.replace(/^\d+-/, '') === q);
       if (k){
@@ -2444,12 +2444,15 @@ const ANIMAL_GUIDE_RULES = `ANIMALS: draw every animal yourself, following the c
    - Proportions true to the real animal: the head's size, the muzzle length, ear shape, leg length, tail shape and body weight are what tell species and breeds apart. Exaggerate those differences slightly; never reuse one generic body for different breeds.
    - Breeds and species of one kind must look different: for cats, compare head width, ear size and set, coat length (smooth or tufted silhouette), coat colour and pattern, tail, face (flat-faced or long); the same for dogs, birds, fish.
    - If pictures from the bank are attached, they show the nearest body types: copy their construction, part order, level of detail and colour approach, NOT their exact shape, colours or species.`;
-const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : ANIMAL_GUIDE_RULES + `
-PEOPLE: the owner's finished drawings. Never draw a person yourself; place one with an empty group, like a library asset:
-   <g data-asset="person:NAME" data-box="x y width height"></g>, optional data-flip="x" to mirror.
-   - NAME: a profession when it fits the topic, otherwise an action. People wear grey with one accent.
-   - data-box: the app fits the person inside, keeping proportions, centred and standing on the box's bottom edge. Give the box the listed width/height ratio. Labels go beside the box, never on it.
-${peopleList()}`;
+const PEOPLE_GUIDE_RULES = `PEOPLE: draw every person yourself, following the construction of the owner's people bank (a guide, not a stencil). Each person is an individual: vary hair, build, age, clothing and accessories to fit the role and the story.
+   - Flat editorial figures, standing on the ground, three-quarter view, usually turned right (mirror for composition). The head is about a quarter of the figure's height; the body slim, with long legs.
+   - Built from separate flat parts, back to front: far leg, near leg, far arm, body (clothing), head (with neck and hair), near arm, hands, and the object the person uses. No strokes: any dark edge is a filled shape.
+   - Colour: near-black (#252526) for hair, beards, shoes, eyes and the dark edges of hands; very light skin and shirts (#F5F5F3, #E7E8E7); two or three greys for clothing (#D2D3D2, #B7B8B8, #929393, #626363). ONE accent colour only, on the object the person works with or the one garment that tells the role (a helmet, a vest, a tablet, a box). Keep that accent in the page's palette.
+   - Hair is one big organic dark shape (a bun, curls, a ponytail, short hair, a beard). The face is restrained: two small dark oval eyes, a tiny dark nose mark and a small mouth, no cheeks or outlines.
+   - Hands are large and clear (light, with a dark contour shape) and always do the action: hold, point, carry, pour, write, lift. Shoes are rounded dark shapes.
+   - The role is told by clothing and the held object: an apron, a lab coat with a stethoscope, overalls, a hard hat and vest, a chef's hat; a clipboard, a box, a watering can, a laptop.
+   - If pictures from the bank are attached, copy their construction, proportions, level of detail and colour approach, NOT the exact people.`;
+const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : ANIMAL_GUIDE_RULES + '\n' + PEOPLE_GUIDE_RULES;
 /* The bank's body types that match the animals in a request (the animal itself, a related animal listed in the bank,
    or a plural), at most two types and four drawings, for the guide picture. */
 function animalGuideFor(text){
@@ -2468,39 +2471,66 @@ function animalGuideFor(text){
   return ids.slice(0, 4);
 }
 /* One PNG sheet of those body types (bank drawings on white), for the model to study. */
-async function animalGuideImage(ids){
-  const A = CREATURE_BANK.animals, H = 360, gap = 40, items = [];
-  for (const id of ids){
-    const svg = bankSvg(A.bases[id].svg, A.bases[id].vb);
+async function animalGuideImage(ids, peopleIds = []){
+  // rows of bank drawings on white: the animals (if any), then the people
+  const A = CREATURE_BANK.animals, P = CREATURE_BANK.people, gap = 40;
+  const item = (src, H) => {
+    const svg = bankSvg(src.svg, src.vb);
     const g = document.createElementNS(SVGNS, 'g'); for (const n of [...svg.childNodes]) if (n.nodeType === 1) g.append(document.importNode(n, true));
-    const vb = A.bases[id].vb, w = H * vb[2] / vb[3];
-    items.push({g, vb, w});
-  }
-  const W = Math.round(items.reduce((t, it) => t + it.w, 0) + gap * (items.length + 1));
+    return {g, vb: src.vb, w: H * src.vb[2] / src.vb[3], H};
+  };
+  const rows = [ids.map(id => item(A.bases[id], 300)), peopleIds.map(id => item(P[id], 380))].filter(r => r.length);
+  const W = Math.round(Math.max(...rows.map(r => r.reduce((t, it) => t + it.w, 0) + gap * (r.length + 1))));
+  const Ht = Math.round(rows.reduce((t, r) => t + r[0].H + gap, gap));
   const sheet = document.createElementNS(SVGNS, 'svg');
-  sheet.setAttribute('xmlns', SVGNS); sheet.setAttribute('width', W); sheet.setAttribute('height', H + 2 * gap); sheet.setAttribute('viewBox', `0 0 ${W} ${H + 2 * gap}`);
-  const bg = document.createElementNS(SVGNS, 'rect'); bg.setAttribute('width', W); bg.setAttribute('height', H + 2 * gap); bg.setAttribute('fill', '#FFFFFF'); sheet.append(bg);
-  let x = gap;
-  for (const it of items){
-    const [vx, vy, vw, vh] = it.vb, k = H / vh;
-    it.g.setAttribute('transform', `translate(${x} ${gap}) scale(${k}) translate(${-vx} ${-vy})`); sheet.append(it.g); x += it.w + gap;
+  sheet.setAttribute('xmlns', SVGNS); sheet.setAttribute('width', W); sheet.setAttribute('height', Ht); sheet.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
+  const bg = document.createElementNS(SVGNS, 'rect'); bg.setAttribute('width', W); bg.setAttribute('height', Ht); bg.setAttribute('fill', '#FFFFFF'); sheet.append(bg);
+  let y = gap;
+  for (const r of rows){
+    let x = gap;
+    for (const it of r){
+      const [vx, vy, vw, vh] = it.vb, k = it.H / vh;
+      it.g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-vx} ${-vy})`); sheet.append(it.g); x += it.w + gap;
+    }
+    y += r[0].H + gap;
   }
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(sheet)], {type: 'image/svg+xml'}));
   try{
     const img = new Image(); img.src = url; await img.decode();
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H + 2 * gap; cv.getContext('2d').drawImage(img, 0, 0);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = Ht; cv.getContext('2d').drawImage(img, 0, 0);
     return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
   } finally { URL.revokeObjectURL(url); }
 }
+/* The people to show: those the request names (a profession, an action, or a related word), then a standing and a
+   walking figure, at most three. */
+function peopleGuideFor(text){
+  const P = CREATURE_BANK.people, q = ' ' + String(text || '').toLowerCase().replace(/[^a-z\s-]/g, ' ') + ' ';
+  const words = {cook: 'chef', kitchen: 'chef', restaurant: 'chef', coffee: 'barista', cafe: 'barista', hospital: 'doctor', patient: 'nurse', clinic: 'doctor', health: 'doctor',
+    school: 'teacher', class: 'teacher', pupil: 'student', university: 'student', farm: 'gardener', farmer: 'gardener', garden: 'gardener', plant: 'gardener',
+    construction: 'builder', building: 'builder', car: 'mechanic', repair: 'mechanic', office: 'office-worker', warehouse: 'warehouse-worker', parcel: 'delivery-worker',
+    delivery: 'delivery-worker', library: 'librarian', book: 'librarian', sport: 'athlete', runner: 'athlete', run: '03-running', read: '05-reading', write: '13-writing'};
+  const found = [];
+  const add = id => { if (P[id] && !found.includes(id)) found.push(id); };
+  for (const id of Object.keys(P)){
+    const name = id.replace(/^\d+-/, '').replace(/-/g, ' ');
+    if ([name, name + 's', name.replace(/er$/, 'ers')].some(x => q.includes(' ' + x + ' '))) add(id);
+  }
+  for (const [w, id] of Object.entries(words)) if ([w, w + 's'].some(x => q.includes(' ' + x + ' '))) add(id);
+  ['01-standing', '02-walking', '06-pointing'].forEach(add);
+  return found.slice(0, 3);
+}
 async function animalGuide(sample, text){
   try{
-    const ids = animalGuideFor(text); if (!ids.length) return null;
+    if (typeof CREATURE_BANK === 'undefined') return null;
+    const ids = animalGuideFor(text), people = peopleGuideFor(text);
     const lim = await sample.limits?.(); if (!lim?.images) return null;
     const types = lim.images.mediaTypes || []; if (types.length && !types.includes('image/png')) return null;
-    const blob = await animalGuideImage(ids), A = CREATURE_BANK.animals;
+    const blob = await animalGuideImage(ids, people), A = CREATURE_BANK.animals;
     const names = [...new Set(ids.map(id => A.bases[id].animal))];
     const notes = names.map(n => { const b = Object.values(A.bases).find(x => x.animal === n); return `${n}: ${b.note}`; }).join(' ');
-    return {blob, note: `ANIMAL GUIDE PICTURE. The attached picture shows the owner's bank drawings of the nearest body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}). It is a construction guide, not the answer: draw the actual animals of this question yourself, each with its own true proportions, head, ears, coat, colours and markings, in this way of building (separate flat parts, no outlines, a lighter belly, one shade tone, a small dark eye). Construction notes: ${notes}`};
+    const animalsPart = ids.length ? `The top row shows the owner's bank drawings of the nearest animal body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}): draw the actual animals of this question yourself, each with its own true proportions, head, ears, coat, colours and markings, built the same way (separate flat parts, no outlines, a lighter belly, one shade tone, a small dark eye). Construction notes: ${notes} ` : '';
+    const peoplePart = `The ${ids.length ? 'bottom' : 'only'} row shows people from the owner's people bank (${people.map(id => id.replace(/^\d+-/, '').replace(/-/g, ' ')).join(', ')}): draw any people yourself, as individuals fitting this story, built the same way (greys with near-black hair and shoes, very light skin, one accent on the role's object, a head a quarter of the height, large clear hands).`;
+    return {blob, note: `GUIDE PICTURE (owner's drawing banks). It shows how figures are built in this style; it is not the answer and nothing in it is to be copied as is. ${animalsPart}${peoplePart}`};
   }catch(e){ return null; }
 }
 /* Who each library person is (read from catalog.png), so a pose is never used for the wrong group. */

@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 24 — animal bank as a construction guide).
+Last updated 2026-12-02 (Claude Code: people bank as a construction guide too).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -72,6 +72,25 @@ Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 24 — animal b
   - No console errors; `syncheck` 0 errors.
 - Published as **version 24, `1796198367-496c`** (page from `ed43238`). Read back: present. Rollback: version 23, `1796197463-c875`.
 - **Unverified:** how much the live model's drawings improve, and whether different breeds now look different. This needs real generations.
+
+### Follow-up (owner, 2026-12-02): people are a guide too
+
+- Nothing from either bank is pasted any more: `creatureArt` returns nothing for `animal:` and `person:`, and the prompt no longer offers placing them.
+- **`PEOPLE_GUIDE_RULES`** (Style 2), measured from the 30 people drawings:
+  - flat editorial figures in three-quarter view, the head about a quarter of the height;
+  - separate parts back to front (far leg, near leg, far arm, body, head, near arm, hands, object), no strokes; dark edges are filled shapes;
+  - near-black `#252526` for hair, shoes, eyes and hand edges; very light skin and shirts; 2–3 greys for clothing; ONE accent on the role's object or garment;
+  - one big organic hair shape, a restrained face, large clear hands doing the action; the role told by clothing and the held object;
+  - every person an individual.
+- The Isometric line now says to draw people as above and not to use the library's people assets.
+- **One guide picture** with every Style 2 request (`animalGuideImage(ids, peopleIds)`): a top row with the nearest animal body types (only when the request names animals), and a row with up to three people from the bank.
+  - People are chosen by `peopleGuideFor`: the professions or actions the request names, plus related words (hospital → doctor, patient → nurse, construction → builder, coffee → barista…), filled up with standing, walking and pointing.
+  - The note says the picture shows how figures are built, that nothing in it is to be copied as is, and what to take from each row.
+- Checked in the stub browser:
+  - "nurses … hospital" → nurse, doctor, standing; "construction worker" → builder; "cat breeds" → 2 cats + 3 people (sheet viewed); "orange juice" → people only.
+  - A Style 2 generation sent the guide note first plus one PNG (64 KB), with the people rules present.
+  - `syncheck` 0 errors.
+- **Unverified:** the live model's drawings of people and animals with this guidance.
 
 ### Unverified
 
