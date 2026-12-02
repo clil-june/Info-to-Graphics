@@ -37,7 +37,7 @@ const bases = {}, missing = [];
 for (const a of am.assets){
   if (!fs.existsSync(path.join(A, a.file))){ missing.push(a.file); continue; } // listed in the manifest but not delivered
   const c = compact(read(path.join(A, a.file)));
-  bases[a.id] = {svg: c.svg, vb: c.vb || a.viewBox, animal: a.animal, pose: a.pose, cat: a.category, type: a.body_type, related: a.related_animals || []};
+  bases[a.id] = {svg: c.svg, vb: c.vb || a.viewBox, animal: a.animal, pose: a.pose, cat: a.category, type: a.body_type, related: a.related_animals || [], note: a.note || ''};
 }
 const alts = {};
 for (const [id, alt] of Object.entries(ac.alternativeParts)) alts[id] = {svg: compact(read(path.join(A, alt.file))).svg, bounds: alt.bounds};

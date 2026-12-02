@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 23 — banks in Style 2 only, exact animals only).
+Last updated 2026-12-02 (Claude Code: animal bank as a construction guide, not pasted).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -50,6 +50,27 @@ Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 23 — banks in
 - The owner wants the whole Animal and People bank applied only in **Style 2** (the vivid Isometric style), not in Style 1 (the poster).
 - `CREATURE_RULES` was removed from the poster style's drawing rules. Style 2 gets it through the Isometric rules (`STYLES.vivid.drawing` is built from `STYLES.isometric.drawing`). Checked: the poster rules have no bank text; the Style 2 rules have it, including "THE RIGHT ANIMAL OR NONE". In Style 1, animals and people are drawn by hand as before.
 - Published as **version 23, `1796197463-c875`** (page from `7bc120f`). Read back: present. Rollback: version 22, `1796197405-b839`.
+
+### Follow-up (owner, 2026-12-02): the animal bank is a guide, not a stencil
+
+- The owner: "try and understand the principles of the animal styles in the bank, not copy paste the exact thing … now you make all the cats of all breeds look the same … the bank [is] a general shape guide."
+- **Animals are no longer pasted:** `creatureArt('animal:…')` returns nothing, and the prompt no longer offers `animal:`. People are still placed from the people bank (`person:`).
+- **The principles, measured across the 71 drawings, are in `ANIMAL_GUIDE_RULES`** (Style 2 only):
+  - side view facing right; separate flat parts drawn back to front (far legs darker, tail, body, near legs, head, ears, muzzle, eye);
+  - 6–12 parts and 15–50 shapes, no strokes at all, smooth organic silhouettes that overlap at the joints;
+  - 3–7 flat fills: base coat, lighter belly, one shade tone, and real markings as shapes;
+  - a small dark oval eye (about 1/8–1/5 of the head's height);
+  - true proportions, slightly exaggerated, which is what separates breeds and species. Breeds of one kind must differ in head width, ears, coat length and pattern, tail and face.
+- **Guide picture:** `animalGuideFor` finds the animals in the brief and project title, matching the bank's animal names, its related-animal list (here as a *guide*: otter → seal body type), plurals and a few common words (kitten, puppy, bird…). It picks at most two body types and four drawings. `animalGuideImage` renders those bank drawings into one PNG on white, which is attached to Style 2 requests with a note:
+  - the picture is the nearest body type's construction;
+  - draw the actual animals with their own proportions, colours and markings;
+  - the construction notes from the bank's manifest (now included in `CREATURE_BANK`) are added.
+- Checked in the stub browser:
+  - "cat breeds" → cat standing and lying; "sea otters" → seal; "dogs vs wolves" → dog; "butterflies" → butterfly; "capybaras" → mouse; sky or tulip questions → no picture.
+  - The PNG (68 KB) shows the two cats cleanly.
+  - A Style 2 generation sent the prompt starting with the guide note plus one PNG image. The rules text was present and `animal:NAME` was gone. Style 1 has none of it.
+  - No console errors; `syncheck` 0 errors.
+- **Unverified:** how much the live model's drawings improve, and whether different breeds now look different. This needs real generations.
 
 ### Unverified
 
