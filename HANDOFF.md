@@ -1,6 +1,44 @@
 # Handoff
 
-Last updated 2026-11-30 (Claude Code: Info to Graphics 2 version 20 — type hierarchy and layout grid).
+Last updated 2026-12-02 (Claude Code: Animal and People reference banks in the app).
+
+## Animal and People reference banks in the app (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`. Published to Info to Graphics 2 as recorded below.
+
+### What changed
+
+- **The owner's banks are now in the repo:** `assets/animals` (I2G Animal Reference Bank V4) and `assets/people` (I2G People Reference Bank V2), copied from the owner's `Graphic Assets` folders. The animals' per-part preview PNGs (`part-catalog/`, 4 MB) were left out; everything else is as delivered.
+- **`tools/build_creature_banks.js`** (Node, no packages) packs both banks into `index.html` as `CREATURE_BANK`, between the `/*CREATURE_BANK:START*/` markers, in the same way as the Flat Isometric library:
+  - 71 animal poses, 23 swappable parts, 2 patterns, 10 species presets, and the alias list;
+  - 30 people (15 actions, 15 professions);
+  - about 2.2 MB. `index.html` is now about 5.2 MB.
+  - Re-run it after changing a bank; never hand-edit that line.
+- **Missing drawing:** `01-mouse-sitting.svg` is listed in the animal manifest but was not in the delivered folder (only its preview PNG). The tool skips it and prints a warning.
+- **Capybara preset:** `assets/animals/app-presets.json` adds a capybara (the app's own preset, merged into the bank's presets). It is the mouse base with the compact rodent head and round body, no tail (a new `hide` field), a warm brown coat, shorter legs and a heavier aspect.
+- **Runtime:** a DOM port of the bank's `compose.mjs`:
+  - `composeAnimal` handles swapped parts at their calibrated anchors, part and whole-animal colours, paint roles, patterns, part proportions within the tested ranges, and the whole-animal aspect. It measures a tight viewBox from the drawing itself.
+  - `resolveAnimal` accepts a preset ("fox"), an animal and pose ("dog-sitting"), a base id, or a related animal ("wolf", "crocodile", "bulbul").
+  - `creatureArt` resolves `animal:`/`person:` names and caches the results.
+  - `expandAssets` places `<g data-asset="animal:NAME" data-box=...>` and `person:NAME` like library assets: kept in proportion, centred, standing on the box's bottom edge, with an optional `data-flip="x"`.
+- **Prompt:** `CREATURE_RULES` is added to the drawing rules of every style (Style 1 poster and the Isometric styles):
+  - never draw an animal or a person by hand; place one from the banks;
+  - how to name them, how to size the box (ratios listed), and to keep labels beside the drawing;
+  - the bank list itself, about 2.9 KB.
+  - The Isometric styles also say to use `person:` rather than the library's people.
+
+### What was verified
+
+- In the stub browser, every test name resolved (presets, animal-pose, related animals, base ids, people by profession and action), and unknown names ("unicorn", "astronaut") were rejected. Building the bank list took about 250 ms.
+- A rendered sheet of 15 animals (all presets, including the capybara) and 5 people was checked by eye: all assembled cleanly.
+- End to end: the habitat slide with `animal:capybara` ×3 and `person:gardener` rendered the bank drawings, with the overlap guard and type scale still working. The prompt contained the bank rules and list. No console errors. `syncheck` 0 errors.
+
+### Unverified
+
+- Whether the live model actually places bank animals and people instead of drawing its own: this needs real generations.
+- The people bank's head and prop swaps (`constructor.json`) are not used yet; only whole poses and professions are.
 
 ## Type hierarchy and layout grid (Claude Code, 2026-11-30)
 

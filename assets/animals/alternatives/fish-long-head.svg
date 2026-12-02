@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 -72 187 147" role="img">
+  <g id="head" data-part="head" data-kind="head" data-pivot-x="0" data-pivot-y="0">
+    <path id="head-p1" d="M-57 -49 C-24 -52 28 -43 66 -23 Q104 -6 110 10 Q104 29 78 43 C41 64 -9 65 -57 58 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="head-p2" d="M-57 32 C-2 30 58 3 110 10 Q104 29 78 43 C41 64 -9 65 -57 58 Z" fill="#EEE3D3" data-paint="belly" data-role="marking"/>
+    <path id="head-p3" d="M-6 -33 C-20 -17 -19 5 -9 30 Q-1 39 5 35 C-12 10 -11 -10 -2 -26 Z" fill="#7D6C60" data-paint="shade" data-role="marking"/>
+    <g id="eye" data-part="eye" data-kind="eye" data-pivot-x="53" data-pivot-y="-7">
+      <path id="eye-p1" d="M46 -7 a7 9 0 1 0 14 0 a7 9 0 1 0 -14 0 Z" fill="#1C1B1A" data-paint="eye" data-role="base"/>
+    </g>
+    <path id="head-p4" d="M87 24 Q100 16 110 10 L106 18 Q97 24 87 27 Z" fill="#7D6C60" data-paint="shade" data-role="marking"/>
+  </g>
+</svg>

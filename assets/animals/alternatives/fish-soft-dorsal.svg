@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-68 -79 158 106" role="img">
+  <g id="fins-dorsal" data-part="fins-dorsal" data-kind="fins" data-pivot-x="0" data-pivot-y="0">
+    <path id="fins-dorsal-p1" d="M-57 10 C-37 -8 -21 -44 -8 -63 Q-5 -70 4 -61 L64 -12 Q78 3 80 16 Z" fill="#A4A7A5" data-paint="fin" data-role="base"/>
+    <path id="fins-dorsal-p2" d="M-38 10 L-4 -52 Q-2 -55 0 -46 L-19 10 Z" fill="#7D6C60" data-paint="shade" data-role="marking"/>
+    <path id="fins-dorsal-p3" d="M-9 12 L15 -36 L27 -26 L7 13 Z" fill="#7D6C60" data-paint="shade" data-role="marking"/>
+  </g>
+</svg>

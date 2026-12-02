@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-92 -164 266 245" role="img">
+  <g id="head" data-part="head" data-kind="head" data-pivot-x="0" data-pivot-y="0">
+    <path id="head-p1" d="M-62 59 C-82 36 -72 4 -54 -21 C-63 -54 -33 -91 8 -99 C40 -104 62 -74 84 -52 C106 -30 133 -18 154 -11 Q169 -6 157 7 C142 23 108 36 74 38 C40 51 10 69 -30 69 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="head-p2" d="M-57 49 C-22 38 5 15 28 -4 C45 -19 57 -29 83 -27 C108 -22 131 -14 153 -10 Q166 -6 153 8 C132 29 99 35 76 37 C43 48 13 65 -31 69 Z" fill="#EEE3D3" data-paint="belly" data-role="marking"/>
+    <g id="ears" data-part="ears" data-kind="ears" data-pivot-x="-5" data-pivot-y="-62">
+      <path id="ears-p1" d="M-47 -58 Q-60 -111 -54 -149 Q-51 -155 -42 -147 L12 -89 L-1 -56 Z" fill="#7D6C60" data-paint="shade" data-role="base"/>
+      <path id="ears-p2" d="M-11 -69 L19 -151 Q23 -158 30 -150 L65 -82 Q70 -70 53 -60 Z" fill="#A78E77" data-paint="coat" data-role="marking"/>
+      <path id="ears-p3" d="M2 -77 L26 -132 L48 -83 Q31 -72 2 -77 Z" fill="#D5A7A0" data-paint="inner" data-role="marking"/>
+      <path id="ears-p4" d="M-44 -76 L-46 -129 L-13 -86 Z" fill="#D5A7A0" data-paint="inner" data-role="marking"/>
+    </g>
+    <g id="eye" data-part="eye" data-kind="eye" data-pivot-x="64" data-pivot-y="-26">
+      <path id="eye-p1" d="M56 -26 a8 11 0 1 0 16 0 a8 11 0 1 0 -16 0 Z" fill="#1C1B1A" data-paint="eye" data-role="base"/>
+    </g>
+    <g id="nose" data-part="nose" data-kind="nose" data-pivot-x="150" data-pivot-y="-9">
+      <path id="nose-p1" d="M145 -15 Q164 -18 164 -5 Q160 7 146 5 Q132 -5 145 -15 Z" fill="#3D332E" data-paint="nose" data-role="base"/>
+    </g>
+    <path id="head-p3" d="M117 15 Q136 17 149 6 Q142 20 124 20 Z" fill="#3D332E" data-paint="nose" data-role="marking"/>
+  </g>
+</svg>

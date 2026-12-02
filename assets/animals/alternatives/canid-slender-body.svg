@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-170 -106 329 316" role="img">
+  <g id="legs-hind-far" data-part="legs-hind-far" data-kind="legs" data-pivot-x="-88" data-pivot-y="50">
+    <path id="legs-hind-far-p1" d="M-99 27 C-76 12 -60 26 -64 48 Q-68 74 -90 110 L-82 157 Q-58 159 -59 176 Q-67 188 -91 182 Q-109 177 -111 163 L-122 106 Q-126 92 -111 70 Z" fill="#8B796A" data-paint="far" data-role="base"/>
+  </g>
+  <g id="legs-front-far" data-part="legs-front-far" data-kind="legs" data-pivot-x="95" data-pivot-y="47">
+    <path id="legs-front-far-p1" d="M81 30 Q104 24 112 48 L101 158 Q121 162 124 176 Q118 189 90 183 Q77 180 76 166 L76 65 Z" fill="#8B796A" data-paint="far" data-role="base"/>
+  </g>
+  <g id="body" data-part="body" data-kind="body" data-pivot-x="0" data-pivot-y="0">
+    <path id="body-p1" d="M-148 -39 C-136 -65 -105 -68 -64 -63 C-35 -60 1 -56 34 -66 C53 -76 63 -90 82 -92 C111 -93 132 -63 141 -29 C149 3 131 43 107 59 C84 78 49 83 16 70 C-23 55 -53 46 -76 47 C-94 49 -120 61 -139 39 C-157 19 -160 -7 -148 -39 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="body-p2" d="M-129 30 C-100 37 -75 15 -41 25 C-12 32 13 48 40 33 C68 17 87 1 110 -24 Q129 -31 140 -18 C145 12 132 43 107 59 C80 78 48 82 16 70 C-23 55 -53 46 -76 47 C-94 49 -120 61 -139 39 Z" fill="#EEE3D3" data-paint="belly" data-role="marking"/>
+  </g>
+  <g id="legs-hind-near" data-part="legs-hind-near" data-kind="legs" data-pivot-x="-119" data-pivot-y="34">
+    <path id="legs-hind-near-p1" d="M-142 7 C-136 -13 -110 -19 -90 -2 C-65 12 -64 40 -77 62 C-88 82 -105 91 -124 116 L-115 169 Q-90 172 -90 187 Q-99 198 -129 192 Q-143 190 -144 174 L-153 114 Q-156 102 -143 84 L-131 61 C-144 44 -151 25 -142 7 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="legs-hind-near-p2" d="M-153 114 Q-156 102 -143 84 L-131 66 Q-112 72 -103 83 L-124 116 L-115 169 Q-90 172 -90 187 Q-99 198 -129 192 Q-143 190 -144 174 Z" fill="#51463D" data-paint="sock" data-role="marking"/>
+  </g>
+  <g id="legs-front-near" data-part="legs-front-near" data-kind="legs" data-pivot-x="50" data-pivot-y="48">
+    <path id="legs-front-near-p1" d="M24 29 C43 17 70 21 76 44 C83 61 66 86 61 111 L65 170 Q86 174 87 187 Q76 200 49 192 Q36 191 36 174 L31 112 Q21 74 24 29 Z" fill="#EEE3D3" data-paint="belly" data-role="base"/>
+    <path id="legs-front-near-p2" d="M30 90 Q44 84 65 91 L61 111 L65 170 Q86 174 87 187 Q76 200 49 192 Q36 191 36 174 L31 112 Z" fill="#51463D" data-paint="sock" data-role="marking"/>
+  </g>
+</svg>

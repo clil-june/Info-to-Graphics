@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "headCompatibility": {
+    "01-standing": [
+      "02-walking"
+    ],
+    "02-walking": [
+      "01-standing",
+      "doctor"
+    ],
+    "14-holding": [
+      "02-walking"
+    ],
+    "doctor": [
+      "01-standing",
+      "office-worker"
+    ],
+    "06-pointing": [
+      "02-walking"
+    ],
+    "13-writing": [
+      "office-worker"
+    ],
+    "office-worker": [
+      "04-sitting"
+    ],
+    "09-carrying": [
+      "01-standing"
+    ]
+  },
+  "propCompatibility": {
+    "14-holding": {
+      "tablet": [
+        "clipboard",
+        "book"
+      ]
+    }
+  },
+  "defaultAccent": "#C87561",
+  "colors": "Hex RGB values, scoped by part and old fill.",
+  "roles": [
+    "athlete",
+    "barista",
+    "builder",
+    "chef",
+    "delivery-worker",
+    "doctor",
+    "engineer",
+    "gardener",
+    "librarian",
+    "mechanic",
+    "nurse",
+    "office-worker",
+    "student",
+    "teacher",
+    "warehouse-worker"
+  ]
+}

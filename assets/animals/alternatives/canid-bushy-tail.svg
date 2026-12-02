@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-249 -52 275 129" role="img">
+  <g id="tail" data-part="tail" data-kind="tail" data-pivot-x="0" data-pivot-y="0">
+    <path id="tail-p1" d="M16 -14 C-18 -18 -40 -4 -66 0 C-105 3 -139 -21 -166 -33 C-200 -49 -222 -37 -232 -21 C-248 5 -220 34 -184 48 C-134 69 -83 55 -46 32 C-21 15 -1 12 16 7 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="tail-p2" d="M-232 -21 C-248 5 -220 34 -184 48 Q-165 57 -147 58 C-167 41 -184 27 -183 11 Q-194 -3 -194 -17 L-166 -33 C-200 -49 -222 -37 -232 -21 Z" fill="#EDE2D2" data-paint="tip" data-role="marking"/>
+    <path id="tail-p3" d="M-162 47 C-118 56 -76 40 -45 24 Q-6 -2 16 -14 L16 7 C-1 12 -21 15 -46 32 C-83 55 -134 69 -162 47 Z" fill="#7D6C60" data-paint="shade" data-role="marking"/>
+  </g>
+</svg>

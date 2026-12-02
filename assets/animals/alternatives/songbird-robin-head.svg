@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -145 214 255" role="img">
+  <g id="head" data-part="head" data-kind="head" data-pivot-x="0" data-pivot-y="0">
+    <path id="head-p1" d="M-99 -17 C-93 -61 -72 -107 -33 -124 C2 -139 43 -117 57 -84 C67 -64 70 -43 65 -23 C75 12 58 56 22 85 C-11 102 -43 80 -43 44 C-50 18 -76 9 -99 -17 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="head-p2" d="M-44 -87 C-5 -105 37 -89 55 -53 C76 -13 63 20 53 45 C38 70 15 90 -5 93 C-38 87 -44 46 -34 15 C-18 -13 -33 -52 -44 -87 Z" fill="#C77C52" data-paint="accent" data-role="marking"/>
+    <g id="eye" data-part="eye" data-kind="eye" data-pivot-x="25" data-pivot-y="-70">
+      <path id="eye-p1" d="M17 -70 a8 10 0 1 0 16 0 a8 10 0 1 0 -16 0 Z" fill="#1C1B1A" data-paint="eye" data-role="base"/>
+    </g>
+    <g id="beak" data-part="beak" data-kind="beak" data-pivot-x="61" data-pivot-y="-58">
+      <path id="beak-p1" d="M57 -66 L91 -57 Q93 -54 89 -50 L61 -43 Z" fill="#6D5747" data-paint="beak" data-role="base"/>
+    </g>
+  </g>
+</svg>

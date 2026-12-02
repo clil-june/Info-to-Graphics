@@ -1,0 +1,33 @@
+{
+  "capybara": {
+    "id": "capybara",
+    "baseId": "01-mouse-standing",
+    "displayName": "Capybara",
+    "replacements": {
+      "body": "rodent-rounded-body",
+      "head": "rodent-compact-head"
+    },
+    "hide": ["tail"],
+    "colors": {
+      "#A18974": "#A86B3E",
+      "#E2CEBA": "#C49065",
+      "#6E533D": "#4A3122",
+      "#E7A592": "#8E5A38",
+      "#F2B8A9": "#9C6440"
+    },
+    "partColors": {},
+    "paint": {
+      "coat": "#A86B3E",
+      "shade": "#91592F",
+      "belly": "#C49065",
+      "inner": "#8E5A38",
+      "nose": "#4A3122",
+      "far": "#8F5A33",
+      "paw": "#7A4A2B"
+    },
+    "shape": {"legs": [1, 0.94]},
+    "aspect": [1.12, 0.94],
+    "patterns": [],
+    "notes": "App preset (owner, 2026-12-02): barrel body, short blunt head, small ears, no visible tail, warm brown coat"
+  }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-95 -198 249 300" role="img">
+  <g id="neck" data-part="neck" data-kind="neck" data-pivot-x="0" data-pivot-y="0">
+    <path id="neck-p1" d="M-78 64 C-83 30 -51 -4 -28 -35 C-9 -61 -9 -97 23 -119 C47 -134 69 -106 64 -76 C60 -36 61 1 42 46 C24 78 -31 91 -78 64 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+    <path id="neck-p2" d="M-65 35 Q-47 8 -29 -15 C-27 1 -8 8 14 15 Q-1 25 -9 31 Q-29 14 -45 22 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+    <path id="neck-p3" d="M-42 -3 Q-31 -22 -24 -36 C-13 -16 2 -7 21 1 L16 11 Q-15 5 -42 -3 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+    <path id="neck-p4" d="M-23 -37 Q-15 -51 -8 -66 Q4 -47 41 -35 L40 -23 Q5 -26 -23 -37 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+    <path id="neck-p5" d="M-7 -69 Q-3 -87 8 -99 Q29 -84 57 -81 L58 -69 Q27 -71 -7 -69 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+    <path id="neck-p6" d="M-54 48 Q-40 36 -35 31 C-9 45 9 50 34 53 L24 64 Q-18 64 -54 48 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+    <g id="mane" data-part="mane" data-kind="mane" data-pivot-x="-18" data-pivot-y="-55">
+      <path id="mane-p1" d="M-57 0 L-54 -19 L-39 -39 L-33 -57 L-24 -72 L-19 -95 L-6 -110 L-2 -131 Q5 -143 12 -140 L31 -119 Q11 -105 -2 -82 C-15 -60 -34 -27 -57 0 Z" fill="#3B3734" data-paint="marking" data-role="base"/>
+    </g>
+    <g id="head" data-part="head" data-kind="head" data-pivot-x="39" data-pivot-y="-110">
+      <path id="head-p1" d="M16 -111 C25 -137 50 -147 74 -135 Q94 -120 108 -104 C123 -90 140 -83 141 -72 Q143 -55 123 -51 C104 -50 90 -63 72 -73 C42 -72 22 -88 16 -111 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+      <path id="head-p2" d="M39 -134 Q47 -126 56 -125 L54 -111 Q42 -119 29 -113 L27 -124 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+      <path id="head-p3" d="M63 -133 Q74 -129 81 -124 L76 -113 L67 -114 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+      <path id="head-p4" d="M82 -116 Q93 -108 101 -102 L92 -93 Q82 -98 82 -116 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+      <path id="head-p5" d="M107 -98 Q117 -90 124 -86 Q116 -79 117 -70 L106 -74 Q104 -85 107 -98 Z" fill="#3B3734" data-paint="marking" data-role="marking"/>
+      <path id="head-p6" d="M129 -79 Q142 -75 141 -68 Q139 -57 129 -54 L121 -59 Z" fill="#7D6C60" data-paint="shade" data-role="marking"/>
+      <g id="ears" data-part="ears" data-kind="ears" data-pivot-x="45" data-pivot-y="-133">
+        <path id="ears-p1" d="M38 -129 C23 -146 27 -167 37 -181 Q41 -188 47 -181 C59 -164 60 -148 51 -134 Z" fill="#A78E77" data-paint="coat" data-role="base"/>
+        <path id="ears-p2" d="M59 -131 C51 -148 61 -166 76 -175 Q82 -179 83 -171 C86 -150 76 -136 69 -129 Z" fill="#A78E77" data-paint="coat" data-role="marking"/>
+        <path id="ears-p3" d="M39 -143 Q31 -156 39 -173 Q49 -160 48 -142 Z" fill="#D5A7A0" data-paint="inner" data-role="marking"/>
+        <path id="ears-p4" d="M65 -143 Q65 -154 76 -165 Q79 -156 72 -144 Z" fill="#D5A7A0" data-paint="inner" data-role="marking"/>
+      </g>
+      <g id="eye" data-part="eye" data-kind="eye" data-pivot-x="76" data-pivot-y="-107">
+        <path id="eye-p1" d="M69 -107 a7 10 0 1 0 14 0 a7 10 0 1 0 -14 0 Z" fill="#1C1B1A" data-paint="eye" data-role="base"/>
+      </g>
+      <g id="nose" data-part="nose" data-kind="nose" data-pivot-x="131" data-pivot-y="-68">
+        <path id="nose-p1" d="M125 -68 a5 6 0 1 0 10 0 a5 6 0 1 0 -10 0 Z" fill="#3D332E" data-paint="nose" data-role="base"/>
+      </g>
+    </g>
+  </g>
+</svg>

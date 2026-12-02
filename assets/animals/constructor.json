@@ -1,0 +1,6398 @@
+{
+  "version": "1.0",
+  "baseCount": 72,
+  "bodyTypeCount": 43,
+  "alternativeParts": {
+    "rodent-pointed-head": {
+      "id": "rodent-pointed-head",
+      "file": "alternatives/rodent-pointed-head.svg",
+      "kind": "head",
+      "description": "Elongated muzzle and small rounded ears",
+      "bounds": [
+        -66,
+        -109,
+        219,
+        152
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "eye",
+        "inner",
+        "nose",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "ears",
+          "kind": "ears",
+          "pivot": [
+            -10.0,
+            -60.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            60.0,
+            -43.0
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "nose",
+          "pivot": [
+            136.0,
+            -15.0
+          ]
+        }
+      ]
+    },
+    "rodent-compact-head": {
+      "id": "rodent-compact-head",
+      "file": "alternatives/rodent-compact-head.svg",
+      "kind": "head",
+      "description": "Rounded cheek and short muzzle for squirrel-like rodents",
+      "bounds": [
+        -68,
+        -115,
+        209,
+        164
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "eye",
+        "inner",
+        "nose",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "ears",
+          "kind": "ears",
+          "pivot": [
+            -7.0,
+            -75.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            59.0,
+            -39.0
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "nose",
+          "pivot": [
+            128.0,
+            -19.0
+          ]
+        }
+      ]
+    },
+    "rodent-long-tail": {
+      "id": "rodent-long-tail",
+      "file": "alternatives/rodent-long-tail.svg",
+      "kind": "tail",
+      "description": "Long tapered tail with full attachment root",
+      "bounds": [
+        -246,
+        -33,
+        261,
+        68
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "inner"
+      ],
+      "subparts": [
+        {
+          "id": "tail",
+          "kind": "tail",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "rodent-bushy-tail": {
+      "id": "rodent-bushy-tail",
+      "file": "alternatives/rodent-bushy-tail.svg",
+      "kind": "tail",
+      "description": "Full curling bushy tail",
+      "bounds": [
+        -207,
+        -232,
+        223,
+        255
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "coat",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "tail",
+          "kind": "tail",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "canid-fox-head": {
+      "id": "canid-fox-head",
+      "file": "alternatives/canid-fox-head.svg",
+      "kind": "head",
+      "description": "Complete pointed canid head with independent ears, eye and nose",
+      "bounds": [
+        -82,
+        -154,
+        246,
+        225
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "eye",
+        "inner",
+        "nose",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "ears",
+          "kind": "ears",
+          "pivot": [
+            -5.0,
+            -62.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            64.0,
+            -26.0
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "nose",
+          "pivot": [
+            150.0,
+            -9.0
+          ]
+        }
+      ]
+    },
+    "canid-wolf-head": {
+      "id": "canid-wolf-head",
+      "file": "alternatives/canid-wolf-head.svg",
+      "kind": "head",
+      "description": "Complete pointed canid head with independent ears, eye and nose",
+      "bounds": [
+        -82,
+        -154,
+        246,
+        225
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "eye",
+        "inner",
+        "nose",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "ears",
+          "kind": "ears",
+          "pivot": [
+            -8.0,
+            -65.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            64.0,
+            -26.0
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "nose",
+          "pivot": [
+            150.0,
+            -9.0
+          ]
+        }
+      ]
+    },
+    "canid-bushy-tail": {
+      "id": "canid-bushy-tail",
+      "file": "alternatives/canid-bushy-tail.svg",
+      "kind": "tail",
+      "description": "Large brush tail, separate tip and underside",
+      "bounds": [
+        -239,
+        -42,
+        255,
+        109
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "coat",
+        "shade",
+        "tip"
+      ],
+      "subparts": [
+        {
+          "id": "tail",
+          "kind": "tail",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "canid-low-tail": {
+      "id": "canid-low-tail",
+      "file": "alternatives/canid-low-tail.svg",
+      "kind": "tail",
+      "description": "Long low-slung tapered tail",
+      "bounds": [
+        -213,
+        -25,
+        228,
+        126
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "coat",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "tail",
+          "kind": "tail",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "ungulate-goat-front": {
+      "id": "ungulate-goat-front",
+      "file": "alternatives/ungulate-goat-front.svg",
+      "kind": "front",
+      "description": "Short neck and goat head with separate horn, ear and beard details",
+      "bounds": [
+        -56,
+        -235,
+        217,
+        279
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "eye",
+        "horn",
+        "inner",
+        "nose",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "neck",
+          "kind": "neck",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            22.0,
+            -102.0
+          ]
+        },
+        {
+          "id": "horns",
+          "kind": "horns",
+          "pivot": [
+            41.0,
+            -145.0
+          ]
+        },
+        {
+          "id": "ears",
+          "kind": "ears",
+          "pivot": [
+            19.0,
+            -122.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            73.0,
+            -123.0
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "nose",
+          "pivot": [
+            151.0,
+            -99.0
+          ]
+        },
+        {
+          "id": "beard",
+          "kind": "beard",
+          "pivot": [
+            111.0,
+            -76.0
+          ]
+        }
+      ]
+    },
+    "songbird-robin-head": {
+      "id": "songbird-robin-head",
+      "file": "alternatives/songbird-robin-head.svg",
+      "kind": "head",
+      "description": "Rounded songbird head and colored breast patch",
+      "bounds": [
+        -100,
+        -135,
+        194,
+        235
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "accent",
+        "beak",
+        "coat",
+        "eye"
+      ],
+      "subparts": [
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            25.0,
+            -70.0
+          ]
+        },
+        {
+          "id": "beak",
+          "kind": "beak",
+          "pivot": [
+            61.0,
+            -58.0
+          ]
+        }
+      ]
+    },
+    "fish-forked-tail": {
+      "id": "fish-forked-tail",
+      "file": "alternatives/fish-forked-tail.svg",
+      "kind": "tail",
+      "description": "Tapered forked caudal fin",
+      "bounds": [
+        -136,
+        -86,
+        151,
+        173
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "fin",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "tail",
+          "kind": "tail",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "fish-soft-dorsal": {
+      "id": "fish-soft-dorsal",
+      "file": "alternatives/fish-soft-dorsal.svg",
+      "kind": "fins",
+      "description": "Small soft-rayed dorsal fin",
+      "bounds": [
+        -58,
+        -69,
+        138,
+        86
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "fin",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "fins-dorsal",
+          "kind": "fins",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "fish-adipose-fin": {
+      "id": "fish-adipose-fin",
+      "file": "alternatives/fish-adipose-fin.svg",
+      "kind": "fins",
+      "description": "Small adipose fin for salmon-type fish",
+      "bounds": [
+        -52,
+        -34,
+        89,
+        51
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "fin"
+      ],
+      "subparts": [
+        {
+          "id": "fins-dorsal-rear",
+          "kind": "fins",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "fish-long-head": {
+      "id": "fish-long-head",
+      "file": "alternatives/fish-long-head.svg",
+      "kind": "head",
+      "description": "Elongated fish muzzle with gill line and independent eye",
+      "bounds": [
+        -57,
+        -62,
+        167,
+        127
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "eye",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            53.0,
+            -7.0
+          ]
+        }
+      ]
+    },
+    "rodent-rounded-body": {
+      "id": "rodent-rounded-body",
+      "file": "alternatives/rodent-rounded-body.svg",
+      "kind": "body",
+      "description": "Rounded rodent torso with four individually editable paws and full attachment roots",
+      "bounds": [
+        -105,
+        -83,
+        220,
+        214
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "far",
+        "paw"
+      ],
+      "subparts": [
+        {
+          "id": "legs-hind-far",
+          "kind": "legs",
+          "pivot": [
+            -52.0,
+            63.0
+          ]
+        },
+        {
+          "id": "legs-front-far",
+          "kind": "legs",
+          "pivot": [
+            80.0,
+            62.0
+          ]
+        },
+        {
+          "id": "body",
+          "kind": "body",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "legs-hind-near",
+          "kind": "legs",
+          "pivot": [
+            -66.0,
+            60.0
+          ]
+        },
+        {
+          "id": "legs-front-near",
+          "kind": "legs",
+          "pivot": [
+            54.0,
+            68.0
+          ]
+        }
+      ]
+    },
+    "canid-slender-body": {
+      "id": "canid-slender-body",
+      "file": "alternatives/canid-slender-body.svg",
+      "kind": "body",
+      "description": "Complete slimmer canine torso with four articulated leg groups and separate sock colors",
+      "bounds": [
+        -160,
+        -96,
+        309,
+        296
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "far",
+        "sock"
+      ],
+      "subparts": [
+        {
+          "id": "legs-hind-far",
+          "kind": "legs",
+          "pivot": [
+            -88.0,
+            50.0
+          ]
+        },
+        {
+          "id": "legs-front-far",
+          "kind": "legs",
+          "pivot": [
+            95.0,
+            47.0
+          ]
+        },
+        {
+          "id": "body",
+          "kind": "body",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "legs-hind-near",
+          "kind": "legs",
+          "pivot": [
+            -119.0,
+            34.0
+          ]
+        },
+        {
+          "id": "legs-front-near",
+          "kind": "legs",
+          "pivot": [
+            50.0,
+            48.0
+          ]
+        }
+      ]
+    },
+    "ungulate-compact-body": {
+      "id": "ungulate-compact-body",
+      "file": "alternatives/ungulate-compact-body.svg",
+      "kind": "body",
+      "description": "Compact hoofed torso and four individually grouped hooved legs",
+      "bounds": [
+        -124,
+        -70,
+        224,
+        268
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "far",
+        "sock"
+      ],
+      "subparts": [
+        {
+          "id": "legs-hind-far",
+          "kind": "legs",
+          "pivot": [
+            -49.0,
+            39.0
+          ]
+        },
+        {
+          "id": "legs-front-far",
+          "kind": "legs",
+          "pivot": [
+            77.0,
+            40.0
+          ]
+        },
+        {
+          "id": "body",
+          "kind": "body",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "legs-hind-near",
+          "kind": "legs",
+          "pivot": [
+            -86.0,
+            35.0
+          ]
+        },
+        {
+          "id": "legs-front-near",
+          "kind": "legs",
+          "pivot": [
+            44.0,
+            37.0
+          ]
+        }
+      ]
+    },
+    "fish-spindle-body": {
+      "id": "fish-spindle-body",
+      "file": "alternatives/fish-spindle-body.svg",
+      "kind": "body",
+      "description": "Smooth streamlined body with separate underside and dorsal color",
+      "bounds": [
+        -137,
+        -69,
+        294,
+        135
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "belly",
+        "coat",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "body",
+          "kind": "body",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "equid-tuft-tail": {
+      "id": "equid-tuft-tail",
+      "file": "alternatives/equid-tuft-tail.svg",
+      "kind": "tail",
+      "description": "Thin equid tail with dark terminal tuft",
+      "bounds": [
+        -100,
+        -22,
+        113,
+        252
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "coat",
+        "marking"
+      ],
+      "subparts": [
+        {
+          "id": "tail",
+          "kind": "tail",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "equid-zebra-front": {
+      "id": "equid-zebra-front",
+      "file": "alternatives/equid-zebra-front.svg",
+      "kind": "front",
+      "description": "Complete equid neck, short mane and striped head with separate anatomy",
+      "bounds": [
+        -85,
+        -188,
+        229,
+        280
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "coat",
+        "eye",
+        "inner",
+        "marking",
+        "nose",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "neck",
+          "kind": "neck",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "mane",
+          "kind": "mane",
+          "pivot": [
+            -18.0,
+            -55.0
+          ]
+        },
+        {
+          "id": "head",
+          "kind": "head",
+          "pivot": [
+            39.0,
+            -110.0
+          ]
+        },
+        {
+          "id": "ears",
+          "kind": "ears",
+          "pivot": [
+            45.0,
+            -133.0
+          ]
+        },
+        {
+          "id": "eye",
+          "kind": "eye",
+          "pivot": [
+            76.0,
+            -107.0
+          ]
+        },
+        {
+          "id": "nose",
+          "kind": "nose",
+          "pivot": [
+            131.0,
+            -68.0
+          ]
+        }
+      ]
+    },
+    "fish-pectoral-fin": {
+      "id": "fish-pectoral-fin",
+      "file": "alternatives/fish-pectoral-fin.svg",
+      "kind": "fins",
+      "description": "Smooth tapered pectoral fin",
+      "bounds": [
+        -55,
+        -17,
+        90,
+        77
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "fin",
+        "shade"
+      ],
+      "subparts": [
+        {
+          "id": "fins-pectoral",
+          "kind": "fins",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "fish-ventral-fin": {
+      "id": "fish-ventral-fin",
+      "file": "alternatives/fish-ventral-fin.svg",
+      "kind": "fins",
+      "description": "Rounded ventral fin with an overlapping base",
+      "bounds": [
+        -42,
+        -17,
+        70,
+        74
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "fin"
+      ],
+      "subparts": [
+        {
+          "id": "fins-lower-near",
+          "kind": "fins",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "fish-anal-fin": {
+      "id": "fish-anal-fin",
+      "file": "alternatives/fish-anal-fin.svg",
+      "kind": "fins",
+      "description": "Soft anal fin with a complete root",
+      "bounds": [
+        -46,
+        -18,
+        86,
+        76
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "paint_roles": [
+        "fin"
+      ],
+      "subparts": [
+        {
+          "id": "fins-lower-far",
+          "kind": "fins",
+          "pivot": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "patterns": {
+    "equid-stripes": {
+      "id": "equid-stripes",
+      "file": "alternatives/equid-stripes.svg",
+      "baseId": "07-horse-standing",
+      "targets": [
+        "body",
+        "legs-hind-near",
+        "legs-hind-far",
+        "legs-front-near",
+        "legs-front-far"
+      ],
+      "description": "Dark equid stripes tied to body and leg surfaces",
+      "paint_roles": [
+        "marking"
+      ]
+    },
+    "felid-spots": {
+      "id": "felid-spots",
+      "file": "alternatives/felid-spots.svg",
+      "baseId": "04-cat-standing",
+      "targets": [
+        "body",
+        "head",
+        "legs-hind-near",
+        "legs-front-near"
+      ],
+      "description": "Small oval spots tied to standing cat-type coat",
+      "paint_roles": [
+        "marking"
+      ]
+    }
+  },
+  "baseProfiles": {
+    "01-mouse-standing": {
+      "baseId": "01-mouse-standing",
+      "file": "assets/mammals/01-mouse-standing.svg",
+      "family": "small rodent",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {
+        "head": {
+          "remove": [
+            "head"
+          ],
+          "anchor": [
+            337,
+            169
+          ],
+          "choices": [
+            "rodent-pointed-head",
+            "rodent-compact-head"
+          ],
+          "scaleRange": [
+            0.9,
+            1.08
+          ]
+        },
+        "tail": {
+          "remove": [
+            "tail"
+          ],
+          "anchor": [
+            157,
+            224
+          ],
+          "choices": [
+            "rodent-long-tail",
+            "rodent-bushy-tail"
+          ],
+          "scaleRange": [
+            0.82,
+            1.15
+          ]
+        },
+        "body": {
+          "remove": [
+            "legs-front-far",
+            "legs-hind-far",
+            "body",
+            "legs-front-near",
+            "legs-hind-near"
+          ],
+          "anchor": [
+            246,
+            162
+          ],
+          "choices": [
+            "rodent-rounded-body"
+          ],
+          "scaleRange": [
+            0.97,
+            1.03
+          ]
+        }
+      },
+      "patterns": [],
+      "moduleDefaults": {
+        "body": "rodent-rounded-body",
+        "head": "rodent-pointed-head",
+        "tail": "rodent-long-tail"
+      }
+    },
+    "01-mouse-sitting": {
+      "baseId": "01-mouse-sitting",
+      "file": "assets/mammals/01-mouse-sitting.svg",
+      "family": "small rodent",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "02-rabbit-resting": {
+      "baseId": "02-rabbit-resting",
+      "file": "assets/mammals/02-rabbit-resting.svg",
+      "family": "rabbit",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "02-rabbit-sitting": {
+      "baseId": "02-rabbit-sitting",
+      "file": "assets/mammals/02-rabbit-sitting.svg",
+      "family": "rabbit",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "03-dog-standing": {
+      "baseId": "03-dog-standing",
+      "file": "assets/mammals/03-dog-standing.svg",
+      "family": "dog type",
+      "partKinds": {
+        "eye": [
+          "eye-2",
+          "eye-1"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {
+        "head": {
+          "remove": [
+            "head"
+          ],
+          "anchor": [
+            315,
+            163
+          ],
+          "choices": [
+            "canid-fox-head",
+            "canid-wolf-head"
+          ],
+          "scaleRange": [
+            0.92,
+            1.08
+          ]
+        },
+        "tail": {
+          "remove": [
+            "tail"
+          ],
+          "anchor": [
+            93,
+            185
+          ],
+          "choices": [
+            "canid-bushy-tail",
+            "canid-low-tail"
+          ],
+          "scaleRange": [
+            0.85,
+            1.08
+          ]
+        },
+        "body": {
+          "remove": [
+            "legs-front-far",
+            "legs-hind-far",
+            "body",
+            "legs-front-near",
+            "legs-hind-near"
+          ],
+          "anchor": [
+            230,
+            220
+          ],
+          "choices": [
+            "canid-slender-body"
+          ],
+          "scaleRange": [
+            0.97,
+            1.03
+          ]
+        }
+      },
+      "patterns": [],
+      "moduleDefaults": {
+        "body": "canid-slender-body",
+        "head": "canid-fox-head",
+        "tail": "canid-bushy-tail"
+      }
+    },
+    "03-dog-sitting": {
+      "baseId": "03-dog-sitting",
+      "file": "assets/mammals/03-dog-sitting.svg",
+      "family": "dog type",
+      "partKinds": {
+        "eye": [
+          "eye-2",
+          "eye-1"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "04-cat-standing": {
+      "baseId": "04-cat-standing",
+      "file": "assets/mammals/04-cat-standing.svg",
+      "family": "cat type",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": [
+        "felid-spots"
+      ]
+    },
+    "04-cat-lying": {
+      "baseId": "04-cat-lying",
+      "file": "assets/mammals/04-cat-lying.svg",
+      "family": "cat type",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "05-deer-standing": {
+      "baseId": "05-deer-standing",
+      "file": "assets/mammals/05-deer-standing.svg",
+      "family": "slender hoofed animal",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "antlers": [
+          "antlers"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {
+        "front": {
+          "remove": [
+            "neck",
+            "head"
+          ],
+          "anchor": [
+            248,
+            268
+          ],
+          "choices": [
+            "ungulate-goat-front"
+          ],
+          "scaleRange": [
+            0.93,
+            1.07
+          ]
+        },
+        "body": {
+          "remove": [
+            "legs-front-far",
+            "legs-hind-far",
+            "body",
+            "legs-front-near",
+            "legs-hind-near"
+          ],
+          "anchor": [
+            175,
+            251
+          ],
+          "choices": [
+            "ungulate-compact-body"
+          ],
+          "scaleRange": [
+            0.97,
+            1.03
+          ]
+        }
+      },
+      "patterns": [],
+      "moduleDefaults": {
+        "body": "ungulate-compact-body",
+        "front": "ungulate-goat-front"
+      }
+    },
+    "05-deer-lying": {
+      "baseId": "05-deer-lying",
+      "file": "assets/mammals/05-deer-lying.svg",
+      "family": "slender hoofed animal",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "antlers": [
+          "antlers"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "06-cow-standing": {
+      "baseId": "06-cow-standing",
+      "file": "assets/mammals/06-cow-standing.svg",
+      "family": "heavy hoofed animal",
+      "partKinds": {
+        "eye": [
+          "eye-2",
+          "eye-1"
+        ],
+        "horns": [
+          "horns"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "udder": [
+          "udder"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "06-cow-lying": {
+      "baseId": "06-cow-lying",
+      "file": "assets/mammals/06-cow-lying.svg",
+      "family": "heavy hoofed animal",
+      "partKinds": {
+        "eye": [
+          "eye-2",
+          "eye-1"
+        ],
+        "horns": [
+          "horns"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "07-horse-standing": {
+      "baseId": "07-horse-standing",
+      "file": "assets/mammals/07-horse-standing.svg",
+      "family": "horse",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "mane": [
+          "mane"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {
+        "front": {
+          "remove": [
+            "neck",
+            "head"
+          ],
+          "anchor": [
+            320,
+            220
+          ],
+          "choices": [
+            "equid-zebra-front"
+          ],
+          "scaleRange": [
+            0.97,
+            1.03
+          ]
+        },
+        "tail": {
+          "remove": [
+            "tail"
+          ],
+          "anchor": [
+            135,
+            212
+          ],
+          "choices": [
+            "equid-tuft-tail"
+          ],
+          "scaleRange": [
+            0.95,
+            1.05
+          ]
+        }
+      },
+      "patterns": [
+        "equid-stripes"
+      ]
+    },
+    "07-horse-lying": {
+      "baseId": "07-horse-lying",
+      "file": "assets/mammals/07-horse-lying.svg",
+      "family": "horse",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "mane": [
+          "mane"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "08-pig-standing": {
+      "baseId": "08-pig-standing",
+      "file": "assets/mammals/08-pig-standing.svg",
+      "family": "pig",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "08-pig-lying": {
+      "baseId": "08-pig-lying",
+      "file": "assets/mammals/08-pig-lying.svg",
+      "family": "pig",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "09-bear-standing": {
+      "baseId": "09-bear-standing",
+      "file": "assets/mammals/09-bear-standing.svg",
+      "family": "bear",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-hind-far",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-hind-far",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "09-bear-sitting": {
+      "baseId": "09-bear-sitting",
+      "file": "assets/mammals/09-bear-sitting.svg",
+      "family": "bear",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-front-near",
+          "legs-front-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-front-near",
+            "legs-front-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "10-monkey-standing": {
+      "baseId": "10-monkey-standing",
+      "file": "assets/mammals/10-monkey-standing.svg",
+      "family": "monkey",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "10-monkey-sitting": {
+      "baseId": "10-monkey-sitting",
+      "file": "assets/mammals/10-monkey-sitting.svg",
+      "family": "monkey",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "11-elephant-standing": {
+      "baseId": "11-elephant-standing",
+      "file": "assets/mammals/11-elephant-standing.svg",
+      "family": "elephant",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "tusks": [
+          "tusks"
+        ],
+        "trunk": [
+          "trunk"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            1.0,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": [],
+      "rangeNote": "Scale-down excluded because a joint disconnected at the previous lower range; baseline and growth remain supported."
+    },
+    "12-giraffe-standing": {
+      "baseId": "12-giraffe-standing",
+      "file": "assets/mammals/12-giraffe-standing.svg",
+      "family": "giraffe",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "horns": [
+          "horns"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far",
+          "legs-fore-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "12-giraffe-lying": {
+      "baseId": "12-giraffe-lying",
+      "file": "assets/mammals/12-giraffe-lying.svg",
+      "family": "giraffe",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "horns": [
+          "horns"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-fore-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "13-bat-flying": {
+      "baseId": "13-bat-flying",
+      "file": "assets/mammals/13-bat-flying.svg",
+      "family": "bat",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "13-bat-resting": {
+      "baseId": "13-bat-resting",
+      "file": "assets/mammals/13-bat-resting.svg",
+      "family": "bat",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "ears": [
+          "ears"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            1.0,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": [],
+      "rangeNote": "Scale-down excluded because a joint disconnected at the previous lower range; baseline and growth remain supported."
+    },
+    "14-seal-resting": {
+      "baseId": "14-seal-resting",
+      "file": "assets/mammals/14-seal-resting.svg",
+      "family": "seal",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-near",
+          "fins-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-near",
+            "fins-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "14-seal-swimming": {
+      "baseId": "14-seal-swimming",
+      "file": "assets/mammals/14-seal-swimming.svg",
+      "family": "seal",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-near",
+          "fins-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-near",
+            "fins-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "15-dolphin-swimming": {
+      "baseId": "15-dolphin-swimming",
+      "file": "assets/mammals/15-dolphin-swimming.svg",
+      "family": "dolphin",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-near",
+          "fins-dorsal",
+          "fins-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-near",
+            "fins-dorsal",
+            "fins-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "16-sparrow-flying": {
+      "baseId": "16-sparrow-flying",
+      "file": "assets/birds/16-sparrow-flying.svg",
+      "family": "perched songbird",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "16-sparrow-perched": {
+      "baseId": "16-sparrow-perched",
+      "file": "assets/birds/16-sparrow-perched.svg",
+      "family": "perched songbird",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {
+        "head": {
+          "remove": [
+            "head"
+          ],
+          "anchor": [
+            330,
+            157
+          ],
+          "choices": [
+            "songbird-robin-head"
+          ],
+          "scaleRange": [
+            0.95,
+            1.05
+          ]
+        }
+      },
+      "patterns": []
+    },
+    "17-gull-flying": {
+      "baseId": "17-gull-flying",
+      "file": "assets/birds/17-gull-flying.svg",
+      "family": "bird in flight",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "17-gull-standing": {
+      "baseId": "17-gull-standing",
+      "file": "assets/birds/17-gull-standing.svg",
+      "family": "bird in flight",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "18-duck-flying": {
+      "baseId": "18-duck-flying",
+      "file": "assets/birds/18-duck-flying.svg",
+      "family": "waterfowl",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "18-duck-standing": {
+      "baseId": "18-duck-standing",
+      "file": "assets/birds/18-duck-standing.svg",
+      "family": "waterfowl",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "19-heron-flying": {
+      "baseId": "19-heron-flying",
+      "file": "assets/birds/19-heron-flying.svg",
+      "family": "long-legged wading bird",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "19-heron-standing": {
+      "baseId": "19-heron-standing",
+      "file": "assets/birds/19-heron-standing.svg",
+      "family": "long-legged wading bird",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "neck": [
+          "neck"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            1.0,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": [],
+      "rangeNote": "Scale-down excluded because a joint disconnected at the previous lower range; baseline and growth remain supported."
+    },
+    "20-eagle-flying": {
+      "baseId": "20-eagle-flying",
+      "file": "assets/birds/20-eagle-flying.svg",
+      "family": "bird of prey",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "20-eagle-perched": {
+      "baseId": "20-eagle-perched",
+      "file": "assets/birds/20-eagle-perched.svg",
+      "family": "bird of prey",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "21-owl-flying": {
+      "baseId": "21-owl-flying",
+      "file": "assets/birds/21-owl-flying.svg",
+      "family": "owl",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "21-owl-perched": {
+      "baseId": "21-owl-perched",
+      "file": "assets/birds/21-owl-perched.svg",
+      "family": "owl",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "22-chicken-standing": {
+      "baseId": "22-chicken-standing",
+      "file": "assets/birds/22-chicken-standing.svg",
+      "family": "ground bird",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "wattle": [
+          "wattle"
+        ],
+        "comb": [
+          "comb"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "23-parrot-flying": {
+      "baseId": "23-parrot-flying",
+      "file": "assets/birds/23-parrot-flying.svg",
+      "family": "parrot",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "23-parrot-perched": {
+      "baseId": "23-parrot-perched",
+      "file": "assets/birds/23-parrot-perched.svg",
+      "family": "parrot",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "24-penguin-standing": {
+      "baseId": "24-penguin-standing",
+      "file": "assets/birds/24-penguin-standing.svg",
+      "family": "penguin",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "24-penguin-swimming": {
+      "baseId": "24-penguin-swimming",
+      "file": "assets/birds/24-penguin-swimming.svg",
+      "family": "penguin",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "beak": [
+          "beak"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "25-fish-swimming": {
+      "baseId": "25-fish-swimming",
+      "file": "assets/fish-and-sea-life/25-fish-swimming.svg",
+      "family": "standard fish",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-pectoral",
+          "fins-lower-near",
+          "fins-dorsal-rear",
+          "fins-dorsal",
+          "fins-lower-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-pectoral",
+            "fins-lower-near",
+            "fins-dorsal-rear",
+            "fins-dorsal",
+            "fins-lower-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {
+        "head": {
+          "remove": [
+            "head"
+          ],
+          "anchor": [
+            381,
+            156
+          ],
+          "choices": [
+            "fish-long-head"
+          ],
+          "scaleRange": [
+            0.9,
+            1.08
+          ]
+        },
+        "tail": {
+          "remove": [
+            "tail"
+          ],
+          "anchor": [
+            132,
+            165
+          ],
+          "choices": [
+            "fish-forked-tail"
+          ],
+          "scaleRange": [
+            0.9,
+            1.08
+          ]
+        },
+        "dorsal": {
+          "remove": [
+            "fins-dorsal",
+            "fins-dorsal-rear"
+          ],
+          "anchor": [
+            285,
+            110
+          ],
+          "before": "body",
+          "choices": [
+            "fish-soft-dorsal"
+          ],
+          "scaleRange": [
+            0.9,
+            1.08
+          ]
+        },
+        "adipose": {
+          "remove": [],
+          "anchor": [
+            180,
+            120
+          ],
+          "before": "body",
+          "choices": [
+            "fish-adipose-fin"
+          ],
+          "scaleRange": [
+            0.9,
+            1.08
+          ]
+        },
+        "body": {
+          "remove": [
+            "body"
+          ],
+          "anchor": [
+            262,
+            160
+          ],
+          "choices": [
+            "fish-spindle-body"
+          ],
+          "scaleRange": [
+            0.97,
+            1.03
+          ]
+        },
+        "pectoral": {
+          "remove": [
+            "fins-pectoral"
+          ],
+          "anchor": [
+            345,
+            177
+          ],
+          "choices": [
+            "fish-pectoral-fin"
+          ],
+          "scaleRange": [
+            0.95,
+            1.05
+          ]
+        },
+        "ventral": {
+          "remove": [
+            "fins-lower-near"
+          ],
+          "anchor": [
+            298,
+            216
+          ],
+          "before": "body",
+          "choices": [
+            "fish-ventral-fin"
+          ],
+          "scaleRange": [
+            0.95,
+            1.05
+          ]
+        },
+        "anal": {
+          "remove": [
+            "fins-lower-far"
+          ],
+          "anchor": [
+            182,
+            194
+          ],
+          "before": "body",
+          "choices": [
+            "fish-anal-fin"
+          ],
+          "scaleRange": [
+            0.95,
+            1.05
+          ]
+        }
+      },
+      "patterns": [],
+      "moduleDefaults": {
+        "body": "fish-spindle-body",
+        "head": "fish-long-head",
+        "tail": "fish-forked-tail",
+        "dorsal": "fish-soft-dorsal",
+        "adipose": "fish-adipose-fin",
+        "pectoral": "fish-pectoral-fin",
+        "ventral": "fish-ventral-fin",
+        "anal": "fish-anal-fin"
+      }
+    },
+    "26-ray-swimming": {
+      "baseId": "26-ray-swimming",
+      "file": "assets/fish-and-sea-life/26-ray-swimming.svg",
+      "family": "flat fish",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-near",
+          "fins-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-near",
+            "fins-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "27-shark-swimming": {
+      "baseId": "27-shark-swimming",
+      "file": "assets/fish-and-sea-life/27-shark-swimming.svg",
+      "family": "shark",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "gills": [
+          "gills"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-pectoral",
+          "fins-lower-rear",
+          "fins-dorsal-rear",
+          "fins-dorsal",
+          "fins-lower-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-pectoral",
+            "fins-lower-rear",
+            "fins-dorsal-rear",
+            "fins-dorsal",
+            "fins-lower-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "28-eel-swimming": {
+      "baseId": "28-eel-swimming",
+      "file": "assets/fish-and-sea-life/28-eel-swimming.svg",
+      "family": "eel",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "fins": [
+          "fins-pectoral",
+          "fins-dorsal"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-pectoral",
+            "fins-dorsal"
+          ],
+          "scaleRange": [
+            0.94,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "29-crab-resting": {
+      "baseId": "29-crab-resting",
+      "file": "assets/fish-and-sea-life/29-crab-resting.svg",
+      "family": "crustacean",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "claws": [
+          "claws-near",
+          "claws-far"
+        ],
+        "legs": [
+          "legs-near-3",
+          "legs-near-2",
+          "legs-near-1",
+          "legs-far-2",
+          "legs-far-1"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near-3",
+            "legs-near-2",
+            "legs-near-1",
+            "legs-far-2",
+            "legs-far-1"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "29-shrimp-swimming": {
+      "baseId": "29-shrimp-swimming",
+      "file": "assets/fish-and-sea-life/29-shrimp-swimming.svg",
+      "family": "crustacean",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-near",
+          "legs-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near",
+            "legs-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "30-octopus-swimming": {
+      "baseId": "30-octopus-swimming",
+      "file": "assets/fish-and-sea-life/30-octopus-swimming.svg",
+      "family": "octopus",
+      "partKinds": {
+        "eye": [
+          "eye-2",
+          "eye-1"
+        ],
+        "head": [
+          "head"
+        ],
+        "arms": [
+          "arms-8",
+          "arms-7",
+          "arms-6",
+          "arms-5",
+          "arms-4",
+          "arms-3",
+          "arms-2",
+          "arms-1"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "arms": {
+          "instances": [
+            "arms-8",
+            "arms-7",
+            "arms-6",
+            "arms-5",
+            "arms-4",
+            "arms-3",
+            "arms-2",
+            "arms-1"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "31-jellyfish-swimming": {
+      "baseId": "31-jellyfish-swimming",
+      "file": "assets/fish-and-sea-life/31-jellyfish-swimming.svg",
+      "family": "jellyfish",
+      "partKinds": {
+        "body": [
+          "body"
+        ],
+        "tentacles": [
+          "tentacles-6",
+          "tentacles-5",
+          "tentacles-4",
+          "tentacles-3",
+          "tentacles-2",
+          "tentacles-1"
+        ]
+      },
+      "shapeControls": {
+        "tentacles": {
+          "instances": [
+            "tentacles-6",
+            "tentacles-5",
+            "tentacles-4",
+            "tentacles-3",
+            "tentacles-2",
+            "tentacles-1"
+          ],
+          "scaleRange": [
+            1.0,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": [],
+      "rangeNote": "Scale-down excluded because a joint disconnected at the previous lower range; baseline and growth remain supported."
+    },
+    "32-clam-resting": {
+      "baseId": "32-clam-resting",
+      "file": "assets/fish-and-sea-life/32-clam-resting.svg",
+      "family": "shellfish",
+      "partKinds": {
+        "shell": [
+          "shell-upper",
+          "shell-lower"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "shell": {
+          "instances": [
+            "shell-upper",
+            "shell-lower"
+          ],
+          "scaleRange": [
+            0.95,
+            1.08
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "33-sea-urchin-resting": {
+      "baseId": "33-sea-urchin-resting",
+      "file": "assets/fish-and-sea-life/33-sea-urchin-resting.svg",
+      "family": "echinoderm",
+      "partKinds": {
+        "body": [
+          "body"
+        ],
+        "spines": [
+          "spines"
+        ]
+      },
+      "shapeControls": {},
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "33-starfish-resting": {
+      "baseId": "33-starfish-resting",
+      "file": "assets/fish-and-sea-life/33-starfish-resting.svg",
+      "family": "echinoderm",
+      "partKinds": {
+        "body": [
+          "body"
+        ],
+        "arms": [
+          "arms-5",
+          "arms-4",
+          "arms-3",
+          "arms-2",
+          "arms-1"
+        ]
+      },
+      "shapeControls": {
+        "arms": {
+          "instances": [
+            "arms-5",
+            "arms-4",
+            "arms-3",
+            "arms-2",
+            "arms-1"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "34-lizard-resting": {
+      "baseId": "34-lizard-resting",
+      "file": "assets/reptiles-and-amphibians/34-lizard-resting.svg",
+      "family": "lizard",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "35-snake-resting": {
+      "baseId": "35-snake-resting",
+      "file": "assets/reptiles-and-amphibians/35-snake-resting.svg",
+      "family": "snake",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "36-turtle-resting": {
+      "baseId": "36-turtle-resting",
+      "file": "assets/reptiles-and-amphibians/36-turtle-resting.svg",
+      "family": "turtle",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "shell": [
+          "shell"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "shell": {
+          "instances": [
+            "shell"
+          ],
+          "scaleRange": [
+            0.95,
+            1.08
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "36-turtle-swimming": {
+      "baseId": "36-turtle-swimming",
+      "file": "assets/reptiles-and-amphibians/36-turtle-swimming.svg",
+      "family": "turtle",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "shell": [
+          "shell"
+        ],
+        "fins": [
+          "fins-fore-near",
+          "fins-hind-far",
+          "fins-fore-far"
+        ],
+        "body": [
+          "body"
+        ],
+        "tail": [
+          "tail"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        },
+        "fins": {
+          "instances": [
+            "fins-fore-near",
+            "fins-hind-far",
+            "fins-fore-far"
+          ],
+          "scaleRange": [
+            1.0,
+            1.1
+          ]
+        },
+        "tail": {
+          "instances": [
+            "tail"
+          ],
+          "scaleRange": [
+            1.0,
+            1.13
+          ]
+        },
+        "shell": {
+          "instances": [
+            "shell"
+          ],
+          "scaleRange": [
+            1.0,
+            1.08
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": [],
+      "rangeNote": "Scale-down excluded because a joint disconnected at the previous lower range; baseline and growth remain supported."
+    },
+    "37-frog-resting": {
+      "baseId": "37-frog-resting",
+      "file": "assets/reptiles-and-amphibians/37-frog-resting.svg",
+      "family": "frog",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "37-frog-swimming": {
+      "baseId": "37-frog-swimming",
+      "file": "assets/reptiles-and-amphibians/37-frog-swimming.svg",
+      "family": "frog",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-hind-near",
+          "legs-fore-near",
+          "legs-hind-far",
+          "legs-fore-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-hind-near",
+            "legs-fore-near",
+            "legs-hind-far",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "38-beetle-flying": {
+      "baseId": "38-beetle-flying",
+      "file": "assets/insects-and-small-creatures/38-beetle-flying.svg",
+      "family": "beetle",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-membranous-upper",
+          "wings-membranous-lower",
+          "wings-elytra-near",
+          "wings-elytra-far"
+        ],
+        "legs": [
+          "legs-mid",
+          "legs-hind",
+          "legs-fore"
+        ],
+        "thorax": [
+          "thorax"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-mid",
+            "legs-hind",
+            "legs-fore"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-membranous-upper",
+            "wings-membranous-lower",
+            "wings-elytra-near",
+            "wings-elytra-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "38-beetle-resting": {
+      "baseId": "38-beetle-resting",
+      "file": "assets/insects-and-small-creatures/38-beetle-resting.svg",
+      "family": "beetle",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-mid",
+          "legs-hind-near",
+          "legs-fore",
+          "legs-hind-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-mid",
+            "legs-hind-near",
+            "legs-fore",
+            "legs-hind-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "39-butterfly-flying": {
+      "baseId": "39-butterfly-flying",
+      "file": "assets/insects-and-small-creatures/39-butterfly-flying.svg",
+      "family": "butterfly",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-upper-near",
+          "wings-lower-near",
+          "wings-upper-far",
+          "wings-lower-far"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-upper-near",
+            "wings-lower-near",
+            "wings-upper-far",
+            "wings-lower-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "39-butterfly-resting": {
+      "baseId": "39-butterfly-resting",
+      "file": "assets/insects-and-small-creatures/39-butterfly-resting.svg",
+      "family": "butterfly",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-hind",
+          "wings-fore"
+        ],
+        "legs": [
+          "legs-mid",
+          "legs-hind",
+          "legs-fore"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-mid",
+            "legs-hind",
+            "legs-fore"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-hind",
+            "wings-fore"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "40-bee-flying": {
+      "baseId": "40-bee-flying",
+      "file": "assets/insects-and-small-creatures/40-bee-flying.svg",
+      "family": "bee",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near",
+          "wings-far"
+        ],
+        "legs": [
+          "legs-mid",
+          "legs-hind",
+          "legs-fore"
+        ],
+        "thorax": [
+          "thorax"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-mid",
+            "legs-hind",
+            "legs-fore"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near",
+            "wings-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "40-bee-resting": {
+      "baseId": "40-bee-resting",
+      "file": "assets/insects-and-small-creatures/40-bee-resting.svg",
+      "family": "bee",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "wings": [
+          "wings-near"
+        ],
+        "legs": [
+          "legs-mid",
+          "legs-hind",
+          "legs-fore-near",
+          "legs-fore-far"
+        ],
+        "thorax": [
+          "thorax"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-mid",
+            "legs-hind",
+            "legs-fore-near",
+            "legs-fore-far"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        },
+        "wings": {
+          "instances": [
+            "wings-near"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "41-spider-resting": {
+      "baseId": "41-spider-resting",
+      "file": "assets/insects-and-small-creatures/41-spider-resting.svg",
+      "family": "spider",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-near-mid",
+          "legs-near-hind",
+          "legs-near-front",
+          "legs-near-fore",
+          "legs-far-mid",
+          "legs-far-inner",
+          "legs-far-front"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-near-mid",
+            "legs-near-hind",
+            "legs-near-front",
+            "legs-near-fore",
+            "legs-far-mid",
+            "legs-far-inner",
+            "legs-far-front"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "42-snail-resting": {
+      "baseId": "42-snail-resting",
+      "file": "assets/insects-and-small-creatures/42-snail-resting.svg",
+      "family": "snail",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "shell": [
+          "shell"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "shell": {
+          "instances": [
+            "shell"
+          ],
+          "scaleRange": [
+            0.95,
+            1.08
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "43-caterpillar-resting": {
+      "baseId": "43-caterpillar-resting",
+      "file": "assets/insects-and-small-creatures/43-caterpillar-resting.svg",
+      "family": "caterpillar",
+      "partKinds": {
+        "eye": [
+          "eye"
+        ],
+        "antennae": [
+          "antennae"
+        ],
+        "head": [
+          "head"
+        ],
+        "legs": [
+          "legs-6",
+          "legs-5",
+          "legs-4",
+          "legs-3",
+          "legs-2",
+          "legs-1"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        },
+        "legs": {
+          "instances": [
+            "legs-6",
+            "legs-5",
+            "legs-4",
+            "legs-3",
+            "legs-2",
+            "legs-1"
+          ],
+          "scaleRange": [
+            0.94,
+            1.12
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    },
+    "43-worm-resting": {
+      "baseId": "43-worm-resting",
+      "file": "assets/insects-and-small-creatures/43-worm-resting.svg",
+      "family": "worm",
+      "partKinds": {
+        "head": [
+          "head"
+        ],
+        "body": [
+          "body"
+        ]
+      },
+      "shapeControls": {
+        "head": {
+          "instances": [
+            "head"
+          ],
+          "scaleRange": [
+            0.94,
+            1.13
+          ]
+        }
+      },
+      "wholeAspectRange": [
+        0.86,
+        1.14
+      ],
+      "sockets": {},
+      "patterns": []
+    }
+  },
+  "presets": {
+    "rat": {
+      "id": "rat",
+      "baseId": "01-mouse-standing",
+      "displayName": "Rat",
+      "replacements": {
+        "body": "rodent-rounded-body",
+        "head": "rodent-pointed-head",
+        "tail": "rodent-long-tail"
+      },
+      "colors": {
+        "#A18974": "#797C78",
+        "#E2CEBA": "#CDCEC3",
+        "#6E533D": "#554F49",
+        "#E7A592": "#C29F99",
+        "#F2B8A9": "#DAB7B0"
+      },
+      "partColors": {},
+      "paint": {
+        "coat": "#797C78",
+        "shade": "#70736F",
+        "belly": "#CDCEC3",
+        "inner": "#D2AEA9",
+        "nose": "#554F49",
+        "far": "#83857F",
+        "paw": "#C8A5A0"
+      },
+      "aspect": [
+        1.06,
+        0.94
+      ],
+      "patterns": [],
+      "viewBox": [
+        -120,
+        -8,
+        650,
+        335
+      ],
+      "notes": "Smaller ears, extended muzzle and longer tail"
+    },
+    "squirrel": {
+      "id": "squirrel",
+      "baseId": "01-mouse-standing",
+      "displayName": "Squirrel",
+      "replacements": {
+        "body": "rodent-rounded-body",
+        "head": "rodent-compact-head",
+        "tail": "rodent-bushy-tail"
+      },
+      "colors": {
+        "#A18974": "#AC7447",
+        "#E2CEBA": "#EFDBB9",
+        "#6E533D": "#734B2E",
+        "#E7A592": "#C79170",
+        "#F2B8A9": "#D9AC87"
+      },
+      "partColors": {},
+      "paint": {
+        "coat": "#AC7447",
+        "shade": "#845734",
+        "belly": "#EFDBB9",
+        "inner": "#D8AE89",
+        "nose": "#48372D",
+        "far": "#9B653E",
+        "paw": "#D0A17C"
+      },
+      "aspect": [
+        0.95,
+        1.04
+      ],
+      "patterns": [],
+      "viewBox": [
+        -90,
+        -45,
+        620,
+        370
+      ],
+      "notes": "Compact rodent head and large curled brush tail"
+    },
+    "fox": {
+      "id": "fox",
+      "baseId": "03-dog-standing",
+      "displayName": "Fox",
+      "replacements": {
+        "body": "canid-slender-body",
+        "head": "canid-fox-head",
+        "tail": "canid-bushy-tail"
+      },
+      "colors": {
+        "#8E572F": "#C77E42",
+        "#DF9757": "#C77E42",
+        "#A46234": "#C77E42",
+        "#F9E9D7": "#F1E2CD",
+        "#E4C19C": "#D1A776",
+        "#4C2D16": "#3E3128"
+      },
+      "partColors": {
+        "legs-hind-near": {
+          "#F9E9D7": "#635345",
+          "#E4C19C": "#5A4D43",
+          "#DF9757": "#C77E42"
+        },
+        "legs-front-near": {
+          "#F9E9D7": "#635345",
+          "#E4C19C": "#5A4D43",
+          "#DF9757": "#C77E42"
+        },
+        "legs-hind-far": {
+          "#F9E9D7": "#635345",
+          "#E4C19C": "#5A4D43",
+          "#DF9757": "#C77E42"
+        },
+        "legs-front-far": {
+          "#F9E9D7": "#635345",
+          "#E4C19C": "#5A4D43",
+          "#DF9757": "#C77E42"
+        }
+      },
+      "paint": {
+        "coat": "#C77E42",
+        "belly": "#F1E2CD",
+        "inner": "#C9977A",
+        "shade": "#935D36",
+        "tip": "#F1E2CD",
+        "nose": "#3E3128",
+        "far": "#80634F",
+        "sock": "#4D443A"
+      },
+      "aspect": [
+        1.06,
+        0.96
+      ],
+      "patterns": [],
+      "viewBox": [
+        -160,
+        -20,
+        694,
+        455
+      ],
+      "notes": "Pointed muzzle and ears, dark legs, bushy cream-tipped tail"
+    },
+    "wolf": {
+      "id": "wolf",
+      "baseId": "03-dog-standing",
+      "displayName": "Wolf",
+      "replacements": {
+        "body": "canid-slender-body",
+        "head": "canid-wolf-head",
+        "tail": "canid-low-tail"
+      },
+      "colors": {
+        "#8E572F": "#858680",
+        "#DF9757": "#858680",
+        "#A46234": "#858680",
+        "#F9E9D7": "#D9D8CF",
+        "#E4C19C": "#A4A59D",
+        "#4C2D16": "#414340"
+      },
+      "partColors": {},
+      "paint": {
+        "coat": "#858680",
+        "belly": "#D9D8CF",
+        "inner": "#AEAAA1",
+        "shade": "#6B6F69",
+        "tip": "#A6A69E",
+        "nose": "#414340",
+        "far": "#737772",
+        "sock": "#777B75"
+      },
+      "aspect": [
+        1.09,
+        1
+      ],
+      "patterns": [],
+      "viewBox": [
+        -150,
+        -20,
+        690,
+        470
+      ],
+      "notes": "Longer profile and tapered low tail"
+    },
+    "goat": {
+      "id": "goat",
+      "baseId": "05-deer-standing",
+      "displayName": "Goat",
+      "replacements": {
+        "body": "ungulate-compact-body",
+        "front": "ungulate-goat-front"
+      },
+      "colors": {
+        "#D3915D": "#B19C82",
+        "#E0A573": "#BBA78E",
+        "#FBE2CC": "#B19C82",
+        "#70442C": "#54463E",
+        "#E6BB9A": "#B19C82",
+        "#B06B3B": "#A18A70"
+      },
+      "partColors": {},
+      "paint": {
+        "coat": "#B19C82",
+        "belly": "#DCCBB6",
+        "horn": "#776C5B",
+        "shade": "#88765E",
+        "inner": "#D4B79F",
+        "nose": "#473D35",
+        "far": "#A08D74",
+        "sock": "#51453B"
+      },
+      "aspect": [
+        1.08,
+        0.89
+      ],
+      "patterns": [],
+      "viewBox": [
+        -10,
+        -10,
+        475,
+        530
+      ],
+      "notes": "Complete shorter front assembly with horns and beard; deer coat marks removed"
+    },
+    "robin": {
+      "id": "robin",
+      "baseId": "16-sparrow-perched",
+      "displayName": "Robin",
+      "replacements": {
+        "head": "songbird-robin-head"
+      },
+      "colors": {
+        "#975938": "#877461",
+        "#CA8B4F": "#877461",
+        "#6E4D39": "#6C5C50",
+        "#BC8965": "#94816B",
+        "#ECDAC9": "#E6DCCA",
+        "#584A41": "#6C5C50"
+      },
+      "partColors": {},
+      "paint": {
+        "coat": "#877461",
+        "accent": "#D6804C",
+        "belly": "#E6DCCA",
+        "eye": "#222120",
+        "beak": "#625348"
+      },
+      "aspect": [
+        0.94,
+        1.03
+      ],
+      "patterns": [],
+      "viewBox": [
+        0,
+        -5,
+        460,
+        365
+      ],
+      "notes": "Rounded head and orange breast attached as one overlapping module"
+    },
+    "salmon": {
+      "id": "salmon",
+      "baseId": "25-fish-swimming",
+      "displayName": "Salmon",
+      "replacements": {
+        "body": "fish-spindle-body",
+        "head": "fish-long-head",
+        "tail": "fish-forked-tail",
+        "dorsal": "fish-soft-dorsal",
+        "adipose": "fish-adipose-fin",
+        "pectoral": "fish-pectoral-fin",
+        "ventral": "fish-ventral-fin",
+        "anal": "fish-anal-fin"
+      },
+      "colors": {
+        "#B2A845": "#98A9AB",
+        "#6F7138": "#98A9AB",
+        "#8D8A42": "#98A9AB",
+        "#C3B779": "#98A9AB",
+        "#FCEDBE": "#E4DFD3",
+        "#E88339": "#A0AAA9"
+      },
+      "partColors": {},
+      "paint": {
+        "coat": "#98A9AB",
+        "belly": "#E4DFD3",
+        "fin": "#82989C",
+        "shade": "#758A8D",
+        "eye": "#272B29"
+      },
+      "aspect": [
+        1.12,
+        0.86
+      ],
+      "patterns": [],
+      "viewBox": [
+        -30,
+        0,
+        625,
+        300
+      ],
+      "notes": "Streamlined body, soft dorsal and adipose fin, forked tail"
+    },
+    "zebra": {
+      "id": "zebra",
+      "baseId": "07-horse-standing",
+      "displayName": "Zebra",
+      "replacements": {
+        "tail": "equid-tuft-tail",
+        "front": "equid-zebra-front"
+      },
+      "colors": {
+        "#9A5C3B": "#F1EEE3",
+        "#BF7345": "#F1EEE3",
+        "#C9966F": "#F1EEE3",
+        "#E8D5CA": "#F1EEE3",
+        "#F8DEBF": "#F1EEE3",
+        "#070402": "#282828",
+        "#7F4B2F": "#353331"
+      },
+      "partColors": {},
+      "paint": {
+        "marking": "#353532",
+        "coat": "#F1EEE3",
+        "shade": "#78746E",
+        "inner": "#D7C8B6",
+        "nose": "#383736",
+        "eye": "#202020"
+      },
+      "aspect": [
+        1,
+        1
+      ],
+      "patterns": [
+        "equid-stripes"
+      ],
+      "viewBox": [
+        0,
+        0,
+        488,
+        500
+      ],
+      "notes": "Independent stripe layer on equid body, neck, head and legs"
+    },
+    "spotted-cat": {
+      "id": "spotted-cat",
+      "baseId": "04-cat-standing",
+      "displayName": "Spotted cat",
+      "replacements": {},
+      "colors": {
+        "#E79A53": "#D7A15B",
+        "#C06C38": "#D7A15B",
+        "#D28E5A": "#C99A61",
+        "#EAAE80": "#D7A15B",
+        "#FBE3CC": "#F1E3C7",
+        "#F1C8AF": "#E0BD91",
+        "#835132": "#513F2F"
+      },
+      "partColors": {},
+      "paint": {
+        "marking": "#4E4134"
+      },
+      "aspect": [
+        1.1,
+        0.96
+      ],
+      "patterns": [
+        "felid-spots"
+      ],
+      "viewBox": [
+        -10,
+        -10,
+        510,
+        480
+      ],
+      "notes": "Selectable spot layer on the feline base; a coat-variation example."
+    }
+  },
+  "notes": "Availability and scale limits are per base. Replacement sockets are calibrated only for the specified pose; use moderate as-tested dimensions. A new species can be defined with a new preset without pre-rendering every possible combination."
+}
