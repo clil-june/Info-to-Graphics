@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: a construction example for every pose; the leading animal built like the others).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 28 — an example for every pose).
 
 ## Style 2 decides the look; the banks only teach anatomy (Claude Code, 2026-12-02)
 
@@ -36,6 +36,7 @@ Last updated 2026-12-02 (Claude Code: a construction example for every pose; the
 - Now there is one construction example per matched pose, up to 3 (cat standing and cat lying). Each says to draw every animal in that pose from it, keep this quality of outline, adapt proportions per breed, and colour by the style. "Simpler style" is gone.
 - Rule 13 adds: every animal in one picture is built the same way with the same quality of outline. The leading one differs only in colour (and size), never a simpler, blobbier shape. Each pose is drawn from the example of that pose.
 - Checked in the stub (Style 2, "calmest cat breed"): examples for cat standing and cat lying, the grey PNG, and the new rule are present; the request is about 61 K characters. `syncheck` 0 errors.
+- Published as **version 28, `1796200057-ff18`** (page from `8652ee7`). Read back: present. Rollback: version 27, `1796199681-ab91`.
 
 ### Unverified
 
