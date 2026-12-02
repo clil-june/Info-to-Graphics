@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: people bank as a construction guide too).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 25 — animal and people banks as construction guides).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -90,6 +90,7 @@ Last updated 2026-12-02 (Claude Code: people bank as a construction guide too).
   - "nurses … hospital" → nurse, doctor, standing; "construction worker" → builder; "cat breeds" → 2 cats + 3 people (sheet viewed); "orange juice" → people only.
   - A Style 2 generation sent the guide note first plus one PNG (64 KB), with the people rules present.
   - `syncheck` 0 errors.
+- Published as **version 25, `1796198556-3051`** (page from `d68d5ff`). Read back: present. Rollback: version 24, `1796198367-496c`.
 - **Unverified:** the live model's drawings of people and animals with this guidance.
 
 ### Unverified
