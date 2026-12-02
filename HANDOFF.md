@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Style 2 decides the look; banks teach anatomy only).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 27 — Style 2 decides the look, banks teach anatomy).
 
 ## Style 2 decides the look; the banks only teach anatomy (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 27, `1796199681-ab91`** (page from `7404df6`). Read back: rule 13 present. Rollback: version 26, `1796199107-07c3`.
 
 ### What went wrong
 
