@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Animal and People reference banks in the app).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 21 — Animal and People reference banks).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`. Published to Info to Graphics 2 as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 21, `1796196990-bf32`** (page from `5f6a0b8`), capabilities and contract 0.2.96 carried forward. Read back with `path: index.html`: the bank and `composeAnimal` are present. Rollback: version 20, `1796058867-bc5e`.
 
 ### What changed
 
