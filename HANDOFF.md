@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Animal and People banks in Style 2 only).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 23 — banks in Style 2 only, exact animals only).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -49,6 +49,7 @@ Last updated 2026-12-02 (Claude Code: Animal and People banks in Style 2 only).
 
 - The owner wants the whole Animal and People bank applied only in **Style 2** (the vivid Isometric style), not in Style 1 (the poster).
 - `CREATURE_RULES` was removed from the poster style's drawing rules. Style 2 gets it through the Isometric rules (`STYLES.vivid.drawing` is built from `STYLES.isometric.drawing`). Checked: the poster rules have no bank text; the Style 2 rules have it, including "THE RIGHT ANIMAL OR NONE". In Style 1, animals and people are drawn by hand as before.
+- Published as **version 23, `1796197463-c875`** (page from `7bc120f`). Read back: present. Rollback: version 22, `1796197405-b839`.
 
 ### Unverified
 
