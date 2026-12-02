@@ -2055,7 +2055,7 @@ const drawingRules = (houseStyle, extraChecks = '') => `7. Plan for the chosen f
    - the accent colour in only one or two places
    - plan the hierarchy before drawing. Put the answer and its primary labels first, then any secondary illustration and its own label. Keep each heading, value, qualifier, and its optional icon together as one block. Give each block its own space with at least 6 SVG units of clearance from unrelated lines, text and artwork. Move the whole block with its leader when composing again. A leader starts on the exact feature it labels and ends just before its own label block. It must never look as though it points to a neighbouring object. Label important features directly. If repeated symbols need decoding, draw a key within the graphic near the marks. Name each symbol there once and label individual marks with their values, qualifications or identifying text when needed.
    - the picture must illustrate the answer itself, never a generic scene
-   - CONTEXTUALLY CORRECT PEOPLE AND ANIMALS: every figure is the one the story is about. Match the age, sex, role, number and period of the people in the sources and the question: retirees and older people look old (white or silver hair; with library people, data-age="old" does this; never young adults); children are small, with a larger head and shorter limbs; workers wear their real work clothes. Never stand in a generic young adult for someone else. The same holds for animals (the species, breed and life stage asked about).
+   - CONTEXTUALLY CORRECT PEOPLE AND ANIMALS: every figure is the one the story is about. Match the age, sex, role, number and period of the people in the sources and the question: retirees and older people look old (white or silver hair; with bank people, data-age="old" does this; never young adults); children are small, with a larger head and shorter limbs; workers wear their real work clothes. Never stand in a generic young adult for someone else. The same holds for animals (the species, breed and life stage asked about).
 ${houseStyle}
 9. Craft:
    - curved paths (C, Q, A) for organic forms; no object is a single plain rectangle or circle unless it really is one
@@ -2212,7 +2212,7 @@ const ISO_HOUSE_STYLE = `8. House style: FLAT ISOMETRIC illustration (the user c
    - Forms: simple geometric and organic shapes, straight edges with soft rounded corners, natural proportions. Volume from 2 or 3 flat tones of the object's own colour (top face lightest, right or shaded side darkest; a rounded object gets one darker crescent). Hard-edged flat fills only.
    - Showing inside or a detail: a cutaway window in a casing or hull, a cut soil block or pot, an exploded view along the object's axis, or a magnified detail in a pale Paper gray circle beside its owner (the label outside, its leader entering the circle).
    - Colour: see FLAT_ISOMETRIC_PALETTE_V2. White background; each object in its natural muted colour; people and hands grey; the subject of the answer in the strongest tone, shared by its key number.
-   - People: Corporate Memphis figures, simplified anatomy, slightly exaggerated proportions, expressive three-quarter poses that lean into the action (never stiff, front-facing or symmetric). Simple faces: two small SOLID dot eyes and a short smile (never rings, ringed dots, circles with a dot inside or spirals for eyes: those are leader markers and read as a stunned face). Graphite hair, grey clothes, mitten-shaped hands with thin Graphite finger lines (never circles). Always use library people for people; never draw an adult yourself. For retirees and older people, add data-age="old" (silver hair). Only children, which the library does not have, are drawn by you in this style.
+   - People: Corporate Memphis figures, simplified anatomy, slightly exaggerated proportions, expressive three-quarter poses that lean into the action (never stiff, front-facing or symmetric). Simple faces: two small SOLID dot eyes and a short smile (never rings, ringed dots, circles with a dot inside or spirals for eyes: those are leader markers and read as a stunned face). Graphite hair, grey clothes, mitten-shaped hands with thin Graphite finger lines (never circles). People are built from the owner's people bank (rule 13), never from the library's people and never drawn by you (except children, which the bank does not have).
    - Space: a soft flat Light gray ellipse shadow under each standing object (a polygon under boxes), all on the same side. Floors, counters or streets in light greys only where the scene needs them. No background blobs or panels behind labels.
    - Labels: key numbers LARGE, extra bold, in their subject's strong colour; the words after them bold Graphite; qualifiers Dark gray. Labels sit on the plain field beside, above or below their own object. Leaders: thin Graphite lines (1.5 to 2 units) with right-angle or 45-degree bends, from a SMALL ringed dot on the exact part (radius 3 to 4.5 on a 400-wide drawing, 6 to 8 on an 800-wide one) to a short tick at the label. Arrows only for direction, movement or sequence.
    - Forbidden: gradients, photographic or grain textures, glows, decoration without meaning, colour without meaning, text outside the main composition.`;
@@ -2230,7 +2230,7 @@ const ISO_TYPOGRAPHY = `   Fonts: FLAT_ISOMETRIC_TYPE_V1, the owner's fixed choi
 const ISO_ADDITIONS = `11. Flat Isometric additions to rule 7:
    - FILL THE FORMAT. The app crops empty margins and scales the artwork to the canvas, so the artwork's own proportions decide how much it fills. Match the drawing area: Presentation 16:9 wide (data-layout="wide") about 2.5:1, viewBox 800 x 320; Presentation beside an answer about 1.1:1 (400 x 360); Instagram 4:5 about 1.2:1 to 1:1 (400 x 320 to 420); Print A4 about 0.9:1 (400 x 440). A single thin row (4:1 or flatter) leaves the canvas empty.
    - SIZE. The objects that carry the answer take at least half the drawing; each is at least a fifth of the width and a third of the height (of its row). 16:9: at most 3 or 4 items per row; 4:5 and A4: at most 2 per row. If items get small, change the layout, never shrink them.
-   - TELLING OBJECTS. Choose the most specific objects for each fact and combine them into a little story (a takeaway cup beside a cafe for drinking out of home, an iced glass for cold coffee). When the fact is about something people use or do (a drink, a phone, a tool), let that object carry it: stand it large beside the person (or use a library hand that holds it: holding-cup, holding-phone, holding-tool, writing-pencil, pressing-button). When the fact is about the PEOPLE THEMSELVES (their age, retirement, health, jobs, population, who does what), the people are the subject: draw them as the large heroes, one figure (or group) per item, each the right age, sex and role, and never let buildings, places or objects stand in for them; any object is a small prop in their hands or at their side. Every library person comes with an action and its object built in, and the reader takes that action as part of the message: pick each pose because its action belongs to the fact. When the fact is about who people are (their age, retirement, numbers, nationality), use calm, neutral poses with no unrelated object: presenting or pointing (women), walking (a man); never watering plants, drinking, cutting, reading, writing or working at a laptop unless the story is about that. Use the same kind of pose for every item that is being compared, so the only difference the reader sees is the fact. When people are the subject, their props stay grey (data-accent="none"): the leading item's colour goes on its key number, never on a plant, cup or tool. A person must match the group (a man for "men", an older woman for "women retiring"); give different groups different people.
+   - TELLING OBJECTS. Choose the most specific objects for each fact and combine them into a little story (a takeaway cup beside a cafe for drinking out of home, an iced glass for cold coffee). When the fact is about something people use or do (a drink, a phone, a tool), let that object carry it: stand it large beside the person (or use a library hand that holds it: holding-cup, holding-phone, holding-tool, writing-pencil, pressing-button). When the fact is about the PEOPLE THEMSELVES (their age, retirement, health, jobs, population, who does what), the people are the subject: draw them as the large heroes, one figure (or group) per item, each the right age, sex and role, and never let buildings, places or objects stand in for them; any object is a small prop in their hands or at their side. Build every person from the people bank for this story (rule 13): the pose or profession whose action belongs to the fact, the right age, and only objects that belong to the story. When the fact is about who people are (their age, retirement, numbers, nationality), use calm poses: standing, walking or presenting, with no unrelated object; never watering plants, drinking, cutting, reading, writing or working at a laptop unless the story is about that. Use the same kind of pose for every item that is being compared, so the only difference the reader sees is the fact. When people are the subject, their props stay grey (data-accent="none"): the leading item's colour goes on its key number, never on a plant, cup or tool. A person must match the group (a man for "men", an older woman for "women retiring"); give different groups different people.
    - NUMBERS AS THINGS. Never a plain bar, column or striped block. Show a number as a stack of the real things (one stack per group, on one shelf), a row or grid of identical units with a stated unit ("1 book = 5%"), or repeated library assets. Every unit must be recognisable at a glance; keep the scale honest from a common baseline.
    - ONE LEADING ITEM. The item or group the takeaway is about has the strongest colour; the others are lighter tones or grey.
    - LAYOUTS by the shape of the answer: facts side by side (one column each: object, number, words); process (stations along one counter or floor, the same person or hands acting, step names with arrows); growth of a living thing (the same real container repeated, the subject growing); timeline or series of things (the things large, side by side in one pose, NO plinths, pedestals or tiles; vehicles on one ground line, aircraft in the air); comparison (side by side at one scale, magnified detail circles when the difference is small); quantity (a grid of identical objects, the share in the strong colour, one label per group); place (isometric streets and buildings, or the map as a floor). Read left to right, top to bottom.
@@ -2420,7 +2420,7 @@ function creatureArt(id){
   const key = m[1].toLowerCase() + ':' + bankKey(m[2]);
   if (!creatureCache.has(key)){
     let out = null;
-    return null; // animals and people are drawn by the model, guided by the banks (owner, 2026-12-02); nothing is pasted
+    if (m[1].toLowerCase() === 'animal') return null; // animals are drawn by the model, guided by the bank; people are built from the bank (owner, 2026-12-02); nothing is pasted
   if (m[1].toLowerCase() === 'person'){
       const P = CREATURE_BANK.people, q = bankKey(m[2]), k = P[q] ? q : Object.keys(P).find(x => x.replace(/^\d+-/, '') === q);
       if (k){
@@ -2463,7 +2463,15 @@ function peopleList(){
   return `   People, actions: ${ppl('pose')}
    People, professions: ${ppl('profession')}`;
 }
-const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : `13. Animals (anatomy from the owner's animal bank, look from THIS style):
+const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : `13. People from the owner's people bank, built for this story:
+   <g data-asset="person:NAME" data-box="x y width height" data-age="old" data-accent="#HEX or none" data-flip="x"></g> (only data-asset and data-box are required).
+   - NAME: the action or profession that fits the story (listed below with width/height ratios). For facts about who people are (age, retirement, nationality, numbers): standing, walking or presenting. For work, health or school: the matching profession (doctor, nurse, teacher, chef, builder, office-worker, student...). For an activity: that action (reading, writing, cutting, pouring, carrying, lifting, kneeling...).
+   - data-age="old" for retirees and older people: their hair and beard turn silver.
+   - data-accent: the colour of the person's accent garment or object. Give the leading item's person the strong colour only if that object or garment is the fact; otherwise "none" (grey) and the colour goes on the key number. Compared people get the same treatment.
+   - Different people for different groups (a woman for "women", a man for "men"); the same pose for items that are compared, so the only difference is the fact. data-flip="x" to face the centre.
+   - Library objects (a cup, a laptop, a book) can stand beside a person when the story needs them; never unrelated objects.
+${peopleList()}
+14. Animals (anatomy from the owner's animal bank, look from THIS style):
    - Rule 8 and the palette decide how every animal looks: soft silhouettes, 2 or 3 flat tones of the animal's own muted colour (one darker crescent on the shaded side), the palette's hues, the leading item in the strongest tone and the others lighter or grey. Never switch to another look for animals.
    - The bank only teaches anatomy. When a grey guide picture or a construction example is attached, take from it the silhouette, the proportions and how the parts join, nothing else.
    - One connected animal, never blobs: trace the whole body as one silhouette path (rule 12's organic recipe) with smooth curves, the head joined to the body by a neck as wide as the head's base, legs growing out of the body, tail and ears rooted. Never assemble an animal from separate circles and ellipses; no gaps or floating parts.
@@ -2562,7 +2570,7 @@ async function animalGuide(sample, text){
     const notes = names.map(n => { const b = Object.values(A.bases).find(x => x.animal === n); return `${n}: ${b.note}`; }).join(' ');
     const animalsPart = ids.length ? `The top row shows the owner's bank drawings of the nearest animal body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}): use them for silhouette, proportions and how the parts join. Draw the actual animals of this question in THIS infographic's style and colours (rule 8, the palette), each with its own proportions and features. Anatomy notes: ${notes}${ids.slice(0, 3).map(animalSkeleton).join('')}` : '';
     const peoplePart = `The ${ids.length ? 'bottom' : 'only'} row shows people from the owner's people bank (${people.map(id => id.replace(/^\d+-/, '').replace(/-/g, ' ')).join(', ')}): take from them what makes people look good (rule 13): their proportions, natural poses, hair, hands and the clothing and objects that show a role. Draw the people of this question yourself in THIS infographic's style, each the right age, sex and role.`;
-    return {blob, note: `GUIDE PICTURE (rule 13), in grey on purpose: the owner's drawing banks show how figures are built; nothing in it is the answer or is to be copied as is. ${animalsPart}`};
+    return {blob, note: `GUIDE PICTURE (rule 14), in grey on purpose: the owner's drawing banks show how figures are built; nothing in it is the answer or is to be copied as is. ${animalsPart}`};
   }catch(e){ return null; }
 }
 /* Who each library person is (read from catalog.png), so a pose is never used for the wrong group. */
@@ -2584,7 +2592,7 @@ function isoLibraryList(){
 }
 const ISO_LIBRARY_RULES = () => `ASSET LIBRARY. The owner's finished Flat Isometric illustrations, drawn far better than hand-written paths. First choose the telling objects (rule 11); then take each from this list when it has that object, and draw it yourself (rules 8 and 12) only when the list lacks it or has only a more generic one. People, hands, animals and vehicles should nearly always come from the list. Assets and your own drawings mix freely in one scene with the same viewpoint, colours and shadows.
    Place an asset with an empty group: <g data-asset="ID" data-box="x y width height" data-tint="#HEX" data-accent="#HEX or none" data-flip="x" data-age="old"></g> (only data-asset and data-box are required).
-   - data-age="old" on a person: the app turns the person's hair (and beard) silver, so they read as an older person or a retiree. Use it whenever the story's people are older (retirement, pensions, old age, grandparents).
+   - People: never the library's people assets; build them from the people bank (rule 13).
    - data-box: the app fits the asset inside, keeping its proportions, centred and standing on the bottom edge. Give the box the asset's width/height ratio (listed) so it fills it exactly.
    - data-tint: recolours the asset's greys into tones of one hue, its natural colour (ignored for people and hands, which stay grey). data-accent: colours the asset's accent part (listed in brackets) more strongly; give the subject its strong tone there, or "none". Without data-accent a tinted asset's accent part takes its tint.
    - Do not swap objects into people's hands (data-hold): the swapped object sits on top of the hands and looks pasted on. Do not use the holding pose (it holds a plain disc); stand the object beside the person instead.
@@ -2639,6 +2647,41 @@ function assetArt(a, {accent = null, tint = null, hold = null, depth = 0} = {}){
   }
   return art;
 }
+/* A person from the owner's people bank, set for the story: older (silver hair and beard: the big near-black pieces of
+   the head group) and the accent colour of the clothing or object (data-accent="#HEX", or "none" for grey). */
+const BANK_PERSON_ACCENTS = ['#C87561', '#D98C77', '#E9AD98', '#4D8E8D', '#80A8A6', '#376E70', '#D9B665', '#9A6C4A', '#759562'];
+function setBankPerson(art, {old = false, accent = null} = {}){
+  if (accent){
+    const grey = accent === 'none', map = {'#C87561': 0, '#D98C77': 0.18, '#E9AD98': 0.38, '#4D8E8D': 0, '#80A8A6': 0.3, '#376E70': -0.2, '#D9B665': 0.1, '#9A6C4A': -0.2, '#759562': 0};
+    art.querySelectorAll('[fill]').forEach(p => {
+      const f = String(p.getAttribute('fill')).toUpperCase(), k = map[f];
+      if (k === undefined) return;
+      const base = grey ? '#929393' : accent;
+      p.setAttribute('fill', k > 0 ? mixHex(base, '#FFFFFF', k) : k < 0 ? mixHex(base, '#000000', -k) : base);
+    });
+  }
+  if (!old) return;
+  const head = art.querySelector('[data-part="head"]'); if (!head) return;
+  const probe = document.createElementNS(SVGNS, 'svg');
+  probe.setAttribute('style', 'position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden');
+  const parent = art.parentNode, next = art.nextSibling;
+  probe.append(art); document.body.append(probe);
+  try{
+    const hb = head.getBBox(); if (!hb.width || !hb.height) return;
+    head.querySelectorAll('path').forEach(p => {
+      if (String(p.getAttribute('fill') || '').toUpperCase() !== '#252526') return;
+      const pieces = String(p.getAttribute('d') || '').split(/(?=M)/), keep = [], hair = [];
+      for (const piece of pieces){
+        const t = document.createElementNS(SVGNS, 'path'); t.setAttribute('d', piece); p.before(t);
+        let b; try{ b = t.getBBox(); }catch(e){ b = null; } t.remove();
+        (b && b.width * b.height >= hb.width * hb.height * 0.04 ? hair : keep).push(piece); // eyes and mouth are tiny
+      }
+      if (!hair.length) return;
+      const silver = p.cloneNode(false); silver.setAttribute('d', hair.join('')); silver.setAttribute('fill', SILVER_HAIR);
+      p.before(silver); p.setAttribute('d', keep.join(''));
+    });
+  } finally { probe.remove(); if (parent) parent.insertBefore(art, next); }
+}
 /* An older library person (data-age="old"): the hair, and a beard, become silver. In every library person the hair is
    the one large dark piece at the very top of the figure (eyes, shoes and lines are separate, smaller pieces), so the
    dark shape is split into its pieces and only those are recoloured. */
@@ -2676,13 +2719,19 @@ function expandAssets(root){
     const boxOk = box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0;
     // an animal or a person from the owner's banks
     const creature = boxOk && creatureArt(g.getAttribute('data-asset'));
+    if (creature && /^person:/i.test(String(g.getAttribute('data-asset')).trim())){
+      const acc = String(g.getAttribute('data-accent') || '').trim().toLowerCase(), hexAcc = colorValue(g.getAttribute('data-accent'));
+      const old = /^(old|older|senior|elderly|retired)$/i.test(String(g.getAttribute('data-age') || '').trim());
+      try{ setBankPerson(creature.art, {old, accent: acc === 'none' ? 'none' : hexAcc && hexAcc.length === 7 ? hexAcc : null}); }catch(e){}
+      if (old) creature.label = 'older person: ' + creature.label.replace(/^a person /i, '');
+    }
     if (creature){
       const [vx, vy, vw, vh] = creature.vb, [bx, by, bw, bh] = box, s = Math.min(bw / vw, bh / vh);
       const tx = bx + (bw - vw * s) / 2, ty = by + bh - vh * s, flip = g.getAttribute('data-flip') === 'x';
       creature.art.setAttribute('transform', flip ? `translate(${tx + vw * s} ${ty}) scale(${-s} ${s}) translate(${-vx} ${-vy})` : `translate(${tx} ${ty}) scale(${s}) translate(${-vx} ${-vy})`);
       g.replaceChildren(creature.art);
       g.setAttribute('role', 'img'); g.setAttribute('aria-label', creature.label.charAt(0).toUpperCase() + creature.label.slice(1));
-      ['data-box', 'data-tint', 'data-hold', 'data-accent'].forEach(k => g.removeAttribute(k));
+      ['data-box', 'data-tint', 'data-hold', 'data-accent', 'data-age'].forEach(k => g.removeAttribute(k));
       return;
     }
     const a = ISO_LIBRARY[String(g.getAttribute('data-asset')).trim()];

@@ -1,6 +1,41 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 35 — poses that fit the fact).
+Last updated 2026-12-02 (Claude Code: Style 2 people built from the people bank).
+
+## Style 2 people built from the owner's people bank (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### Why
+
+- Owner: "the whole point was for the bank to help you build people within the right context". The library's people come with fixed actions (watering, drinking, backpack), and those actions kept leaking unrelated content into the charts.
+
+### What changed (`index.html`, Style 2)
+
+- **`person:` placement is back.** `creatureArt` builds people from the people bank again; animals are still drawn by the model.
+- **`setBankPerson(art, {old, accent})`:**
+  - **`data-age="old"`:** the large near-black pieces of the person's `head` group (hair, beard) turn silver; small pieces (eyes, mouth) stay dark.
+  - **`data-accent="#HEX"`:** the bank's accent colours (terracotta, teal, ochre and their tints) become that colour, keeping their lightness steps.
+  - **`data-accent="none"`:** they become grey.
+  - The aria-label becomes "Older person: …". The attributes are removed after use.
+- **Rule 13 is now "People from the owner's people bank, built for this story"** (animals move to rule 14):
+  - placement syntax;
+  - choose the action or profession that fits: standing, walking or presenting for facts about who people are; the matching profession for work, health or school; the action for an activity;
+  - `data-age="old"` for retirees and older people;
+  - `data-accent` only when the garment or object is the fact, otherwise "none" with the colour on the key number;
+  - different people for different groups, the same pose for compared items, and only library objects that belong to the story;
+  - the list of 15 actions and 15 professions with ratios.
+- **Rule 8:** people are built from the bank, never from the library's people, never drawn (children excepted). Rule 11's people part, the asset line and rule 7's age cue were updated to match. The guide picture's note now refers to rule 14.
+
+### What was verified
+
+- In the stub, `person:standing` and `person:walking` with `data-age="old"` and `data-accent="none"` rendered with silver hair, labelled "Older person". `person:doctor` rendered as the bank's doctor (no accent colours in that drawing). A screenshot was checked. `syncheck` 0 errors.
+
+### Unverified
+
+- Live generations; whether every accent tint maps well on all 30 people.
 
 ## Poses that fit the fact; no coloured props on people charts (Claude Code, 2026-12-02)
 
