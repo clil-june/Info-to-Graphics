@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: people and animals that fit the story).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 31 — people and animals that fit the story).
 
 ## People and animals that fit the story (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 31, `1796201816-45f4`** (page from `6cca6a5`). Read back: present. Rollback: version 30, `1796200671-35c0`.
 
 ### What went wrong
 
