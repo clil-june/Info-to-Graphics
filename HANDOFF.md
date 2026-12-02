@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 27 — Style 2 decides the look, banks teach anatomy).
+Last updated 2026-12-02 (Claude Code: a construction example for every pose; the leading animal built like the others).
 
 ## Style 2 decides the look; the banks only teach anatomy (Claude Code, 2026-12-02)
 
@@ -29,6 +29,13 @@ Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 27 — Style 2 
 ### What was verified
 
 - Stub, Style 2, "calmest cat breed": the request starts with the anatomy note and carries one grey PNG (46 KB). Rule 13 is present, and "Use library people whenever possible" is present again. Absent: `#252526`, "do not use the library's people", the people-guide rules, and fills in the example. `syncheck` 0 errors.
+
+### Follow-up (owner, 2026-12-02): the coloured animal in the same shapes as the grey one
+
+- Owner: the grey British Shorthair is great, and the colour division by the style is good, but the orange Persian (lying) was drawn in blob shapes "of style 1". Cause: the construction example covered only the first matched pose (cat standing). The lying Persian had no example, and the note said "this infographic's own simpler style".
+- Now there is one construction example per matched pose, up to 3 (cat standing and cat lying). Each says to draw every animal in that pose from it, keep this quality of outline, adapt proportions per breed, and colour by the style. "Simpler style" is gone.
+- Rule 13 adds: every animal in one picture is built the same way with the same quality of outline. The leading one differs only in colour (and size), never a simpler, blobbier shape. Each pose is drawn from the example of that pose.
+- Checked in the stub (Style 2, "calmest cat breed"): examples for cat standing and cat lying, the grey PNG, and the new rule are present; the request is about 61 K characters. `syncheck` 0 errors.
 
 ### Unverified
 
