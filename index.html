@@ -1570,6 +1570,28 @@ async function clearArtwork(root){
     const texts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && !t.closest('defs, clipPath'));
     if (!texts.length) continue;
     const units = labelUnits(texts);
+    // INSIDE ONE LABEL: its lines never overlap either (a name broken onto two lines over its sub-label, owner
+    // 2026-12-02). Lines are taken top to bottom; a line that starts above the bottom of a line above it (in the same
+    // column) moves down, with everything below it in that label.
+    const restack = unit => {
+      const parts = unit.matches('text') ? [] : [...unit.querySelectorAll('text')].filter(t => t.textContent.trim());
+      if (parts.length < 2) return;
+      const order = parts.map(t => ({t, top: t.getBoundingClientRect().top})).sort((a, b) => a.top - b.top).map(o => o.t);
+      for (let i = 1; i < order.length; i++){
+        const r = order[i].getBoundingClientRect();
+        let need = 0;
+        for (let j = 0; j < i; j++){
+          const p = order[j].getBoundingClientRect();
+          if (p.left < r.right && r.left < p.right) need = Math.max(need, p.bottom + 2 - r.top);
+        }
+        if (need <= 0) continue;
+        for (let k = i; k < order.length; k++){
+          const m = order[k].parentNode.getScreenCTM(); if (!m) continue;
+          order[k].setAttribute('transform', ('translate(0 ' + Math.round(need / m.d * 10) / 10 + ') ' + (order[k].getAttribute('transform') || '')).trim());
+        }
+      }
+    };
+    units.forEach(restack);
     const pad = 1, grow = (r, p) => ({left: r.left - p, right: r.right + p, top: r.top - p, bottom: r.bottom + p, width: r.width + 2 * p, height: r.height + 2 * p});
     const lines = [...svg.querySelectorAll('line')].filter(l => !l.closest('defs'));
     // pointer lines that end at a label are part of that label, not artwork
@@ -1731,6 +1753,7 @@ async function clearArtwork(root){
       svg.setAttribute('data-guard', 'reverted');
     }
     // LAST WORD: no line of text may sit on another line of text, whatever happened above
+    units.forEach(restack);
     for (const unit of units){
       const own = lineBoxes(unit), others = units.filter(o => o !== unit).flatMap(lineBoxes);
       if (!own.length || !overlapsAny(own, others)) continue;
@@ -2437,8 +2460,8 @@ function peopleList(){
 }
 const ANIMAL_GUIDE_RULES = `ANIMALS: draw every animal yourself, following the construction of the owner's animal bank (a guide, not a stencil). Learn its principles and apply them to the exact species, breed or individual the answer needs:
    - Side view, facing right (mirror for composition when needed), the whole animal visible.
-   - Built from separate flat parts, back to front: far legs (a darker tone of the coat), tail, body, near legs, head, ears, muzzle or beak, eye. 6–12 parts, 15–50 shapes, no outlines or strokes at all.
-   - One rounded, organic silhouette per part with smooth curves; parts overlap at the joints so the animal reads as one continuous shape.
+   - ONE CONNECTED ANIMAL, NEVER BLOBS: the animal must read as one solid, continuous silhouette. Trace each part as a path with smooth Bézier curves in the animal's real outline (never circles or ellipses stuck together), and let every part overlap its neighbour generously: the neck as wide as the base of the head and sunk into the body, legs growing out of the body's underside, the tail rooted in the body, ears rooted in the head. No gaps, no floating head, no seams of background between parts. Check the silhouette before finishing: if any part could be lifted off as a separate blob, redraw it.
+   - Built from flat parts, back to front: far legs (a darker tone of the coat), tail, body, near legs, head, ears, muzzle or beak, eye. 6–12 parts, 15–50 shapes, no outlines or strokes at all.
    - Colour: 3–7 flat fills. A base coat per part, a lighter belly or chest, one darker shade shape for folds and the far side, and the real markings (stripes, spots, patches, points) as flat shapes on top. No gradients.
    - Face: a small dark oval eye (about 1/8–1/5 of the head's height) with an optional tiny light glint, a darker nose; restrained, friendly, never cartoon-giant eyes.
    - Proportions true to the real animal: the head's size, the muzzle length, ear shape, leg length, tail shape and body weight are what tell species and breeds apart. Exaggerate those differences slightly; never reuse one generic body for different breeds.
@@ -2519,6 +2542,20 @@ function peopleGuideFor(text){
   ['01-standing', '02-walking', '06-pointing'].forEach(add);
   return found.slice(0, 3);
 }
+/* The base silhouette of each part of one bank drawing, as SVG (whole numbers), so the model sees how a real animal's
+   parts are traced and overlap. Only the base shapes, not the markings: about 5 KB. */
+function animalSkeleton(id){
+  try{
+    const b = CREATURE_BANK.animals.bases[id]; if (!b) return '';
+    const svg = bankSvg(b.svg, b.vb);
+    const paths = [...svg.querySelectorAll('path[data-role="base"]')].map(p => {
+      const part = p.closest('[data-part]')?.getAttribute('data-part') || '';
+      const d = String(p.getAttribute('d') || '').replace(/-?\d+\.\d+/g, v => String(Math.round(+v)));
+      return `<path data-part="${part}" d="${d}" fill="${p.getAttribute('fill')}"/>`;
+    }).join('\n');
+    return `\nCONSTRUCTION EXAMPLE: the base silhouette of every part of the bank's ${b.animal} (${b.pose}), back to front, in its own viewBox. Study how each part is traced with smooth curves and how generously the parts overlap (neck into body, legs into body, tail into body) so the whole animal is one solid shape. Do not reuse these coordinates unchanged: redraw each animal of this question with its own proportions, then add its belly, shade and markings on top.\n<svg viewBox="${b.vb.join(' ')}">\n${paths}\n</svg>\n`;
+  }catch(e){ return ''; }
+}
 async function animalGuide(sample, text){
   try{
     if (typeof CREATURE_BANK === 'undefined') return null;
@@ -2528,7 +2565,7 @@ async function animalGuide(sample, text){
     const blob = await animalGuideImage(ids, people), A = CREATURE_BANK.animals;
     const names = [...new Set(ids.map(id => A.bases[id].animal))];
     const notes = names.map(n => { const b = Object.values(A.bases).find(x => x.animal === n); return `${n}: ${b.note}`; }).join(' ');
-    const animalsPart = ids.length ? `The top row shows the owner's bank drawings of the nearest animal body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}): draw the actual animals of this question yourself, each with its own true proportions, head, ears, coat, colours and markings, built the same way (separate flat parts, no outlines, a lighter belly, one shade tone, a small dark eye). Construction notes: ${notes} ` : '';
+    const animalsPart = ids.length ? `The top row shows the owner's bank drawings of the nearest animal body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}): draw the actual animals of this question yourself, each with its own true proportions, head, ears, coat, colours and markings, built the same way (one connected silhouette of overlapping flat parts, no outlines, a lighter belly, one shade tone, a small dark eye). Construction notes: ${notes} ${animalSkeleton(ids[0])}` : '';
     const peoplePart = `The ${ids.length ? 'bottom' : 'only'} row shows people from the owner's people bank (${people.map(id => id.replace(/^\d+-/, '').replace(/-/g, ' ')).join(', ')}): draw any people yourself, as individuals fitting this story, built the same way (greys with near-black hair and shoes, very light skin, one accent on the role's object, a head a quarter of the height, large clear hands).`;
     return {blob, note: `GUIDE PICTURE (owner's drawing banks). It shows how figures are built in this style; it is not the answer and nothing in it is to be copied as is. ${animalsPart}${peoplePart}`};
   }catch(e){ return null; }

@@ -1,6 +1,37 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 25 — animal and people banks as construction guides).
+Last updated 2026-12-02 (Claude Code: no overlap inside a label; connected animals with a construction example).
+
+## Calm-cat slide: overlap inside a label, and blob animals (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What went wrong
+
+- **Overlap:** "British Shorthair" was on two lines over its own sub-label "Medium energy". The overlap guard compared lines of *different* labels, never the lines inside one label. `fitLabels` does fix this, but it skips labels inside `data-callout` groups, which is how the model wrote them.
+- **Blobs:** the cats were ellipses and circles stuck together, with a floating head. The guide rules said "separate flat parts" without demanding one connected silhouette, and gave no real geometry to learn from.
+
+### What changed (`index.html`)
+
+- **`clearArtwork` → `restack(unit)`:** inside each label, lines are taken top to bottom. A line that starts above the bottom of a line above it in the same column moves down, together with everything below it in that label. It runs before the label checks and again in the LAST WORD sweep.
+- **`ANIMAL_GUIDE_RULES`:** a new first rule, "ONE CONNECTED ANIMAL, NEVER BLOBS".
+  - Parts are traced as Bézier paths in the real outline, never circles or ellipses stuck together.
+  - Parts overlap generously: the neck as wide as the head's base and sunk into the body, legs growing out of the body, tail and ears rooted.
+  - No gaps and no floating head; any part that could be lifted off as a blob is redrawn.
+- **Construction example:** `animalSkeleton(id)`. When the request names animals, the note now includes the base silhouette of every part of the nearest bank drawing, as SVG with whole-number coordinates (about 5.5 KB for the cat). It is there to study how parts are traced and overlap, with an instruction not to reuse the coordinates unchanged.
+
+### What was verified
+
+- Stub fixture (`cats3test.js`: the slide's labels inside `data-callout` groups, with "British / Shorthair" in two tspans), 1650 × 910:
+  - before the fix, the name (641–700) overlapped "Medium energy" (671–693);
+  - after it, the name ends at 695 and "Medium energy" starts at 697, with no text overlaps anywhere.
+- A Style 2 cat request carried the guide PNG and the construction example (5.5 KB). The example was rendered on its own and is one clean, connected cat. The new rule is present. `syncheck` 0 errors.
+
+### Unverified
+
+- Whether the live model now draws connected animals; this needs real generations.
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
