@@ -1,6 +1,38 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 26 — no overlap inside labels, connected animals).
+Last updated 2026-12-02 (Claude Code: Style 2 decides the look; banks teach anatomy only).
+
+## Style 2 decides the look; the banks only teach anatomy (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What went wrong
+
+- The owner said Style 2's cats ignored Style 2 and looked like Style 1, and that the guide broke what had been learned. The cause was my bank rules contradicting Style 2's rule 8 and its palette, which the model then followed:
+  - the bank's colours and level of detail (3–7 fills, markings) instead of 2–3 muted tones of the animal's own colour, at most 4 hues, and the leading-item rule;
+  - people: editorial figures with exact hex colours and "do not use the library's people", against rule 8's "Corporate Memphis … use library people whenever possible";
+  - a colourful guide picture and a coloured construction example.
+
+### What changed (`index.html`)
+
+- `ANIMAL_GUIDE_RULES` and `PEOPLE_GUIDE_RULES` are removed. In their place is **rule 13** (`CREATURE_RULES`, Style 2 only), subordinate to rule 8 and the palette:
+  - rule 8 and the palette decide how every animal looks; the bank teaches only anatomy (silhouette, proportions, how the parts join);
+  - one connected animal, never blobs (rule 12's organic recipe);
+  - each species and breed has its own proportions and a few simple telling features, in this style's flat language.
+- **People:** back to Style 2's own rule 8 (library people, Corporate Memphis). The extra Isometric line is gone, and so is the people row in the guide picture. `peopleGuideFor` is unused.
+- **Guide picture:** animals only, rendered in **grey** (canvas `grayscale(1)`), so it carries shape, not colour. There is no picture when the request names no animal.
+- **Construction example:** outlines only, no fills, with "do not reuse these coordinates or this level of detail; draw in this infographic's own simpler style".
+- Nothing is pasted from the banks (unchanged since version 25).
+
+### What was verified
+
+- Stub, Style 2, "calmest cat breed": the request starts with the anatomy note and carries one grey PNG (46 KB). Rule 13 is present, and "Use library people whenever possible" is present again. Absent: `#252526`, "do not use the library's people", the people-guide rules, and fills in the example. `syncheck` 0 errors.
+
+### Unverified
+
+- Live Style 2 drawings of animals with this.
 
 ## Calm-cat slide: overlap inside a label, and blob animals (Claude Code, 2026-12-02)
 

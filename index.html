@@ -2265,7 +2265,7 @@ const STYLES = {
     get palette(){ return ISO_PALETTE_RULES; },
     // Owner's decision 2026-11-28: the construction rules are the Poster's (rules 7, 9, 10); only how things are drawn
     // and coloured changes (rule 8, the palette, the additions in rules 11-12 and the asset library).
-    get drawing(){ return drawingRules(ISO_HOUSE_STYLE, ISO_CHECKS) + '\n' + ISO_ADDITIONS + (Object.keys(ISO_LIBRARY).length ? '\n' + ISO_LIBRARY_RULES() : '') + '\n' + CREATURE_RULES() + '\n   Draw people yourself as above; do not use the library\'s people assets.'; },
+    get drawing(){ return drawingRules(ISO_HOUSE_STYLE, ISO_CHECKS) + '\n' + ISO_ADDITIONS + (Object.keys(ISO_LIBRARY).length ? '\n' + ISO_LIBRARY_RULES() : '') + '\n' + CREATURE_RULES(); },
     typography: ISO_TYPOGRAPHY,
     texture: 'Texture: set data-texture="none"; this style has no texture.',
     example: format => {
@@ -2458,24 +2458,11 @@ function peopleList(){
   return `   People, actions: ${ppl('pose')}
    People, professions: ${ppl('profession')}`;
 }
-const ANIMAL_GUIDE_RULES = `ANIMALS: draw every animal yourself, following the construction of the owner's animal bank (a guide, not a stencil). Learn its principles and apply them to the exact species, breed or individual the answer needs:
-   - Side view, facing right (mirror for composition when needed), the whole animal visible.
-   - ONE CONNECTED ANIMAL, NEVER BLOBS: the animal must read as one solid, continuous silhouette. Trace each part as a path with smooth Bézier curves in the animal's real outline (never circles or ellipses stuck together), and let every part overlap its neighbour generously: the neck as wide as the base of the head and sunk into the body, legs growing out of the body's underside, the tail rooted in the body, ears rooted in the head. No gaps, no floating head, no seams of background between parts. Check the silhouette before finishing: if any part could be lifted off as a separate blob, redraw it.
-   - Built from flat parts, back to front: far legs (a darker tone of the coat), tail, body, near legs, head, ears, muzzle or beak, eye. 6–12 parts, 15–50 shapes, no outlines or strokes at all.
-   - Colour: 3–7 flat fills. A base coat per part, a lighter belly or chest, one darker shade shape for folds and the far side, and the real markings (stripes, spots, patches, points) as flat shapes on top. No gradients.
-   - Face: a small dark oval eye (about 1/8–1/5 of the head's height) with an optional tiny light glint, a darker nose; restrained, friendly, never cartoon-giant eyes.
-   - Proportions true to the real animal: the head's size, the muzzle length, ear shape, leg length, tail shape and body weight are what tell species and breeds apart. Exaggerate those differences slightly; never reuse one generic body for different breeds.
-   - Breeds and species of one kind must look different: for cats, compare head width, ear size and set, coat length (smooth or tufted silhouette), coat colour and pattern, tail, face (flat-faced or long); the same for dogs, birds, fish.
-   - If pictures from the bank are attached, they show the nearest body types: copy their construction, part order, level of detail and colour approach, NOT their exact shape, colours or species.`;
-const PEOPLE_GUIDE_RULES = `PEOPLE: draw every person yourself, following the construction of the owner's people bank (a guide, not a stencil). Each person is an individual: vary hair, build, age, clothing and accessories to fit the role and the story.
-   - Flat editorial figures, standing on the ground, three-quarter view, usually turned right (mirror for composition). The head is about a quarter of the figure's height; the body slim, with long legs.
-   - Built from separate flat parts, back to front: far leg, near leg, far arm, body (clothing), head (with neck and hair), near arm, hands, and the object the person uses. No strokes: any dark edge is a filled shape.
-   - Colour: near-black (#252526) for hair, beards, shoes, eyes and the dark edges of hands; very light skin and shirts (#F5F5F3, #E7E8E7); two or three greys for clothing (#D2D3D2, #B7B8B8, #929393, #626363). ONE accent colour only, on the object the person works with or the one garment that tells the role (a helmet, a vest, a tablet, a box). Keep that accent in the page's palette.
-   - Hair is one big organic dark shape (a bun, curls, a ponytail, short hair, a beard). The face is restrained: two small dark oval eyes, a tiny dark nose mark and a small mouth, no cheeks or outlines.
-   - Hands are large and clear (light, with a dark contour shape) and always do the action: hold, point, carry, pour, write, lift. Shoes are rounded dark shapes.
-   - The role is told by clothing and the held object: an apron, a lab coat with a stethoscope, overalls, a hard hat and vest, a chef's hat; a clipboard, a box, a watering can, a laptop.
-   - If pictures from the bank are attached, copy their construction, proportions, level of detail and colour approach, NOT the exact people.`;
-const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : ANIMAL_GUIDE_RULES + '\n' + PEOPLE_GUIDE_RULES;
+const CREATURE_RULES = () => typeof CREATURE_BANK === 'undefined' ? '' : `13. Animals (anatomy from the owner's animal bank, look from THIS style):
+   - Rule 8 and the palette decide how every animal looks: soft silhouettes, 2 or 3 flat tones of the animal's own muted colour (one darker crescent on the shaded side), the palette's hues, the leading item in the strongest tone and the others lighter or grey. Never switch to another look for animals.
+   - The bank only teaches anatomy. When a grey guide picture or a construction example is attached, take from it the silhouette, the proportions and how the parts join, nothing else.
+   - One connected animal, never blobs: trace the whole body as one silhouette path (rule 12's organic recipe) with smooth curves, the head joined to the body by a neck as wide as the head's base, legs growing out of the body, tail and ears rooted. Never assemble an animal from separate circles and ellipses; no gaps or floating parts.
+   - Each species and breed keeps its own true proportions and a few simple telling features (head width, muzzle, ears, coat length, tail, one simple marking), so different breeds look different, all in this style's simple flat language.`;
 /* The bank's body types that match the animals in a request (the animal itself, a related animal listed in the bank,
    or a plural), at most two types and four drawings, for the guide picture. */
 function animalGuideFor(text){
@@ -2520,7 +2507,8 @@ async function animalGuideImage(ids, peopleIds = []){
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(sheet)], {type: 'image/svg+xml'}));
   try{
     const img = new Image(); img.src = url; await img.decode();
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = Ht; cv.getContext('2d').drawImage(img, 0, 0);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = Ht;
+    const cx = cv.getContext('2d'); cx.filter = 'grayscale(1)'; cx.drawImage(img, 0, 0); // shape, not colour
     return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
   } finally { URL.revokeObjectURL(url); }
 }
@@ -2551,23 +2539,21 @@ function animalSkeleton(id){
     const paths = [...svg.querySelectorAll('path[data-role="base"]')].map(p => {
       const part = p.closest('[data-part]')?.getAttribute('data-part') || '';
       const d = String(p.getAttribute('d') || '').replace(/-?\d+\.\d+/g, v => String(Math.round(+v)));
-      return `<path data-part="${part}" d="${d}" fill="${p.getAttribute('fill')}"/>`;
+      return `<path data-part="${part}" d="${d}"/>`;
     }).join('\n');
-    return `\nCONSTRUCTION EXAMPLE: the base silhouette of every part of the bank's ${b.animal} (${b.pose}), back to front, in its own viewBox. Study how each part is traced with smooth curves and how generously the parts overlap (neck into body, legs into body, tail into body) so the whole animal is one solid shape. Do not reuse these coordinates unchanged: redraw each animal of this question with its own proportions, then add its belly, shade and markings on top.\n<svg viewBox="${b.vb.join(' ')}">\n${paths}\n</svg>\n`;
+    return `\nCONSTRUCTION EXAMPLE (anatomy only, no colours): the outline of every part of the bank's ${b.animal} (${b.pose}), back to front. See how each part is traced with smooth curves and how far the parts overlap (neck into body, legs into body, tail into body) so the animal is one solid shape. Do not reuse these coordinates or this level of detail: draw each animal of this question in this infographic's own simpler style.\n<svg viewBox="${b.vb.join(' ')}">\n${paths}\n</svg>\n`;
   }catch(e){ return ''; }
 }
 async function animalGuide(sample, text){
   try{
     if (typeof CREATURE_BANK === 'undefined') return null;
-    const ids = animalGuideFor(text), people = peopleGuideFor(text);
+    const ids = animalGuideFor(text); if (!ids.length) return null;
     const lim = await sample.limits?.(); if (!lim?.images) return null;
     const types = lim.images.mediaTypes || []; if (types.length && !types.includes('image/png')) return null;
-    const blob = await animalGuideImage(ids, people), A = CREATURE_BANK.animals;
+    const blob = await animalGuideImage(ids), A = CREATURE_BANK.animals;
     const names = [...new Set(ids.map(id => A.bases[id].animal))];
     const notes = names.map(n => { const b = Object.values(A.bases).find(x => x.animal === n); return `${n}: ${b.note}`; }).join(' ');
-    const animalsPart = ids.length ? `The top row shows the owner's bank drawings of the nearest animal body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}): draw the actual animals of this question yourself, each with its own true proportions, head, ears, coat, colours and markings, built the same way (one connected silhouette of overlapping flat parts, no outlines, a lighter belly, one shade tone, a small dark eye). Construction notes: ${notes} ${animalSkeleton(ids[0])}` : '';
-    const peoplePart = `The ${ids.length ? 'bottom' : 'only'} row shows people from the owner's people bank (${people.map(id => id.replace(/^\d+-/, '').replace(/-/g, ' ')).join(', ')}): draw any people yourself, as individuals fitting this story, built the same way (greys with near-black hair and shoes, very light skin, one accent on the role's object, a head a quarter of the height, large clear hands).`;
-    return {blob, note: `GUIDE PICTURE (owner's drawing banks). It shows how figures are built in this style; it is not the answer and nothing in it is to be copied as is. ${animalsPart}${peoplePart}`};
+    return {blob, note: `ANATOMY GUIDE (rule 13). The attached grey picture shows the owner's bank drawings of the nearest body types (${ids.map(id => A.bases[id].animal + ' ' + A.bases[id].pose).join(', ')}), in grey on purpose: use it only for silhouette, proportions and how the parts join. Draw the actual animals of this question in THIS infographic's style and colours (rule 8, the palette), each with its own proportions and features. Anatomy notes: ${notes}${animalSkeleton(ids[0])}`};
   }catch(e){ return null; }
 }
 /* Who each library person is (read from catalog.png), so a pose is never used for the wrong group. */
