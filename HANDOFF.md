@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Style 2 people built from the people bank).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 36 — people built from the people bank).
 
 ## Style 2 people built from the owner's people bank (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 36, `1796204025-df70`** (page from `3be4e9d`). Read back: present. Rollback: version 35, `1796203810-28e5`.
 
 ### Why
 
