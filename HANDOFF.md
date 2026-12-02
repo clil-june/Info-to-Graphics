@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: no notices above the canvas).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 29 — no notices above the canvas).
 
 ## No notices above the canvas (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 29, `1796200555-bee5`** (page from `b24a21b`). Read back: present. Rollback: version 28, `1796200057-ff18`.
 
 ### What changed
 
