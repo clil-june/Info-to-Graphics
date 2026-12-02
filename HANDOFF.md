@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: the people bank as a guide in Style 2).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 33 — the people bank as a guide).
 
 ## The people bank as a guide in Style 2 (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 33, `1796202691-9381`** (page from `62b57db`). Read back: present. Rollback: version 32, `1796202289-8ada`.
 
 ### What changed
 
