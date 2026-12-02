@@ -1,6 +1,33 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 30 — Move bar removed for now).
+Last updated 2026-12-02 (Claude Code: people and animals that fit the story).
+
+## People and animals that fit the story (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What went wrong
+
+- A retirement-age infographic showed young people. In Style 2, rule 8 said "Use library people whenever possible", and every library person is a young or working-age adult. No rule asked for the people to match the story's age.
+
+### What changed (`index.html`, both styles)
+
+- **Rule 7, a new bullet, "CONTEXTUALLY CORRECT PEOPLE AND ANIMALS":** every figure is the one the story is about.
+  - Match the age, sex, role, number and period in the sources and the question.
+  - Retirees and older people look old (white, silver or thinning hair, a softer, slightly rounded posture, glasses or a cardigan where fitting). Children are small, with a larger head. Workers wear their real work clothes.
+  - Never stand in a generic young adult. The same holds for animals (species, breed, life stage).
+- **Rule 10, a new failure mode:** people or animals that contradict the story (young adults for retirees, adults for children, wrong sex, role, period, species or breed).
+- **Style 2, rule 8:** "Use library people whenever they are the right people: all of them are young or working-age adults, so for retirees, older people or children draw the people yourself in this style, with the age cues in rule 7."
+
+### What was verified
+
+- The rule and the check are present in both Style 1's and Style 2's drawing rules; the Style 2 library line is changed. `syncheck` 0 errors.
+
+### Unverified
+
+- Live generations (for example, the retirement question again).
 
 ## Move bar removed for now (Claude Code, 2026-12-02)
 
