@@ -1,6 +1,37 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 33 — the people bank as a guide).
+Last updated 2026-12-02 (Claude Code: library people, aged with silver hair).
+
+## Library people, aged with silver hair (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What went wrong
+
+- Owner: the self-drawn people (rules from versions 31–33 told the model to draw retirees itself) "look awful"; the library people (Flat Isometric library) "are great, I just needed them to look old".
+
+### What changed (`index.html`)
+
+- **`ageLibraryPerson(art)`:** for `data-age="old"` on a library person (also accepts older, senior, elderly, retired).
+  - The person's dark (`#252525`) and short mid-grey (`#666666`) shapes are split into their pieces. Hair pieces are recognised by position and size: dark hair starting in the top 15% of the figure, ending above 55%, at least 1% of the area (it may start lower under a cap); mid-grey hair in the top 6%, ending above 30%.
+  - These are recoloured silver (`#C4C4C4`) in a path drawn under the dark details, so the eyes and lines stay on top.
+  - The aria-label becomes "Older person: …". `data-age` was added to the SVG attribute allow-list.
+- **Rules (Style 2):**
+  - rule 8: "Always use library people for people; never draw an adult yourself. For retirees and older people, add data-age="old" (silver hair). Only children … are drawn by you."
+  - the asset line documents `data-age="old"`;
+  - rule 7's age cue points to `data-age`.
+- **The drawn-people guide is removed:** no people row in the guide picture, no people bullet in rule 13 (back to "Animals"). The animal guide is unchanged.
+
+### What was verified
+
+- In the browser, all 18 library people were aged and viewed on one sheet: silver hair and beards, with clothes, faces, shoes and objects untouched. The one exception is reviewing-plans, whose hair is hidden under a hard hat.
+- End to end in the stub: `walking` and `reading` with `data-age="old"` got silver hair and the "Older person" label; `pointing` without it was unchanged. `syncheck` 0 errors.
+
+### Unverified
+
+- Live generations (whether the model adds `data-age="old"` for retirement topics).
 
 ## The people bank as a guide in Style 2 (Claude Code, 2026-12-02)
 
