@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: no overlap inside a label; connected animals with a construction example).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 26 — no overlap inside labels, connected animals).
 
 ## Calm-cat slide: overlap inside a label, and blob animals (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 26, `1796199107-07c3`** (page from `c902bfc`). Read back: both fixes present. Rollback: version 25, `1796198556-3051`.
 
 ### What went wrong
 
