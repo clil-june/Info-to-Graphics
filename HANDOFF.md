@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: bank animals only for the exact animal).
+Last updated 2026-12-02 (Claude Code: Animal and People banks in Style 2 only).
 
 ## Animal and People reference banks in the app (Claude Code, 2026-12-02)
 
@@ -42,6 +42,13 @@ Last updated 2026-12-02 (Claude Code: bank animals only for the exact animal).
 - `CREATURE_RULES`: "THE RIGHT ANIMAL OR NONE". Use the bank only when the very animal is listed. Never stand in a relative or look-alike (examples given). Any other animal is drawn by hand in the house style, as before. People are still always from the bank.
 - Checked in the stub browser: otter, sea lion, lion, panda, crocodile, whale and bulbul resolve to nothing. Capybara, fox, wolf, seal, seal-swimming, dog-sitting, cat, fish and heron-flying still resolve. `syncheck` 0 errors.
 - If the model still writes `animal:otter`, that group is dropped (nothing is drawn there): the rule tells it to draw such animals itself.
+
+- Published as **version 22, `1796197405-b839`** (page from `02dc7d3`). Read back: the exact-animal rule is present.
+
+### Follow-up (owner, 2026-12-02): banks for Style 2 only
+
+- The owner wants the whole Animal and People bank applied only in **Style 2** (the vivid Isometric style), not in Style 1 (the poster).
+- `CREATURE_RULES` was removed from the poster style's drawing rules. Style 2 gets it through the Isometric rules (`STYLES.vivid.drawing` is built from `STYLES.isometric.drawing`). Checked: the poster rules have no bank text; the Style 2 rules have it, including "THE RIGHT ANIMAL OR NONE". In Style 1, animals and people are drawn by hand as before.
 
 ### Unverified
 

@@ -2231,7 +2231,7 @@ const STYLES = {
     id: 'poster', name: 'Flat mid-century poster', paletteName: 'READABILITY_AND_PALETTE_V3',
     artDirection: '6. Art direction from the subject. Choose the main visual and follow the house drawing style (rule 8). Choose colours from the subject and mood. Use TYPOGRAPHY_BY_SUBJECT_V1. If the user writes in Hebrew, write in Hebrew and follow the script-capable pairs and RTL rule in TYPOGRAPHY_BY_SUBJECT_V1.',
     get palette(){ return READABILITY_PALETTE_RULES; },
-    get drawing(){ return drawingRules(POSTER_HOUSE_STYLE) + '\n' + CREATURE_RULES(); },
+    get drawing(){ return drawingRules(POSTER_HOUSE_STYLE); }, // the Animal and People banks are for Style 2 only (owner, 2026-12-02)
     get typography(){ return '   Fonts: choose the exact data-font (headline) and data-body (text) pair using this mandatory policy, including language exceptions:\n' + TYPOGRAPHY_RULES; },
     texture: `Textures, choose from: ${TEXTURES.join(', ')} (grain suits the house style best).`,
     example: null
