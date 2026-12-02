@@ -1,6 +1,20 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 28 — an example for every pose).
+Last updated 2026-12-02 (Claude Code: no notices above the canvas).
+
+## No notices above the canvas (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What changed
+
+- The owner asked to stop showing the notices above the infographic ("Numbers checked", "N numbers to double-check", "Shown more than once", "The drawing was cut off"). `renderStage` no longer adds them. `checkNumbers` still runs, but nothing is shown. The "Example" banner on the built-in example project is unchanged.
+
+### What was verified
+
+- In the stub browser, the calm-cat project (which had a "1 number to double-check" notice) shows no notices. `#stageTop` is empty and collapsed, so the picture starts at the top. `syncheck` 0 errors.
 
 ## Style 2 decides the look; the banks only teach anatomy (Claude Code, 2026-12-02)
 

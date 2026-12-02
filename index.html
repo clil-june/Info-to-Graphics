@@ -3182,12 +3182,8 @@ function renderStage(){
   }
   fitArtboard(ig.closest('.ig-frame'));
   fitSoon(ig);
-  if (version.cut) top.append(h('div', {class: 'check warn', role: 'status'}, h('span', {}, h('b', {}, 'The drawing was cut off. '), 'Claude’s answer stopped before the end, so the last parts of the picture may be missing. Try again, or ask for a simpler picture.')));
-  const chk = checkNumbers(ig, proj);
-  if (chk.repeated.length) top.append(h('div', {class: 'check warn', role: 'status'}, h('span', {}, h('b', {}, 'Shown more than once: '), chk.repeated.slice(0, 6).join(', ') + '. Check whether these are distinct measurements or a repeated claim.')));
-  top.append(chk.missing.length
-    ? h('div', {class: 'check warn', role: 'status'}, h('span', {}, h('b', {}, `${chk.missing.length} number${chk.missing.length === 1 ? '' : 's'} to double-check. `), `Not found in your sources: ${chk.missing.slice(0, 12).join(', ')}${chk.missing.length > 12 ? ' …' : ''}. They may be rounded or worked out; ask for a change if any is wrong.`))
-    : chk.checked ? h('div', {class: 'check ok', role: 'status'}, h('span', {}, h('b', {}, 'Numbers checked. '), `All ${chk.checked} number${chk.checked === 1 ? '' : 's'} on the page appear${chk.checked === 1 ? 's' : ''} in your sources.`)) : '');
+  // No notices above the canvas (owner, 2026-12-02): the number check and the cut-off warning are not shown.
+  checkNumbers(ig, proj);
 }
 
 /* ======================================================================
