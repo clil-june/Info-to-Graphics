@@ -1,10 +1,11 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Move bar removed for now).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 30 — Move bar removed for now).
 
 ## Move bar removed for now (Claude Code, 2026-12-02)
 
 - At the owner's request, the inactive Move Elements / Move Text bar is removed from the canvas (its markup only; the `.move-bar` styles stay for when it returns). Checked in the stub browser: no bar, and the infographic and summary are unchanged.
+- Published as **version 30, `1796200671-35c0`** (page from `6f33ea0`). Read back: the bar markup is gone. Rollback: version 29, `1796200555-bee5`.
 
 ## No notices above the canvas (Claude Code, 2026-12-02)
 
