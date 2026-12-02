@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: poses that fit the fact; no coloured props on people charts).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 35 — poses that fit the fact).
 
 ## Poses that fit the fact; no coloured props on people charts (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 35, `1796203810-28e5`** (page from `9261851`). Read back: present. Rollback: version 34, `1796203541-9989`.
 
 ### What went wrong
 
