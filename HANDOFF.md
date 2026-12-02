@@ -1,6 +1,33 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 34 — library people, aged with silver hair).
+Last updated 2026-12-02 (Claude Code: poses that fit the fact; no coloured props on people charts).
+
+## Poses that fit the fact; no coloured props on people charts (Claude Code, 2026-12-02)
+
+### Branch / PR
+
+- `feature/isometric-v2`; published as recorded below.
+
+### What went wrong
+
+- On the retirement chart the people were right (library people with silver hair), but they were doing unrelated things (watering a plant, walking with a backpack, drinking), and the plant carried the accent colour.
+
+### What changed (`index.html`, Style 2)
+
+- **Rule 11, TELLING OBJECTS, after the PEOPLE THEMSELVES part:**
+  - Every library pose carries an action and an object that the reader takes as part of the message, so each pose is picked because its action belongs to the fact.
+  - For facts about who people are (age, retirement, numbers, nationality), use calm neutral poses with no unrelated object: presenting or pointing (women), walking (a man). Never watering plants, drinking, cutting, reading, writing or a laptop unless the story is about that.
+  - Use the same kind of pose for every compared item.
+  - When people are the subject, props stay grey (`data-accent="none"`), and the leading colour goes on the key number.
+- **ISO_CHECKS:** a new failure mode for a person doing something unrelated, compared people in distracting poses, or a prop in the accent colour when people are the subject.
+
+### What was verified
+
+- All present in Style 2's rules. `syncheck` 0 errors.
+
+### Unverified
+
+- Live generations.
 
 ## Library people, aged with silver hair (Claude Code, 2026-12-02)
 
