@@ -1,12 +1,12 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: people as the subject, one real-world scale, solid-dot eyes).
+Last updated 2026-12-02 (Claude Code: Info to Graphics 2 version 32 — people as the subject, one scale, solid-dot eyes).
 
 ## Retirement slide: buildings instead of people, mixed scale, a ringed eye (Claude Code, 2026-12-02)
 
 ### Branch / PR
 
-- `feature/isometric-v2`; published as recorded below.
+- `feature/isometric-v2`, published to **Info to Graphics 2** as **version 32, `1796202289-8ada`** (page from `88b4527`). Read back: present. Rollback: version 31, `1796201816-45f4`.
 
 ### What went wrong
 
