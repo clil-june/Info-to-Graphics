@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-09 (Claude Code: new thinking capybara on the home page).
+Last updated 2026-12-09 (Claude Code: Info to Graphics 2 version 37 — new thinking capybara).
 
 ## Test Artifact synced with IG 2 version 36 (Claude Code, 2026-12-02)
 
@@ -14,6 +14,7 @@ Last updated 2026-12-09 (Claude Code: new thinking capybara on the home page).
 - The owner supplied a new thinking capybara without wings or tutu. Its grey background was removed in the browser (flood fill from the edges, softened edges), and it was cropped to the figure and embedded as a WebP (about 19 KB) in `.home-capy`.
 - To keep the same size, `.home-capy` is now 90 design px wide, because the new drawing is narrower than the old one. The figure keeps its height: 140 px on screen at 1650 × 910, the same as before.
 - Checked in the stub browser with a screenshot of the home page. `syncheck` 0 errors.
+- Published to **Info to Graphics 2** as **version 37, `1796840278-efc9`** (page from `8b0c344`) with the new artifacts tools (`publish_files`). The capabilities, contract 0.2.96 and the six reference images were kept. The server wrapped the page in a small base style (14px system font, white background; the page's own styles override it), so the live index.html is 546 bytes larger than the local copy. Rollback: version 36, `1796204025-df70`.
 
 ## Style 2 people built from the owner's people bank (Claude Code, 2026-12-02)
 
