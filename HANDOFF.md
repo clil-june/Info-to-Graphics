@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated 2026-12-02 (Claude Code: Info to Graphics (test) version 14 synced with Info to Graphics 2 version 36).
+Last updated 2026-12-09 (Claude Code: new thinking capybara on the home page).
 
 ## Test Artifact synced with IG 2 version 36 (Claude Code, 2026-12-02)
 
@@ -8,6 +8,12 @@ Last updated 2026-12-02 (Claude Code: Info to Graphics (test) version 14 synced 
 - **Published:** https://claude.ai/artifact/W5yhe4sb99mtNeJP9fvsHF as **version 14, `1796204253-4761`**, page from `f98181b` (same `index.html` as IG 2 version 36, page from `3be4e9d`). The title is "Info to Graphics (test)"; the six `references/flat-isometric/prompt/*.webp` files were sent beside it. Capabilities (`sample` images, `downloads`, `host:claude_browser` `preview_start` and `get_page_text`) were carried forward. Its contract stays **0.2.99** (it was already 0.2.99 before this publish, not 0.2.96). Rollback: the previous version, `1795947055-eca5`.
 - **What was verified:** the files listing of the live version shows the page and the six images, with the declared capabilities. The standalone `index.html` loaded in the built-in Chromium pane (local static server) with no console errors, and its inline script compiles (`new Function`, since Node is not on PATH on this machine).
 - **Unverified:** a generation inside the test Artifact.
+
+## New thinking capybara on the home page (Claude Code, 2026-12-09)
+
+- The owner supplied a new thinking capybara without wings or tutu. Its grey background was removed in the browser (flood fill from the edges, softened edges), and it was cropped to the figure and embedded as a WebP (about 19 KB) in `.home-capy`.
+- To keep the same size, `.home-capy` is now 90 design px wide, because the new drawing is narrower than the old one. The figure keeps its height: 140 px on screen at 1650 × 910, the same as before.
+- Checked in the stub browser with a screenshot of the home page. `syncheck` 0 errors.
 
 ## Style 2 people built from the owner's people bank (Claude Code, 2026-12-02)
 
