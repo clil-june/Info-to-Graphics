@@ -1,6 +1,14 @@
 # Handoff
 
-Last updated 2026-12-09 (Claude Code: Info to Graphics 2 version 37 — new thinking capybara).
+Last updated 2026-12-15 (Claude Code: installation guide for the project submission).
+
+## Installation guide for the submission (Claude Code, 2026-12-15)
+
+- **Owner asked:** for the project submission, a link to the tool or its download, and a clear explanation of how to download, connect and install it.
+- **What changed:** new `INSTALL.md` (Hebrew, right to left), linked from the top of `README.md`. It covers the Info to Graphics 2 link, the ZIP of `feature/isometric-v2`, installing a personal copy through Claude Code, use and common problems. No change to `index.html` or to any Artifact.
+- **What was verified:** the Info to Graphics 2 link opens signed out in the built-in browser; the public ZIP downloads, and its `index.html` and six reference images are there (`index.html` equals the branch, line endings aside); the guide was rendered through GitHub's Markdown API and checked in a screenshot.
+- **Unverified:** the install prompt in a fresh account, and Generate from an outside account.
+- **Still open:** the ZIP link points at `feature/isometric-v2`, because `main` is still `a9ffbe8` with the old interface. Keep this branch until `main` is updated (owner's decision), then change the link in `INSTALL.md`.
 
 ## Test Artifact synced with IG 2 version 36 (Claude Code, 2026-12-02)
 

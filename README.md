@@ -1,5 +1,7 @@
 # Info to Graphics
 
+**Link, download and installation (Hebrew): [INSTALL.md](INSTALL.md)**
+
 Drop in sources, say in a sentence or two what the infographic should show, and get back a finished infographic page. The app's job is to make one high-quality infographic per brief, at the standard of the hand-made reference in `references/harvard-period-products-visual/`.
 
 ## Using it
