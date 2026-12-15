@@ -8,7 +8,8 @@ Last updated 2026-12-15 (Claude Code: installation guide for the project submiss
 - **What changed:** new `INSTALL.md` (Hebrew, right to left), linked from the top of `README.md`. It covers the Info to Graphics 2 link, the ZIP of `feature/isometric-v2`, installing a personal copy through Claude Code, use and common problems. No change to `index.html` or to any Artifact.
 - **What was verified:** the Info to Graphics 2 link opens signed out in the built-in browser; the public ZIP downloads, and its `index.html` and six reference images are there (`index.html` equals the branch, line endings aside); the guide was rendered through GitHub's Markdown API and checked in a screenshot.
 - **Install test (2026-12-15):** Claude Code did what the install prompt asks, from the extracted public ZIP, in the owner's account: a new private Artifact "Info to Graphics 2 (install test)", https://claude.ai/artifact/7wmeuibHP9DB4BdAjLMyrP, version `1797352303-a23a`. The seven files and the exact capabilities were read back. Its runtime contract is **0.2.110** (the current default for new Artifacts), not the pinned 0.2.96.
-- **Unverified:** Generate and link reading in that copy (contract 0.2.110), the same steps by a person in a fresh account, and Generate from an outside account.
+- **Confirmed by the owner (2026-12-15):** Generate and link reading both work in that copy (contract 0.2.110).
+- **Unverified:** the same steps by a person in a fresh account, and Generate from an outside account.
 - **Still open:** the ZIP link points at `feature/isometric-v2`, because `main` is still `a9ffbe8` with the old interface. Keep this branch until `main` is updated (owner's decision), then change the link in `INSTALL.md`.
 
 ## Test Artifact synced with IG 2 version 36 (Claude Code, 2026-12-02)
